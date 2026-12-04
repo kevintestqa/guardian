@@ -1,0 +1,9 @@
+    "com.lorule.hyrule" =     {
+        ApplicationType = User;
+        Bundle = "file:///Users/kevinwillocks/Library/Developer/CoreSimulator/Devices/CE1C4A4C-DD81-4B32-A93F-DD01550E1E85/data/Containers/Bundle/Application/ECC15294-94A1-45AD-B6D5-9BA1A3052C65/Hyrule.app/";
+        BundleContainer = "file:///Users/kevinwillocks/Library/Developer/CoreSimulator/Devices/CE1C4A4C-DD81-4B32-A93F-DD01550E1E85/data/Containers/Bundle/Application/ECC15294-94A1-45AD-B6D5-9BA1A3052C65/";
+--
+        CFBundleIdentifier = "com.lorule.hyrule";
+        CFBundleName = Hyrule;
+        CFBundleShortVersionString = "1.0.0";
+        CFBundleVersion = 1;

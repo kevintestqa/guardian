@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "description": "Fake data shared by both apps. Money is integer cents; quantities are integer micro-units (1 unit = 1,000,000 micros). No real assets, users or money.",
+  "user": {
+    "email": "link@hyrule.test",
+    "password": "triforce",
+    "displayName": "Link"
+  },
+  "cashCents": 250000,
+  "assets": [
+    { "symbol": "RUP", "name": "Rupee", "priceCents": 125, "holdingMicros": 120000000 },
+    { "symbol": "KOR", "name": "Korok Seed", "priceCents": 340, "holdingMicros": 12000000 },
+    { "symbol": "TRI", "name": "Triforce Shard", "priceCents": 84250, "holdingMicros": 500000 }
+  ],
+  "rules": {
+    "minBuyCents": 100,
+    "feePercent": 1,
+    "minFeeCents": 99,
+    "orderIdPrefix": "ORD-",
+    "orderIdDigits": 4
+  }
+}

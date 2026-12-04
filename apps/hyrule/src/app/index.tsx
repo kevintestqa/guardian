@@ -1,0 +1,73 @@
+// Login screen.
+import { useRouter } from 'expo-router';
+import { useState } from 'react';
+import { Text, TextInput, View } from 'react-native';
+
+import { Button, colors, ErrorText, Screen, styles } from '@/components/ui';
+import { fixtures, ids } from '@/lib/contract';
+import { useWallet } from '@/state/wallet';
+
+export default function Login() {
+  const router = useRouter();
+  const wallet = useWallet();
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState<string | null>(null);
+
+  const submit = () => {
+    const trimmed = email.trim();
+    if (!trimmed || !password) {
+      setError('Enter your email and password.');
+      return;
+    }
+    if (trimmed.toLowerCase() !== fixtures.user.email || password !== fixtures.user.password) {
+      setError('Incorrect email or password.');
+      return;
+    }
+    setError(null);
+    wallet.signIn();
+    router.replace('/balance');
+  };
+
+  return (
+    <Screen>
+      <View style={{ alignItems: 'center', gap: 6, marginTop: 48, marginBottom: 24 }}>
+        <Text style={{ fontSize: 44 }}>▲</Text>
+        <Text testID={ids.appTitle} style={[styles.big, { color: colors.primary }]} accessibilityRole="header">
+          Hyrule Wallet
+        </Text>
+        <Text testID={ids.loginDemoHint} style={styles.muted}>
+          Demo: {fixtures.user.email} / {fixtures.user.password}
+        </Text>
+      </View>
+
+      <TextInput
+        testID={ids.loginEmailInput}
+        style={styles.input}
+        placeholder="Email"
+        placeholderTextColor={colors.muted}
+        value={email}
+        onChangeText={setEmail}
+        keyboardType="email-address"
+        autoCapitalize="none"
+        autoCorrect={false}
+        textContentType="username"
+      />
+      <TextInput
+        testID={ids.loginPasswordInput}
+        style={styles.input}
+        placeholder="Password"
+        placeholderTextColor={colors.muted}
+        value={password}
+        onChangeText={setPassword}
+        secureTextEntry
+        textContentType="password"
+        onSubmitEditing={submit}
+      />
+
+      {error && <ErrorText testID={ids.loginErrorText}>{error}</ErrorText>}
+
+      <Button testID={ids.loginSubmitButton} title="Sign in" onPress={submit} />
+    </Screen>
+  );
+}

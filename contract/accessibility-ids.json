@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "description": "Accessibility identifier contract shared by Hyrule (React Native testID) and Lorule (SwiftUI .accessibilityIdentifier). Tests locate elements only through these IDs. IDs ending in '_' are prefixes; append the asset symbol (e.g. asset_row_RUP).",
+  "ids": {
+    "appTitle": "app_title",
+
+    "loginEmailInput": "login_email_input",
+    "loginPasswordInput": "login_password_input",
+    "loginSubmitButton": "login_submit_button",
+    "loginErrorText": "login_error_text",
+    "loginDemoHint": "login_demo_hint",
+
+    "portfolioTotalText": "portfolio_total_text",
+    "portfolioCashText": "portfolio_cash_text",
+    "assetRowPrefix": "asset_row_",
+    "assetQtyPrefix": "asset_qty_",
+    "assetValuePrefix": "asset_value_",
+    "assetBuyButtonPrefix": "asset_buy_",
+    "signOutButton": "sign_out_button",
+
+    "buyPriceText": "buy_price_text",
+    "buyCashText": "buy_cash_text",
+    "buyAmountInput": "buy_amount_input",
+    "buyEstimateText": "buy_estimate_text",
+    "buyFeeText": "buy_fee_text",
+    "buyErrorText": "buy_error_text",
+    "buyReviewButton": "buy_review_button",
+
+    "reviewAssetText": "review_asset_text",
+    "reviewAmountText": "review_amount_text",
+    "reviewFeeText": "review_fee_text",
+    "reviewTotalText": "review_total_text",
+    "reviewQtyText": "review_qty_text",
+    "reviewConfirmButton": "review_confirm_button",
+
+    "orderSuccessText": "order_success_text",
+    "orderIdText": "order_id_text",
+    "orderDoneButton": "order_done_button"
+  }
+}

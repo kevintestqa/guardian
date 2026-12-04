@@ -1,0 +1,108 @@
+import type { ReactNode } from 'react';
+import { Pressable, ScrollView, StyleSheet, Text, View, type ViewStyle } from 'react-native';
+
+export const colors = {
+  bg: '#F4F6F2',
+  card: '#FFFFFF',
+  text: '#1A1F1C',
+  muted: '#5D6B63',
+  primary: '#1E6B45', // Hyrule green
+  gold: '#C9A227',
+  error: '#B3261E',
+  border: '#E1E6E0',
+};
+
+/** Scrollable screen body. Automatic insets keep content clear of the (iOS 26 glass) header. */
+export function Screen({ children }: { children: ReactNode }) {
+  return (
+    <ScrollView
+      style={{ backgroundColor: colors.bg }}
+      contentContainerStyle={styles.screen}
+      contentInsetAdjustmentBehavior="automatic"
+      keyboardShouldPersistTaps="handled"
+    >
+      {children}
+    </ScrollView>
+  );
+}
+
+export function Card({ children, style, testID }: { children: ReactNode; style?: ViewStyle; testID?: string }) {
+  return (
+    <View testID={testID} style={[styles.card, style]}>
+      {children}
+    </View>
+  );
+}
+
+type ButtonProps = {
+  title: string;
+  onPress: () => void;
+  testID: string;
+  disabled?: boolean;
+  variant?: 'primary' | 'secondary';
+  compact?: boolean;
+};
+
+export function Button({ title, onPress, testID, disabled, variant = 'primary', compact }: ButtonProps) {
+  const secondary = variant === 'secondary';
+  return (
+    <Pressable
+      testID={testID}
+      accessibilityRole="button"
+      accessibilityState={{ disabled: !!disabled }}
+      disabled={disabled}
+      onPress={onPress}
+      style={({ pressed }) => [
+        styles.button,
+        compact && styles.buttonCompact,
+        secondary ? styles.buttonSecondary : styles.buttonPrimary,
+        disabled && styles.buttonDisabled,
+        pressed && !disabled && { opacity: 0.8 },
+      ]}
+    >
+      <Text style={[styles.buttonText, secondary && { color: colors.primary }]}>{title}</Text>
+    </Pressable>
+  );
+}
+
+export function ErrorText({ testID, children }: { testID: string; children: ReactNode }) {
+  return (
+    <Text testID={testID} style={styles.error} accessibilityRole="alert">
+      {children}
+    </Text>
+  );
+}
+
+export const styles = StyleSheet.create({
+  screen: { padding: 20, gap: 16 },
+  card: {
+    backgroundColor: colors.card,
+    borderRadius: 16,
+    padding: 16,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: colors.border,
+    gap: 8,
+  },
+  label: { fontSize: 13, color: colors.muted, fontWeight: '600', textTransform: 'uppercase' },
+  body: { fontSize: 16, color: colors.text },
+  muted: { fontSize: 15, color: colors.muted },
+  big: { fontSize: 34, fontWeight: '700', color: colors.text },
+  input: {
+    backgroundColor: colors.card,
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: 12,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+    fontSize: 17,
+    color: colors.text,
+  },
+  row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
+  button: { borderRadius: 12, paddingVertical: 14, paddingHorizontal: 18, alignItems: 'center' },
+  buttonCompact: { paddingVertical: 8, paddingHorizontal: 14 },
+  buttonPrimary: { backgroundColor: colors.primary },
+  buttonSecondary: { backgroundColor: 'transparent', borderWidth: 1, borderColor: colors.primary },
+  buttonDisabled: { opacity: 0.4 },
+  buttonText: { color: '#FFFFFF', fontSize: 16, fontWeight: '600' },
+  error: { color: colors.error, fontSize: 15 },
+});
