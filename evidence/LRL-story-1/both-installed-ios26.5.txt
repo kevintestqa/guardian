@@ -1,0 +1,2 @@
+    "com.lorule.hyrule" =     {
+    "com.lorule.native" =     {

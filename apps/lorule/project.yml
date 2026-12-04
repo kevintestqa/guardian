@@ -1,0 +1,56 @@
+# XcodeGen spec. Run `xcodegen generate` to create Lorule.xcodeproj (not committed).
+name: Lorule
+options:
+  bundleIdPrefix: com.lorule
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  Lorule:
+    type: application
+    platform: iOS
+    sources:
+      - path: Lorule
+      # Shared contract, bundled as resources so the app reads the same IDs and fixtures as Hyrule.
+      - path: ../../contract/accessibility-ids.json
+        buildPhase: resources
+      - path: ../../contract/fixtures.json
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.lorule.native
+        PRODUCT_NAME: Lorule
+        INFOPLIST_KEY_CFBundleDisplayName: Lorule
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        INFOPLIST_KEY_UIUserInterfaceStyle: Light
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1"
+  LoruleUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: LoruleUITests
+      - path: ../../contract/accessibility-ids.json
+        buildPhase: resources
+    dependencies:
+      - target: Lorule
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.lorule.native.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: Lorule
+schemes:
+  Lorule:
+    build:
+      targets:
+        Lorule: all
+        LoruleUITests: [test]
+    test:
+      targets:
+        - LoruleUITests

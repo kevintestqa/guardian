@@ -13,7 +13,7 @@ Jira: [LRL-1](https://kevindevops0920-1794359562414.atlassian.net/browse/LRL-1)
 | Name | What it is |
 |---|---|
 | **Hyrule** | Legacy app: React Native (Expo), bundle `com.lorule.hyrule` |
-| **Lorule** | Native rewrite: SwiftUI, bundle `com.lorule.native` (coming next) |
+| **Lorule** | Native rewrite: SwiftUI, bundle `com.lorule.native` |
 | **Mirror of Twilight** | One XCUITest suite that drives both apps and reports every difference |
 | **Guardian gate** | Release gate as code: fail-closed thresholds and a decision log |
 | **Lens of Truth** | AI failure triage (flaky / real / infrastructure); a human approves, and it can't touch the gate |
@@ -28,7 +28,7 @@ contract/            Shared source of truth for both apps
   fixtures.json      Fake user, cash, assets and fee rules
 apps/
   hyrule/            React Native (Expo)
-  lorule/            SwiftUI (coming next)
+  lorule/            SwiftUI (XcodeGen project.yml + LoruleUITests)
 evidence/            Gate evidence per Jira story
 ```
 
@@ -42,6 +42,18 @@ xcrun simctl launch booted com.lorule.hyrule
 ```
 
 Demo login: `link@hyrule.test` / `triforce`
+
+## Run Lorule + the smoke tests
+
+```bash
+brew install xcodegen
+cd apps/lorule
+xcodegen generate                      # creates Lorule.xcodeproj from project.yml
+xcodebuild test -project Lorule.xcodeproj -scheme Lorule \
+  -destination "platform=iOS Simulator,name=iPhone 17 Pro"
+```
+
+The smoke tests launch **both** apps by bundle ID, so install Hyrule on the same simulator first.
 
 ## Checks
 
