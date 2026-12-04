@@ -1,12 +1,23 @@
-# Lorule
+# Guardian
 
 A release pipeline that proves a rewritten native iOS app behaves exactly like the React Native app it replaces, and blocks any release that doesn't.
 
-> Like Lorule in *A Link Between Worlds*, the new app is a mirror of the old one. Lorule's job is to find every place where the mirror differs.
+> Two worlds, one truth. **Hyrule** is the legacy React Native app. **Lorule** is its native SwiftUI mirror, like the parallel world in *A Link Between Worlds*. The **Guardian** stands between them and decides what ships.
 
 **Core rule:** Nothing ships unless parity and quality gates pass. AI may explain failures, but it can never change a gate result.
 
 Jira: [LRL-1](https://kevindevops0920-1794359562414.atlassian.net/browse/LRL-1)
+
+## Components
+
+| Name | What it is |
+|---|---|
+| **Hyrule** | Legacy app: React Native (Expo), bundle `com.lorule.hyrule` |
+| **Lorule** | Native rewrite: SwiftUI, bundle `com.lorule.native` (coming next) |
+| **Mirror of Twilight** | One XCUITest suite that drives both apps and reports every difference |
+| **Guardian gate** | Release gate as code: fail-closed thresholds and a decision log |
+| **Lens of Truth** | AI failure triage (flaky / real / infrastructure); a human approves, and it can't touch the gate |
+| **Sheikah Slate** | Metrics dashboard that drives staged-rollout go/no-go |
 
 ## Layout
 
@@ -16,8 +27,9 @@ contract/            Shared source of truth for both apps
   accessibility-ids.json
   fixtures.json      Fake user, cash, assets and fee rules
 apps/
-  hyrule/            "Legacy" app: React Native (Expo), bundle com.lorule.hyrule
-  lorule/            "Native rewrite": SwiftUI, bundle com.lorule.native (coming next)
+  hyrule/            React Native (Expo)
+  lorule/            SwiftUI (coming next)
+evidence/            Gate evidence per Jira story
 ```
 
 ## Run Hyrule (needs full Xcode + an iOS simulator)
@@ -25,7 +37,8 @@ apps/
 ```bash
 cd apps/hyrule
 npm install
-npx expo run:ios        # builds a real app with its own bundle ID (don't use Expo Go)
+npx expo run:ios --configuration Release   # real app with its own bundle ID (don't use Expo Go)
+xcrun simctl launch booted com.lorule.hyrule
 ```
 
 Demo login: `link@hyrule.test` / `triforce`
