@@ -1,0 +1,5657 @@
+{
+  "checkpoints" : [
+    {
+      "a11y" : {
+        "hyrule" : {
+          "audit" : [
+
+          ],
+          "elements" : [
+            {
+              "enabled" : true,
+              "frame" : [
+                183,
+                130,
+                34,
+                52
+              ],
+              "identifier" : "",
+              "label" : "▲",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                183,
+                130,
+                34,
+                52
+              ],
+              "identifier" : "",
+              "label" : "▲",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                95,
+                188,
+                210,
+                40
+              ],
+              "identifier" : "app_title",
+              "label" : "Hyrule Wallet",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                95,
+                188,
+                210,
+                40
+              ],
+              "identifier" : "",
+              "label" : "Hyrule Wallet",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                91,
+                235,
+                219,
+                18
+              ],
+              "identifier" : "login_demo_hint",
+              "label" : "Demo: link@hyrule.test \/ triforce",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                91,
+                235,
+                219,
+                18
+              ],
+              "identifier" : "",
+              "label" : "Demo: link@hyrule.test \/ triforce",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                21,
+                294,
+                360,
+                44
+              ],
+              "identifier" : "login_email_input",
+              "label" : "",
+              "type" : "textField",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                21,
+                356,
+                360,
+                44
+              ],
+              "identifier" : "login_password_input",
+              "label" : "",
+              "type" : "secureTextField",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                418,
+                362,
+                18
+              ],
+              "identifier" : "login_error_text",
+              "label" : "Enter your email and password.",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                418,
+                362,
+                18
+              ],
+              "identifier" : "",
+              "label" : "Enter your email and password.",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                452,
+                362,
+                47
+              ],
+              "identifier" : "login_submit_button",
+              "label" : "Sign in",
+              "type" : "button",
+              "value" : ""
+            }
+          ]
+        },
+        "lorule" : {
+          "audit" : [
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "login_demo_hint",
+              "elementLabel" : "Demo: link@hyrule.test \/ triforce",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "login_submit_button",
+              "elementLabel" : "Sign in",
+              "elementType" : "button",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this UITextField",
+              "elementIdentifier" : "login_password_input",
+              "elementLabel" : "",
+              "elementType" : "secureTextField",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this UITextField",
+              "elementIdentifier" : "login_email_input",
+              "elementLabel" : "",
+              "elementType" : "textField",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "",
+              "elementLabel" : "▲",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "app_title",
+              "elementLabel" : "Lorule Wallet",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "login_error_text",
+              "elementLabel" : "Enter your email and password.",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "contrast",
+              "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "",
+              "elementLabel" : "▲",
+              "elementType" : "staticText",
+              "summary" : "Contrast failed"
+            }
+          ],
+          "elements" : [
+            {
+              "enabled" : true,
+              "frame" : [
+                183,
+                130,
+                34,
+                52
+              ],
+              "identifier" : "",
+              "label" : "▲",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                98,
+                188,
+                205,
+                40
+              ],
+              "identifier" : "app_title",
+              "label" : "Lorule Wallet",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                91,
+                235,
+                219,
+                18
+              ],
+              "identifier" : "login_demo_hint",
+              "label" : "Demo: link@hyrule.test \/ triforce",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                19,
+                292,
+                363,
+                47
+              ],
+              "identifier" : "login_email_input",
+              "label" : "",
+              "type" : "textField",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                19,
+                354,
+                363,
+                46
+              ],
+              "identifier" : "login_password_input",
+              "label" : "",
+              "type" : "secureTextField",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                416,
+                214,
+                18
+              ],
+              "identifier" : "login_error_text",
+              "label" : "Enter your email and password.",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                450,
+                362,
+                47
+              ],
+              "identifier" : "login_submit_button",
+              "label" : "Sign in",
+              "type" : "button",
+              "value" : ""
+            }
+          ]
+        }
+      },
+      "findings" : [
+
+      ],
+      "hyrule" : {
+        "app_title" : "Hyrule Wallet",
+        "login_demo_hint" : "Demo: link@hyrule.test \/ triforce",
+        "login_email_input" : "<input>",
+        "login_error_text" : "Enter your email and password.",
+        "login_password_input" : "<input>",
+        "login_submit_button" : "Sign in"
+      },
+      "lorule" : {
+        "app_title" : "Lorule Wallet",
+        "login_demo_hint" : "Demo: link@hyrule.test \/ triforce",
+        "login_email_input" : "<input>",
+        "login_error_text" : "Enter your email and password.",
+        "login_password_input" : "<input>",
+        "login_submit_button" : "Sign in"
+      },
+      "name" : "login_empty_submit"
+    },
+    {
+      "a11y" : {
+        "hyrule" : {
+          "audit" : [
+
+          ],
+          "elements" : [
+            {
+              "enabled" : true,
+              "frame" : [
+                183,
+                130,
+                34,
+                52
+              ],
+              "identifier" : "",
+              "label" : "▲",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                183,
+                130,
+                34,
+                52
+              ],
+              "identifier" : "",
+              "label" : "▲",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                95,
+                188,
+                210,
+                40
+              ],
+              "identifier" : "app_title",
+              "label" : "Hyrule Wallet",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                95,
+                188,
+                210,
+                40
+              ],
+              "identifier" : "",
+              "label" : "Hyrule Wallet",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                91,
+                235,
+                219,
+                18
+              ],
+              "identifier" : "login_demo_hint",
+              "label" : "Demo: link@hyrule.test \/ triforce",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                91,
+                235,
+                219,
+                18
+              ],
+              "identifier" : "",
+              "label" : "Demo: link@hyrule.test \/ triforce",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                21,
+                294,
+                360,
+                44
+              ],
+              "identifier" : "login_email_input",
+              "label" : "",
+              "type" : "textField",
+              "value" : "link@hyrule.test"
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                21,
+                356,
+                360,
+                44
+              ],
+              "identifier" : "login_password_input",
+              "label" : "",
+              "type" : "secureTextField",
+              "value" : "••••••••••••••"
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                418,
+                362,
+                18
+              ],
+              "identifier" : "login_error_text",
+              "label" : "Incorrect email or password.",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                418,
+                362,
+                18
+              ],
+              "identifier" : "",
+              "label" : "Incorrect email or password.",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                452,
+                362,
+                47
+              ],
+              "identifier" : "login_submit_button",
+              "label" : "Sign in",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                0,
+                539,
+                402,
+                335
+              ],
+              "identifier" : "inputView",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                0,
+                539,
+                402,
+                44
+              ],
+              "identifier" : "SystemInputAssistantView",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                0,
+                539,
+                402,
+                44
+              ],
+              "identifier" : "CenterPageView",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                30,
+                539,
+                342,
+                44
+              ],
+              "identifier" : "",
+              "label" : "Passwords",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                150,
+                553,
+                13,
+                23
+              ],
+              "identifier" : "kb-autofill-key",
+              "label" : "",
+              "type" : "image",
+              "value" : ""
+            },
+            {
+              "enabled" : false,
+              "frame" : [
+                325,
+                805,
+                68,
+                68
+              ],
+              "identifier" : "dictation",
+              "label" : "Dictate",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                325,
+                805,
+                0,
+                0
+              ],
+              "identifier" : "",
+              "label" : "",
+              "type" : "staticText",
+              "value" : ""
+            }
+          ]
+        },
+        "lorule" : {
+          "audit" : [
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "login_demo_hint",
+              "elementLabel" : "Demo: link@hyrule.test \/ triforce",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this UIFieldEditor",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "login_submit_button",
+              "elementLabel" : "Sign in",
+              "elementType" : "button",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this UITextField",
+              "elementIdentifier" : "login_password_input",
+              "elementLabel" : "",
+              "elementType" : "secureTextField",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this UITextField",
+              "elementIdentifier" : "login_email_input",
+              "elementLabel" : "",
+              "elementType" : "textField",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "",
+              "elementLabel" : "▲",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "app_title",
+              "elementLabel" : "Lorule Wallet",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "login_error_text",
+              "elementLabel" : "Incorrect email or password.",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "contrast",
+              "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "",
+              "elementLabel" : "▲",
+              "elementType" : "staticText",
+              "summary" : "Contrast failed"
+            }
+          ],
+          "elements" : [
+            {
+              "enabled" : true,
+              "frame" : [
+                183,
+                130,
+                34,
+                52
+              ],
+              "identifier" : "",
+              "label" : "▲",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                98,
+                188,
+                205,
+                40
+              ],
+              "identifier" : "app_title",
+              "label" : "Lorule Wallet",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                91,
+                235,
+                219,
+                18
+              ],
+              "identifier" : "login_demo_hint",
+              "label" : "Demo: link@hyrule.test \/ triforce",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                19,
+                292,
+                363,
+                47
+              ],
+              "identifier" : "login_email_input",
+              "label" : "",
+              "type" : "textField",
+              "value" : "link@hyrule.test"
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                19,
+                354,
+                363,
+                45
+              ],
+              "identifier" : "login_password_input",
+              "label" : "",
+              "type" : "secureTextField",
+              "value" : "••••••••••••••"
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                415,
+                194,
+                18
+              ],
+              "identifier" : "login_error_text",
+              "label" : "Incorrect email or password.",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                449,
+                362,
+                47
+              ],
+              "identifier" : "login_submit_button",
+              "label" : "Sign in",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                0,
+                539,
+                402,
+                335
+              ],
+              "identifier" : "inputView",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                0,
+                539,
+                402,
+                44
+              ],
+              "identifier" : "SystemInputAssistantView",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                0,
+                539,
+                402,
+                44
+              ],
+              "identifier" : "CenterPageView",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                30,
+                539,
+                342,
+                44
+              ],
+              "identifier" : "",
+              "label" : "Passwords",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                150,
+                553,
+                13,
+                23
+              ],
+              "identifier" : "kb-autofill-key",
+              "label" : "",
+              "type" : "image",
+              "value" : ""
+            },
+            {
+              "enabled" : false,
+              "frame" : [
+                325,
+                805,
+                68,
+                68
+              ],
+              "identifier" : "dictation",
+              "label" : "Dictate",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                325,
+                805,
+                0,
+                0
+              ],
+              "identifier" : "",
+              "label" : "",
+              "type" : "staticText",
+              "value" : ""
+            }
+          ]
+        }
+      },
+      "findings" : [
+
+      ],
+      "hyrule" : {
+        "app_title" : "Hyrule Wallet",
+        "login_demo_hint" : "Demo: link@hyrule.test \/ triforce",
+        "login_email_input" : "<input>",
+        "login_error_text" : "Incorrect email or password.",
+        "login_password_input" : "<input>",
+        "login_submit_button" : "Sign in"
+      },
+      "lorule" : {
+        "app_title" : "Lorule Wallet",
+        "login_demo_hint" : "Demo: link@hyrule.test \/ triforce",
+        "login_email_input" : "<input>",
+        "login_error_text" : "Incorrect email or password.",
+        "login_password_input" : "<input>",
+        "login_submit_button" : "Sign in"
+      },
+      "name" : "login_wrong_password"
+    },
+    {
+      "a11y" : {
+        "hyrule" : {
+          "audit" : [
+            {
+              "auditType" : "sufficientElementDescription",
+              "detail" : "The accessibilityLabel of this RCTAccessibilityElement is not human-readable.",
+              "elementIdentifier" : "",
+              "elementLabel" : "$3,112.05",
+              "elementType" : "staticText",
+              "summary" : "Label not human-readable"
+            },
+            {
+              "auditType" : "sufficientElementDescription",
+              "detail" : "The accessibilityLabel of this RCTAccessibilityElement is not human-readable.",
+              "elementIdentifier" : "",
+              "elementLabel" : "$150.00",
+              "elementType" : "staticText",
+              "summary" : "Label not human-readable"
+            },
+            {
+              "auditType" : "sufficientElementDescription",
+              "detail" : "The accessibilityLabel of this RCTAccessibilityElement is not human-readable.",
+              "elementIdentifier" : "",
+              "elementLabel" : "$40.80",
+              "elementType" : "staticText",
+              "summary" : "Label not human-readable"
+            },
+            {
+              "auditType" : "sufficientElementDescription",
+              "detail" : "The accessibilityLabel of this RCTAccessibilityElement is not human-readable.",
+              "elementIdentifier" : "",
+              "elementLabel" : "$421.25",
+              "elementType" : "staticText",
+              "summary" : "Label not human-readable"
+            },
+            {
+              "auditType" : "elementDetection",
+              "detail" : "This element appears to display text that should be represented using the accessibility API.",
+              "summary" : "Potentially inaccessible text"
+            },
+            {
+              "auditType" : "elementDetection",
+              "detail" : "This element appears to display text that should be represented using the accessibility API.",
+              "summary" : "Potentially inaccessible text"
+            }
+          ],
+          "elements" : [
+            {
+              "enabled" : true,
+              "frame" : [
+                167,
+                73,
+                68,
+                20
+              ],
+              "identifier" : "",
+              "label" : "Portfolio",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                152,
+                329,
+                15
+              ],
+              "identifier" : "",
+              "label" : "TOTAL BALANCE",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                152,
+                329,
+                15
+              ],
+              "identifier" : "",
+              "label" : "TOTAL BALANCE",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                176,
+                329,
+                40
+              ],
+              "identifier" : "portfolio_total_text",
+              "label" : "$3,112.05",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                176,
+                329,
+                40
+              ],
+              "identifier" : "",
+              "label" : "$3,112.05",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                224,
+                329,
+                18
+              ],
+              "identifier" : "portfolio_cash_text",
+              "label" : "Cash $2,500.00",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                224,
+                329,
+                18
+              ],
+              "identifier" : "",
+              "label" : "Cash $2,500.00",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                275,
+                362,
+                15
+              ],
+              "identifier" : "",
+              "label" : "ASSETS",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                275,
+                362,
+                15
+              ],
+              "identifier" : "",
+              "label" : "ASSETS",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                306,
+                362,
+                72
+              ],
+              "identifier" : "asset_row_RUP",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                323,
+                189,
+                19
+              ],
+              "identifier" : "",
+              "label" : "Rupee",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                323,
+                189,
+                19
+              ],
+              "identifier" : "",
+              "label" : "Rupee",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                308,
+                325,
+                57,
+                35
+              ],
+              "identifier" : "asset_buy_RUP",
+              "label" : "Buy",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                237,
+                333,
+                59,
+                19
+              ],
+              "identifier" : "asset_value_RUP",
+              "label" : "$150.00",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                237,
+                333,
+                59,
+                19
+              ],
+              "identifier" : "",
+              "label" : "$150.00",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                344,
+                189,
+                18
+              ],
+              "identifier" : "asset_qty_RUP",
+              "label" : "120 RUP",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                344,
+                189,
+                18
+              ],
+              "identifier" : "",
+              "label" : "120 RUP",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                394,
+                362,
+                72
+              ],
+              "identifier" : "asset_row_KOR",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                410,
+                195,
+                19
+              ],
+              "identifier" : "",
+              "label" : "Korok Seed",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                410,
+                195,
+                19
+              ],
+              "identifier" : "",
+              "label" : "Korok Seed",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                308,
+                412,
+                57,
+                35
+              ],
+              "identifier" : "asset_buy_KOR",
+              "label" : "Buy",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                244,
+                420,
+                52,
+                19
+              ],
+              "identifier" : "asset_value_KOR",
+              "label" : "$40.80",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                244,
+                420,
+                52,
+                19
+              ],
+              "identifier" : "",
+              "label" : "$40.80",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                432,
+                195,
+                18
+              ],
+              "identifier" : "asset_qty_KOR",
+              "label" : "12 KOR",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                432,
+                195,
+                18
+              ],
+              "identifier" : "",
+              "label" : "12 KOR",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                482,
+                362,
+                72
+              ],
+              "identifier" : "asset_row_TRI",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                498,
+                189,
+                19
+              ],
+              "identifier" : "",
+              "label" : "Triforce Shard",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                498,
+                189,
+                19
+              ],
+              "identifier" : "",
+              "label" : "Triforce Shard",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                308,
+                500,
+                57,
+                35
+              ],
+              "identifier" : "asset_buy_TRI",
+              "label" : "Buy",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                237,
+                508,
+                59,
+                19
+              ],
+              "identifier" : "asset_value_TRI",
+              "label" : "$421.25",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                237,
+                508,
+                59,
+                19
+              ],
+              "identifier" : "",
+              "label" : "$421.25",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                520,
+                189,
+                18
+              ],
+              "identifier" : "asset_qty_TRI",
+              "label" : "0.5 TRI",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                520,
+                189,
+                18
+              ],
+              "identifier" : "",
+              "label" : "0.5 TRI",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                570,
+                362,
+                49
+              ],
+              "identifier" : "sign_out_button",
+              "label" : "Sign out",
+              "type" : "button",
+              "value" : ""
+            }
+          ]
+        },
+        "lorule" : {
+          "audit" : [
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "portfolio_total_text",
+              "elementLabel" : "$3,112.05",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "",
+              "elementLabel" : "ASSETS",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "sign_out_button",
+              "elementLabel" : "Sign out",
+              "elementType" : "button",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "",
+              "elementLabel" : "Rupee",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "asset_value_RUP",
+              "elementLabel" : "$150.00",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "asset_buy_TRI",
+              "elementLabel" : "Buy",
+              "elementType" : "button",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "asset_buy_KOR",
+              "elementLabel" : "Buy",
+              "elementType" : "button",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "portfolio_cash_text",
+              "elementLabel" : "Cash $2,500.00",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "asset_qty_RUP",
+              "elementLabel" : "120 RUP",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "asset_qty_TRI",
+              "elementLabel" : "0.5 TRI",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "asset_qty_KOR",
+              "elementLabel" : "12 KOR",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "asset_value_KOR",
+              "elementLabel" : "$40.80",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "",
+              "elementLabel" : "TOTAL BALANCE",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "asset_buy_RUP",
+              "elementLabel" : "Buy",
+              "elementType" : "button",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "",
+              "elementLabel" : "Triforce Shard",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "",
+              "elementLabel" : "Korok Seed",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "asset_value_TRI",
+              "elementLabel" : "$421.25",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "elementDetection",
+              "detail" : "This element appears to display text that should be represented using the accessibility API.",
+              "summary" : "Potentially inaccessible text"
+            },
+            {
+              "auditType" : "elementDetection",
+              "detail" : "This element appears to display text that should be represented using the accessibility API.",
+              "summary" : "Potentially inaccessible text"
+            },
+            {
+              "auditType" : "elementDetection",
+              "detail" : "This element appears to display text that should be represented using the accessibility API.",
+              "summary" : "Potentially inaccessible text"
+            },
+            {
+              "auditType" : "elementDetection",
+              "detail" : "This element appears to display text that should be represented using the accessibility API.",
+              "summary" : "Potentially inaccessible text"
+            }
+          ],
+          "elements" : [
+            {
+              "enabled" : true,
+              "frame" : [
+                57,
+                335,
+                80,
+                60
+              ],
+              "identifier" : "",
+              "label" : "",
+              "type" : "image",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                71,
+                417,
+                260,
+                20
+              ],
+              "identifier" : "",
+              "label" : "Save Password?",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                71,
+                444,
+                260,
+                58
+              ],
+              "identifier" : "",
+              "label" : "Securely store your password so it’s filled automatically the next time you need it.",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                57,
+                523,
+                140,
+                48
+              ],
+              "identifier" : "",
+              "label" : "Not Now",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                205,
+                523,
+                140,
+                48
+              ],
+              "identifier" : "",
+              "label" : "Save",
+              "type" : "button",
+              "value" : ""
+            }
+          ]
+        }
+      },
+      "findings" : [
+
+      ],
+      "hyrule" : {
+        "asset_buy_KOR" : "Buy",
+        "asset_buy_RUP" : "Buy",
+        "asset_buy_TRI" : "Buy",
+        "asset_qty_KOR" : "12 KOR",
+        "asset_qty_RUP" : "120 RUP",
+        "asset_qty_TRI" : "0.5 TRI",
+        "asset_row_KOR" : "<present>",
+        "asset_row_RUP" : "<present>",
+        "asset_row_TRI" : "<present>",
+        "asset_value_KOR" : "$40.80",
+        "asset_value_RUP" : "$150.00",
+        "asset_value_TRI" : "$421.25",
+        "portfolio_cash_text" : "Cash $2,500.00",
+        "portfolio_total_text" : "$3,112.05",
+        "sign_out_button" : "Sign out"
+      },
+      "lorule" : {
+        "asset_buy_KOR" : "Buy",
+        "asset_buy_RUP" : "Buy",
+        "asset_buy_TRI" : "Buy",
+        "asset_qty_KOR" : "12 KOR",
+        "asset_qty_RUP" : "120 RUP",
+        "asset_qty_TRI" : "0.5 TRI",
+        "asset_row_KOR" : "<present>",
+        "asset_row_RUP" : "<present>",
+        "asset_row_TRI" : "<present>",
+        "asset_value_KOR" : "$40.80",
+        "asset_value_RUP" : "$150.00",
+        "asset_value_TRI" : "$421.25",
+        "portfolio_cash_text" : "Cash $2,500.00",
+        "portfolio_total_text" : "$3,112.05",
+        "sign_out_button" : "Sign out"
+      },
+      "name" : "portfolio_fresh"
+    },
+    {
+      "a11y" : {
+        "hyrule" : {
+          "audit" : [
+
+          ],
+          "elements" : [
+            {
+              "enabled" : true,
+              "frame" : [
+                16,
+                62,
+                117,
+                44
+              ],
+              "identifier" : "BackButton",
+              "label" : "Portfolio",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                158,
+                73,
+                85,
+                20
+              ],
+              "identifier" : "",
+              "label" : "Buy Rupee",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                152,
+                329,
+                19
+              ],
+              "identifier" : "buy_price_text",
+              "label" : "1 RUP = $1.25",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                152,
+                329,
+                19
+              ],
+              "identifier" : "",
+              "label" : "1 RUP = $1.25",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                179,
+                329,
+                18
+              ],
+              "identifier" : "buy_cash_text",
+              "label" : "Available $2,500.00",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                179,
+                329,
+                18
+              ],
+              "identifier" : "",
+              "label" : "Available $2,500.00",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                230,
+                362,
+                15
+              ],
+              "identifier" : "",
+              "label" : "AMOUNT (USD)",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                230,
+                362,
+                15
+              ],
+              "identifier" : "",
+              "label" : "AMOUNT (USD)",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                21,
+                262,
+                360,
+                57
+              ],
+              "identifier" : "buy_amount_input",
+              "label" : "",
+              "type" : "textField",
+              "value" : ""
+            },
+            {
+              "enabled" : false,
+              "frame" : [
+                20,
+                337,
+                362,
+                47
+              ],
+              "identifier" : "buy_review_button",
+              "label" : "Review order",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                0,
+                566,
+                402,
+                308
+              ],
+              "identifier" : "inputView",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : false,
+              "frame" : [
+                325,
+                805,
+                68,
+                68
+              ],
+              "identifier" : "dictation",
+              "label" : "Dictate",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                325,
+                805,
+                0,
+                0
+              ],
+              "identifier" : "",
+              "label" : "",
+              "type" : "staticText",
+              "value" : ""
+            }
+          ]
+        },
+        "lorule" : {
+          "audit" : [
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "buy_price_text",
+              "elementLabel" : "1 RUP = $1.25",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "buy_cash_text",
+              "elementLabel" : "Available $2,500.00",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "",
+              "elementLabel" : "AMOUNT (USD)",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this UITextField",
+              "elementIdentifier" : "buy_amount_input",
+              "elementLabel" : "",
+              "elementType" : "textField",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "buy_review_button",
+              "elementLabel" : "Review order",
+              "elementType" : "button",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "contrast",
+              "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "buy_review_button",
+              "elementLabel" : "Review order",
+              "elementType" : "button",
+              "summary" : "Contrast failed"
+            }
+          ],
+          "elements" : [
+            {
+              "enabled" : true,
+              "frame" : [
+                16,
+                62,
+                44,
+                44
+              ],
+              "identifier" : "BackButton",
+              "label" : "Portfolio",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                158,
+                73,
+                85,
+                20
+              ],
+              "identifier" : "",
+              "label" : "Buy Rupee",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                152,
+                100,
+                19
+              ],
+              "identifier" : "buy_price_text",
+              "label" : "1 RUP = $1.25",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                179,
+                135,
+                18
+              ],
+              "identifier" : "buy_cash_text",
+              "label" : "Available $2,500.00",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                229,
+                100,
+                15
+              ],
+              "identifier" : "",
+              "label" : "AMOUNT (USD)",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                19,
+                260,
+                363,
+                60
+              ],
+              "identifier" : "buy_amount_input",
+              "label" : "",
+              "type" : "textField",
+              "value" : ""
+            },
+            {
+              "enabled" : false,
+              "frame" : [
+                20,
+                336,
+                362,
+                47
+              ],
+              "identifier" : "buy_review_button",
+              "label" : "Review order",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                0,
+                566,
+                402,
+                308
+              ],
+              "identifier" : "inputView",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : false,
+              "frame" : [
+                325,
+                805,
+                68,
+                68
+              ],
+              "identifier" : "dictation",
+              "label" : "Dictate",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                325,
+                805,
+                0,
+                0
+              ],
+              "identifier" : "",
+              "label" : "",
+              "type" : "staticText",
+              "value" : ""
+            }
+          ]
+        }
+      },
+      "findings" : [
+
+      ],
+      "hyrule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order [disabled]"
+      },
+      "lorule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order [disabled]"
+      },
+      "name" : "buy_rup_opened"
+    },
+    {
+      "a11y" : {
+        "hyrule" : {
+          "audit" : [
+
+          ],
+          "elements" : [
+            {
+              "enabled" : true,
+              "frame" : [
+                16,
+                62,
+                117,
+                44
+              ],
+              "identifier" : "BackButton",
+              "label" : "Portfolio",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                158,
+                73,
+                85,
+                20
+              ],
+              "identifier" : "",
+              "label" : "Buy Rupee",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                152,
+                329,
+                19
+              ],
+              "identifier" : "buy_price_text",
+              "label" : "1 RUP = $1.25",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                152,
+                329,
+                19
+              ],
+              "identifier" : "",
+              "label" : "1 RUP = $1.25",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                179,
+                329,
+                18
+              ],
+              "identifier" : "buy_cash_text",
+              "label" : "Available $2,500.00",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                179,
+                329,
+                18
+              ],
+              "identifier" : "",
+              "label" : "Available $2,500.00",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                230,
+                362,
+                15
+              ],
+              "identifier" : "",
+              "label" : "AMOUNT (USD)",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                230,
+                362,
+                15
+              ],
+              "identifier" : "",
+              "label" : "AMOUNT (USD)",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                21,
+                262,
+                360,
+                57
+              ],
+              "identifier" : "buy_amount_input",
+              "label" : "",
+              "type" : "textField",
+              "value" : "0.50"
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                337,
+                362,
+                18
+              ],
+              "identifier" : "buy_error_text",
+              "label" : "Minimum buy is $1.00.",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                337,
+                362,
+                18
+              ],
+              "identifier" : "",
+              "label" : "Minimum buy is $1.00.",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : false,
+              "frame" : [
+                20,
+                371,
+                362,
+                47
+              ],
+              "identifier" : "buy_review_button",
+              "label" : "Review order",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                0,
+                566,
+                402,
+                308
+              ],
+              "identifier" : "inputView",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : false,
+              "frame" : [
+                325,
+                805,
+                68,
+                68
+              ],
+              "identifier" : "dictation",
+              "label" : "Dictate",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                325,
+                805,
+                0,
+                0
+              ],
+              "identifier" : "",
+              "label" : "",
+              "type" : "staticText",
+              "value" : ""
+            }
+          ]
+        },
+        "lorule" : {
+          "audit" : [
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "buy_price_text",
+              "elementLabel" : "1 RUP = $1.25",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "buy_cash_text",
+              "elementLabel" : "Available $2,500.00",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "",
+              "elementLabel" : "AMOUNT (USD)",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this UITextField",
+              "elementIdentifier" : "buy_amount_input",
+              "elementLabel" : "",
+              "elementType" : "textField",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this UIFieldEditor",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "buy_error_text",
+              "elementLabel" : "Minimum buy is $1.00.",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "buy_review_button",
+              "elementLabel" : "Review order",
+              "elementType" : "button",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "contrast",
+              "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "buy_review_button",
+              "elementLabel" : "Review order",
+              "elementType" : "button",
+              "summary" : "Contrast failed"
+            }
+          ],
+          "elements" : [
+            {
+              "enabled" : true,
+              "frame" : [
+                16,
+                62,
+                44,
+                44
+              ],
+              "identifier" : "BackButton",
+              "label" : "Portfolio",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                158,
+                73,
+                85,
+                20
+              ],
+              "identifier" : "",
+              "label" : "Buy Rupee",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                152,
+                100,
+                19
+              ],
+              "identifier" : "buy_price_text",
+              "label" : "1 RUP = $1.25",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                179,
+                135,
+                18
+              ],
+              "identifier" : "buy_cash_text",
+              "label" : "Available $2,500.00",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                229,
+                100,
+                15
+              ],
+              "identifier" : "",
+              "label" : "AMOUNT (USD)",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                19,
+                260,
+                363,
+                60
+              ],
+              "identifier" : "buy_amount_input",
+              "label" : "",
+              "type" : "textField",
+              "value" : "0.50"
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                336,
+                152,
+                18
+              ],
+              "identifier" : "buy_error_text",
+              "label" : "Minimum buy is $1.00.",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : false,
+              "frame" : [
+                20,
+                370,
+                362,
+                47
+              ],
+              "identifier" : "buy_review_button",
+              "label" : "Review order",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                0,
+                566,
+                402,
+                308
+              ],
+              "identifier" : "inputView",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : false,
+              "frame" : [
+                325,
+                805,
+                68,
+                68
+              ],
+              "identifier" : "dictation",
+              "label" : "Dictate",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                325,
+                805,
+                0,
+                0
+              ],
+              "identifier" : "",
+              "label" : "",
+              "type" : "staticText",
+              "value" : ""
+            }
+          ]
+        }
+      },
+      "findings" : [
+
+      ],
+      "hyrule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_error_text" : "Minimum buy is $1.00.",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order [disabled]"
+      },
+      "lorule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_error_text" : "Minimum buy is $1.00.",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order [disabled]"
+      },
+      "name" : "buy_rup_below_minimum"
+    },
+    {
+      "a11y" : {
+        "hyrule" : {
+          "audit" : [
+
+          ],
+          "elements" : [
+            {
+              "enabled" : true,
+              "frame" : [
+                16,
+                62,
+                117,
+                44
+              ],
+              "identifier" : "BackButton",
+              "label" : "Portfolio",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                158,
+                73,
+                85,
+                20
+              ],
+              "identifier" : "",
+              "label" : "Buy Rupee",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                152,
+                329,
+                19
+              ],
+              "identifier" : "buy_price_text",
+              "label" : "1 RUP = $1.25",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                152,
+                329,
+                19
+              ],
+              "identifier" : "",
+              "label" : "1 RUP = $1.25",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                179,
+                329,
+                18
+              ],
+              "identifier" : "buy_cash_text",
+              "label" : "Available $2,500.00",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                179,
+                329,
+                18
+              ],
+              "identifier" : "",
+              "label" : "Available $2,500.00",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                230,
+                362,
+                15
+              ],
+              "identifier" : "",
+              "label" : "AMOUNT (USD)",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                230,
+                362,
+                15
+              ],
+              "identifier" : "",
+              "label" : "AMOUNT (USD)",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                21,
+                262,
+                360,
+                57
+              ],
+              "identifier" : "buy_amount_input",
+              "label" : "",
+              "type" : "textField",
+              "value" : "3000"
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                337,
+                362,
+                18
+              ],
+              "identifier" : "buy_error_text",
+              "label" : "Not enough cash. Available $2,500.00.",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                337,
+                362,
+                18
+              ],
+              "identifier" : "",
+              "label" : "Not enough cash. Available $2,500.00.",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : false,
+              "frame" : [
+                20,
+                371,
+                362,
+                47
+              ],
+              "identifier" : "buy_review_button",
+              "label" : "Review order",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                0,
+                566,
+                402,
+                308
+              ],
+              "identifier" : "inputView",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : false,
+              "frame" : [
+                325,
+                805,
+                68,
+                68
+              ],
+              "identifier" : "dictation",
+              "label" : "Dictate",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                325,
+                805,
+                0,
+                0
+              ],
+              "identifier" : "",
+              "label" : "",
+              "type" : "staticText",
+              "value" : ""
+            }
+          ]
+        },
+        "lorule" : {
+          "audit" : [
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "buy_price_text",
+              "elementLabel" : "1 RUP = $1.25",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "buy_cash_text",
+              "elementLabel" : "Available $2,500.00",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "",
+              "elementLabel" : "AMOUNT (USD)",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this UITextField",
+              "elementIdentifier" : "buy_amount_input",
+              "elementLabel" : "",
+              "elementType" : "textField",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this UIFieldEditor",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "buy_review_button",
+              "elementLabel" : "Review order",
+              "elementType" : "button",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "buy_error_text",
+              "elementLabel" : "Not enough cash. Available $2,500.00.",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "contrast",
+              "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "buy_review_button",
+              "elementLabel" : "Review order",
+              "elementType" : "button",
+              "summary" : "Contrast failed"
+            }
+          ],
+          "elements" : [
+            {
+              "enabled" : true,
+              "frame" : [
+                16,
+                62,
+                44,
+                44
+              ],
+              "identifier" : "BackButton",
+              "label" : "Portfolio",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                158,
+                73,
+                85,
+                20
+              ],
+              "identifier" : "",
+              "label" : "Buy Rupee",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                152,
+                100,
+                19
+              ],
+              "identifier" : "buy_price_text",
+              "label" : "1 RUP = $1.25",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                179,
+                135,
+                18
+              ],
+              "identifier" : "buy_cash_text",
+              "label" : "Available $2,500.00",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                229,
+                100,
+                15
+              ],
+              "identifier" : "",
+              "label" : "AMOUNT (USD)",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                19,
+                260,
+                363,
+                60
+              ],
+              "identifier" : "buy_amount_input",
+              "label" : "",
+              "type" : "textField",
+              "value" : "3000"
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                336,
+                263,
+                18
+              ],
+              "identifier" : "buy_error_text",
+              "label" : "Not enough cash. Available $2,500.00.",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : false,
+              "frame" : [
+                20,
+                370,
+                362,
+                47
+              ],
+              "identifier" : "buy_review_button",
+              "label" : "Review order",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                0,
+                566,
+                402,
+                308
+              ],
+              "identifier" : "inputView",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : false,
+              "frame" : [
+                325,
+                805,
+                68,
+                68
+              ],
+              "identifier" : "dictation",
+              "label" : "Dictate",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                325,
+                805,
+                0,
+                0
+              ],
+              "identifier" : "",
+              "label" : "",
+              "type" : "staticText",
+              "value" : ""
+            }
+          ]
+        }
+      },
+      "findings" : [
+
+      ],
+      "hyrule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_error_text" : "Not enough cash. Available $2,500.00.",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order [disabled]"
+      },
+      "lorule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_error_text" : "Not enough cash. Available $2,500.00.",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order [disabled]"
+      },
+      "name" : "buy_rup_over_cash"
+    },
+    {
+      "a11y" : {
+        "hyrule" : {
+          "audit" : [
+
+          ],
+          "elements" : [
+            {
+              "enabled" : true,
+              "frame" : [
+                16,
+                62,
+                117,
+                44
+              ],
+              "identifier" : "BackButton",
+              "label" : "Portfolio",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                158,
+                73,
+                85,
+                20
+              ],
+              "identifier" : "",
+              "label" : "Buy Rupee",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                152,
+                329,
+                19
+              ],
+              "identifier" : "buy_price_text",
+              "label" : "1 RUP = $1.25",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                152,
+                329,
+                19
+              ],
+              "identifier" : "",
+              "label" : "1 RUP = $1.25",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                179,
+                329,
+                18
+              ],
+              "identifier" : "buy_cash_text",
+              "label" : "Available $2,500.00",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                179,
+                329,
+                18
+              ],
+              "identifier" : "",
+              "label" : "Available $2,500.00",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                230,
+                362,
+                15
+              ],
+              "identifier" : "",
+              "label" : "AMOUNT (USD)",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                230,
+                362,
+                15
+              ],
+              "identifier" : "",
+              "label" : "AMOUNT (USD)",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                21,
+                262,
+                360,
+                57
+              ],
+              "identifier" : "buy_amount_input",
+              "label" : "",
+              "type" : "textField",
+              "value" : "1.234"
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                337,
+                362,
+                18
+              ],
+              "identifier" : "buy_error_text",
+              "label" : "Enter a valid amount.",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                337,
+                362,
+                18
+              ],
+              "identifier" : "",
+              "label" : "Enter a valid amount.",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : false,
+              "frame" : [
+                20,
+                371,
+                362,
+                47
+              ],
+              "identifier" : "buy_review_button",
+              "label" : "Review order",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                0,
+                566,
+                402,
+                308
+              ],
+              "identifier" : "inputView",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : false,
+              "frame" : [
+                325,
+                805,
+                68,
+                68
+              ],
+              "identifier" : "dictation",
+              "label" : "Dictate",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                325,
+                805,
+                0,
+                0
+              ],
+              "identifier" : "",
+              "label" : "",
+              "type" : "staticText",
+              "value" : ""
+            }
+          ]
+        },
+        "lorule" : {
+          "audit" : [
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "buy_price_text",
+              "elementLabel" : "1 RUP = $1.25",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "buy_error_text",
+              "elementLabel" : "Enter a valid amount.",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "buy_cash_text",
+              "elementLabel" : "Available $2,500.00",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "",
+              "elementLabel" : "AMOUNT (USD)",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this UITextField",
+              "elementIdentifier" : "buy_amount_input",
+              "elementLabel" : "",
+              "elementType" : "textField",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this UIFieldEditor",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "buy_review_button",
+              "elementLabel" : "Review order",
+              "elementType" : "button",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "contrast",
+              "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "buy_review_button",
+              "elementLabel" : "Review order",
+              "elementType" : "button",
+              "summary" : "Contrast failed"
+            }
+          ],
+          "elements" : [
+            {
+              "enabled" : true,
+              "frame" : [
+                16,
+                62,
+                44,
+                44
+              ],
+              "identifier" : "BackButton",
+              "label" : "Portfolio",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                158,
+                73,
+                85,
+                20
+              ],
+              "identifier" : "",
+              "label" : "Buy Rupee",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                152,
+                100,
+                19
+              ],
+              "identifier" : "buy_price_text",
+              "label" : "1 RUP = $1.25",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                179,
+                135,
+                18
+              ],
+              "identifier" : "buy_cash_text",
+              "label" : "Available $2,500.00",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                229,
+                100,
+                15
+              ],
+              "identifier" : "",
+              "label" : "AMOUNT (USD)",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                19,
+                260,
+                363,
+                60
+              ],
+              "identifier" : "buy_amount_input",
+              "label" : "",
+              "type" : "textField",
+              "value" : "1.234"
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                336,
+                144,
+                18
+              ],
+              "identifier" : "buy_error_text",
+              "label" : "Enter a valid amount.",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : false,
+              "frame" : [
+                20,
+                370,
+                362,
+                47
+              ],
+              "identifier" : "buy_review_button",
+              "label" : "Review order",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                0,
+                566,
+                402,
+                308
+              ],
+              "identifier" : "inputView",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : false,
+              "frame" : [
+                325,
+                805,
+                68,
+                68
+              ],
+              "identifier" : "dictation",
+              "label" : "Dictate",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                325,
+                805,
+                0,
+                0
+              ],
+              "identifier" : "",
+              "label" : "",
+              "type" : "staticText",
+              "value" : ""
+            }
+          ]
+        }
+      },
+      "findings" : [
+
+      ],
+      "hyrule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_error_text" : "Enter a valid amount.",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order [disabled]"
+      },
+      "lorule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_error_text" : "Enter a valid amount.",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order [disabled]"
+      },
+      "name" : "buy_rup_bad_format"
+    },
+    {
+      "a11y" : {
+        "hyrule" : {
+          "audit" : [
+
+          ],
+          "elements" : [
+            {
+              "enabled" : true,
+              "frame" : [
+                16,
+                62,
+                117,
+                44
+              ],
+              "identifier" : "BackButton",
+              "label" : "Portfolio",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                158,
+                73,
+                85,
+                20
+              ],
+              "identifier" : "",
+              "label" : "Buy Rupee",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                152,
+                329,
+                19
+              ],
+              "identifier" : "buy_price_text",
+              "label" : "1 RUP = $1.25",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                152,
+                329,
+                19
+              ],
+              "identifier" : "",
+              "label" : "1 RUP = $1.25",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                179,
+                329,
+                18
+              ],
+              "identifier" : "buy_cash_text",
+              "label" : "Available $2,500.00",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                179,
+                329,
+                18
+              ],
+              "identifier" : "",
+              "label" : "Available $2,500.00",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                230,
+                362,
+                15
+              ],
+              "identifier" : "",
+              "label" : "AMOUNT (USD)",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                230,
+                362,
+                15
+              ],
+              "identifier" : "",
+              "label" : "AMOUNT (USD)",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                21,
+                262,
+                360,
+                57
+              ],
+              "identifier" : "buy_amount_input",
+              "label" : "",
+              "type" : "textField",
+              "value" : "50"
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                353,
+                329,
+                19
+              ],
+              "identifier" : "buy_estimate_text",
+              "label" : "You get 40 RUP",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                353,
+                329,
+                19
+              ],
+              "identifier" : "",
+              "label" : "You get 40 RUP",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                380,
+                329,
+                18
+              ],
+              "identifier" : "buy_fee_text",
+              "label" : "Fee $0.99",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                380,
+                329,
+                18
+              ],
+              "identifier" : "",
+              "label" : "Fee $0.99",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                431,
+                362,
+                47
+              ],
+              "identifier" : "buy_review_button",
+              "label" : "Review order",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                0,
+                566,
+                402,
+                308
+              ],
+              "identifier" : "inputView",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : false,
+              "frame" : [
+                325,
+                805,
+                68,
+                68
+              ],
+              "identifier" : "dictation",
+              "label" : "Dictate",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                325,
+                805,
+                0,
+                0
+              ],
+              "identifier" : "",
+              "label" : "",
+              "type" : "staticText",
+              "value" : ""
+            }
+          ]
+        },
+        "lorule" : {
+          "audit" : [
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "buy_fee_text",
+              "elementLabel" : "Fee $0.99",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "buy_price_text",
+              "elementLabel" : "1 RUP = $1.25",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "buy_cash_text",
+              "elementLabel" : "Available $2,500.00",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "",
+              "elementLabel" : "AMOUNT (USD)",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this UITextField",
+              "elementIdentifier" : "buy_amount_input",
+              "elementLabel" : "",
+              "elementType" : "textField",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this UIFieldEditor",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "buy_estimate_text",
+              "elementLabel" : "You get 40 RUP",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "buy_review_button",
+              "elementLabel" : "Review order",
+              "elementType" : "button",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            }
+          ],
+          "elements" : [
+            {
+              "enabled" : true,
+              "frame" : [
+                16,
+                62,
+                44,
+                44
+              ],
+              "identifier" : "BackButton",
+              "label" : "Portfolio",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                158,
+                73,
+                85,
+                20
+              ],
+              "identifier" : "",
+              "label" : "Buy Rupee",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                152,
+                100,
+                19
+              ],
+              "identifier" : "buy_price_text",
+              "label" : "1 RUP = $1.25",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                179,
+                135,
+                18
+              ],
+              "identifier" : "buy_cash_text",
+              "label" : "Available $2,500.00",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                229,
+                100,
+                15
+              ],
+              "identifier" : "",
+              "label" : "AMOUNT (USD)",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                19,
+                260,
+                363,
+                60
+              ],
+              "identifier" : "buy_amount_input",
+              "label" : "",
+              "type" : "textField",
+              "value" : "50"
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                352,
+                114,
+                19
+              ],
+              "identifier" : "buy_estimate_text",
+              "label" : "You get 40 RUP",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                379,
+                69,
+                18
+              ],
+              "identifier" : "buy_fee_text",
+              "label" : "Fee $0.99",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                429,
+                362,
+                47
+              ],
+              "identifier" : "buy_review_button",
+              "label" : "Review order",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                0,
+                566,
+                402,
+                308
+              ],
+              "identifier" : "inputView",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : false,
+              "frame" : [
+                325,
+                805,
+                68,
+                68
+              ],
+              "identifier" : "dictation",
+              "label" : "Dictate",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                325,
+                805,
+                0,
+                0
+              ],
+              "identifier" : "",
+              "label" : "",
+              "type" : "staticText",
+              "value" : ""
+            }
+          ]
+        }
+      },
+      "findings" : [
+
+      ],
+      "hyrule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_estimate_text" : "You get 40 RUP",
+        "buy_fee_text" : "Fee $0.99",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order"
+      },
+      "lorule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_estimate_text" : "You get 40 RUP",
+        "buy_fee_text" : "Fee $0.99",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order"
+      },
+      "name" : "buy_rup_valid_50"
+    },
+    {
+      "a11y" : {
+        "hyrule" : {
+          "audit" : [
+            {
+              "auditType" : "sufficientElementDescription",
+              "detail" : "The accessibilityLabel of this RCTAccessibilityElement is not human-readable.",
+              "elementIdentifier" : "",
+              "elementLabel" : "$50.00",
+              "elementType" : "staticText",
+              "summary" : "Label not human-readable"
+            },
+            {
+              "auditType" : "sufficientElementDescription",
+              "detail" : "The accessibilityLabel of this RCTAccessibilityElement is not human-readable.",
+              "elementIdentifier" : "",
+              "elementLabel" : "$0.99",
+              "elementType" : "staticText",
+              "summary" : "Label not human-readable"
+            },
+            {
+              "auditType" : "sufficientElementDescription",
+              "detail" : "The accessibilityLabel of this RCTAccessibilityElement is not human-readable.",
+              "elementIdentifier" : "",
+              "elementLabel" : "$50.99",
+              "elementType" : "staticText",
+              "summary" : "Label not human-readable"
+            }
+          ],
+          "elements" : [
+            {
+              "enabled" : true,
+              "frame" : [
+                16,
+                62,
+                135,
+                44
+              ],
+              "identifier" : "BackButton",
+              "label" : "Buy Rupee",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                163,
+                73,
+                104,
+                20
+              ],
+              "identifier" : "",
+              "label" : "Review order",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                268,
+                152,
+                97,
+                19
+              ],
+              "identifier" : "review_asset_text",
+              "label" : "Rupee (RUP)",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                268,
+                152,
+                97,
+                19
+              ],
+              "identifier" : "",
+              "label" : "Rupee (RUP)",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                153,
+                38,
+                18
+              ],
+              "identifier" : "",
+              "label" : "Asset",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                153,
+                38,
+                18
+              ],
+              "identifier" : "",
+              "label" : "Asset",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                310,
+                220,
+                55,
+                19
+              ],
+              "identifier" : "review_amount_text",
+              "label" : "$50.00",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                310,
+                220,
+                55,
+                19
+              ],
+              "identifier" : "",
+              "label" : "$50.00",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                221,
+                53,
+                18
+              ],
+              "identifier" : "",
+              "label" : "Amount",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                221,
+                53,
+                18
+              ],
+              "identifier" : "",
+              "label" : "Amount",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                320,
+                288,
+                45,
+                19
+              ],
+              "identifier" : "review_fee_text",
+              "label" : "$0.99",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                320,
+                288,
+                45,
+                19
+              ],
+              "identifier" : "",
+              "label" : "$0.99",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                289,
+                25,
+                18
+              ],
+              "identifier" : "",
+              "label" : "Fee",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                289,
+                25,
+                18
+              ],
+              "identifier" : "",
+              "label" : "Fee",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                310,
+                356,
+                55,
+                19
+              ],
+              "identifier" : "review_total_text",
+              "label" : "$50.99",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                310,
+                356,
+                55,
+                19
+              ],
+              "identifier" : "",
+              "label" : "$50.99",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                357,
+                33,
+                18
+              ],
+              "identifier" : "",
+              "label" : "Total",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                357,
+                33,
+                18
+              ],
+              "identifier" : "",
+              "label" : "Total",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                308,
+                424,
+                57,
+                19
+              ],
+              "identifier" : "review_qty_text",
+              "label" : "40 RUP",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                308,
+                424,
+                57,
+                19
+              ],
+              "identifier" : "",
+              "label" : "40 RUP",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                425,
+                52,
+                18
+              ],
+              "identifier" : "",
+              "label" : "You get",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                425,
+                52,
+                18
+              ],
+              "identifier" : "",
+              "label" : "You get",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                476,
+                362,
+                47
+              ],
+              "identifier" : "review_confirm_button",
+              "label" : "Confirm purchase",
+              "type" : "button",
+              "value" : ""
+            }
+          ]
+        },
+        "lorule" : {
+          "audit" : [
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "",
+              "elementLabel" : "Asset",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "review_qty_text",
+              "elementLabel" : "40 RUP",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "review_confirm_button",
+              "elementLabel" : "Confirm purchase",
+              "elementType" : "button",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "",
+              "elementLabel" : "Fee",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "",
+              "elementLabel" : "Total",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "review_total_text",
+              "elementLabel" : "$50.99",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "",
+              "elementLabel" : "You get",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "review_fee_text",
+              "elementLabel" : "$0.99",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "review_asset_text",
+              "elementLabel" : "Rupee (RUP)",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "review_amount_text",
+              "elementLabel" : "$50.00",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "",
+              "elementLabel" : "Amount",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "sufficientElementDescription",
+              "detail" : "The accessibilityLabel of this SwiftUI.AccessibilityNode is not human-readable.",
+              "elementIdentifier" : "review_amount_text",
+              "elementLabel" : "$50.00",
+              "elementType" : "staticText",
+              "summary" : "Label not human-readable"
+            },
+            {
+              "auditType" : "sufficientElementDescription",
+              "detail" : "The accessibilityLabel of this SwiftUI.AccessibilityNode is not human-readable.",
+              "elementIdentifier" : "review_fee_text",
+              "elementLabel" : "$0.99",
+              "elementType" : "staticText",
+              "summary" : "Label not human-readable"
+            },
+            {
+              "auditType" : "sufficientElementDescription",
+              "detail" : "The accessibilityLabel of this SwiftUI.AccessibilityNode is not human-readable.",
+              "elementIdentifier" : "review_total_text",
+              "elementLabel" : "$50.99",
+              "elementType" : "staticText",
+              "summary" : "Label not human-readable"
+            }
+          ],
+          "elements" : [
+            {
+              "enabled" : true,
+              "frame" : [
+                16,
+                62,
+                44,
+                44
+              ],
+              "identifier" : "BackButton",
+              "label" : "Buy Rupee",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                149,
+                73,
+                104,
+                20
+              ],
+              "identifier" : "",
+              "label" : "Review order",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                152,
+                38,
+                18
+              ],
+              "identifier" : "",
+              "label" : "Asset",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                268,
+                152,
+                97,
+                19
+              ],
+              "identifier" : "review_asset_text",
+              "label" : "Rupee (RUP)",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                311,
+                219,
+                55,
+                19
+              ],
+              "identifier" : "review_amount_text",
+              "label" : "$50.00",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                220,
+                53,
+                18
+              ],
+              "identifier" : "",
+              "label" : "Amount",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                321,
+                286,
+                45,
+                19
+              ],
+              "identifier" : "review_fee_text",
+              "label" : "$0.99",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                287,
+                25,
+                18
+              ],
+              "identifier" : "",
+              "label" : "Fee",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                354,
+                33,
+                18
+              ],
+              "identifier" : "",
+              "label" : "Total",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                311,
+                354,
+                55,
+                19
+              ],
+              "identifier" : "review_total_text",
+              "label" : "$50.99",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                308,
+                421,
+                57,
+                19
+              ],
+              "identifier" : "review_qty_text",
+              "label" : "40 RUP",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                422,
+                52,
+                18
+              ],
+              "identifier" : "",
+              "label" : "You get",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                472,
+                362,
+                47
+              ],
+              "identifier" : "review_confirm_button",
+              "label" : "Confirm purchase",
+              "type" : "button",
+              "value" : ""
+            }
+          ]
+        }
+      },
+      "findings" : [
+
+      ],
+      "hyrule" : {
+        "review_amount_text" : "$50.00",
+        "review_asset_text" : "Rupee (RUP)",
+        "review_confirm_button" : "Confirm purchase",
+        "review_fee_text" : "$0.99",
+        "review_qty_text" : "40 RUP",
+        "review_total_text" : "$50.99"
+      },
+      "lorule" : {
+        "review_amount_text" : "$50.00",
+        "review_asset_text" : "Rupee (RUP)",
+        "review_confirm_button" : "Confirm purchase",
+        "review_fee_text" : "$0.99",
+        "review_qty_text" : "40 RUP",
+        "review_total_text" : "$50.99"
+      },
+      "name" : "review_rup_50"
+    },
+    {
+      "a11y" : {
+        "hyrule" : {
+          "audit" : [
+
+          ],
+          "elements" : [
+            {
+              "enabled" : true,
+              "frame" : [
+                149,
+                73,
+                104,
+                20
+              ],
+              "identifier" : "",
+              "label" : "Review order",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                183,
+                168,
+                35,
+                43
+              ],
+              "identifier" : "",
+              "label" : "✦",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                183,
+                168,
+                35,
+                43
+              ],
+              "identifier" : "",
+              "label" : "✦",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                84,
+                220,
+                233,
+                31
+              ],
+              "identifier" : "order_success_text",
+              "label" : "Purchase complete",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                84,
+                220,
+                233,
+                31
+              ],
+              "identifier" : "",
+              "label" : "Purchase complete",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                164,
+                259,
+                73,
+                18
+              ],
+              "identifier" : "order_id_text",
+              "label" : "ORD-0001",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                164,
+                259,
+                73,
+                18
+              ],
+              "identifier" : "",
+              "label" : "ORD-0001",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                325,
+                362,
+                47
+              ],
+              "identifier" : "order_done_button",
+              "label" : "Done",
+              "type" : "button",
+              "value" : ""
+            }
+          ]
+        },
+        "lorule" : {
+          "audit" : [
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "order_done_button",
+              "elementLabel" : "Done",
+              "elementType" : "button",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "order_id_text",
+              "elementLabel" : "ORD-0001",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "",
+              "elementLabel" : "✦",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "order_success_text",
+              "elementLabel" : "Purchase complete",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "contrast",
+              "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "",
+              "elementLabel" : "✦",
+              "elementType" : "staticText",
+              "summary" : "Contrast failed"
+            }
+          ],
+          "elements" : [
+            {
+              "enabled" : true,
+              "frame" : [
+                149,
+                73,
+                104,
+                20
+              ],
+              "identifier" : "",
+              "label" : "Review order",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                183,
+                168,
+                35,
+                52
+              ],
+              "identifier" : "",
+              "label" : "✦",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                84,
+                228,
+                233,
+                31
+              ],
+              "identifier" : "order_success_text",
+              "label" : "Purchase complete",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                164,
+                268,
+                73,
+                18
+              ],
+              "identifier" : "order_id_text",
+              "label" : "ORD-0001",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                334,
+                362,
+                47
+              ],
+              "identifier" : "order_done_button",
+              "label" : "Done",
+              "type" : "button",
+              "value" : ""
+            }
+          ]
+        }
+      },
+      "findings" : [
+
+      ],
+      "hyrule" : {
+        "order_done_button" : "Done",
+        "order_id_text" : "ORD-0001",
+        "order_success_text" : "Purchase complete"
+      },
+      "lorule" : {
+        "order_done_button" : "Done",
+        "order_id_text" : "ORD-0001",
+        "order_success_text" : "Purchase complete"
+      },
+      "name" : "order_complete"
+    },
+    {
+      "a11y" : {
+        "hyrule" : {
+          "audit" : [
+            {
+              "auditType" : "sufficientElementDescription",
+              "detail" : "The accessibilityLabel of this RCTAccessibilityElement is not human-readable.",
+              "elementIdentifier" : "",
+              "elementLabel" : "$3,111.06",
+              "elementType" : "staticText",
+              "summary" : "Label not human-readable"
+            },
+            {
+              "auditType" : "sufficientElementDescription",
+              "detail" : "The accessibilityLabel of this RCTAccessibilityElement is not human-readable.",
+              "elementIdentifier" : "",
+              "elementLabel" : "$200.00",
+              "elementType" : "staticText",
+              "summary" : "Label not human-readable"
+            },
+            {
+              "auditType" : "sufficientElementDescription",
+              "detail" : "The accessibilityLabel of this RCTAccessibilityElement is not human-readable.",
+              "elementIdentifier" : "",
+              "elementLabel" : "$40.80",
+              "elementType" : "staticText",
+              "summary" : "Label not human-readable"
+            },
+            {
+              "auditType" : "sufficientElementDescription",
+              "detail" : "The accessibilityLabel of this RCTAccessibilityElement is not human-readable.",
+              "elementIdentifier" : "",
+              "elementLabel" : "$421.25",
+              "elementType" : "staticText",
+              "summary" : "Label not human-readable"
+            },
+            {
+              "auditType" : "elementDetection",
+              "detail" : "This element appears to display text that should be represented using the accessibility API.",
+              "summary" : "Potentially inaccessible text"
+            },
+            {
+              "auditType" : "elementDetection",
+              "detail" : "This element appears to display text that should be represented using the accessibility API.",
+              "summary" : "Potentially inaccessible text"
+            }
+          ],
+          "elements" : [
+            {
+              "enabled" : true,
+              "frame" : [
+                167,
+                73,
+                68,
+                20
+              ],
+              "identifier" : "",
+              "label" : "Portfolio",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                152,
+                329,
+                15
+              ],
+              "identifier" : "",
+              "label" : "TOTAL BALANCE",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                152,
+                329,
+                15
+              ],
+              "identifier" : "",
+              "label" : "TOTAL BALANCE",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                176,
+                329,
+                40
+              ],
+              "identifier" : "portfolio_total_text",
+              "label" : "$3,111.06",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                176,
+                329,
+                40
+              ],
+              "identifier" : "",
+              "label" : "$3,111.06",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                224,
+                329,
+                18
+              ],
+              "identifier" : "portfolio_cash_text",
+              "label" : "Cash $2,449.01",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                224,
+                329,
+                18
+              ],
+              "identifier" : "",
+              "label" : "Cash $2,449.01",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                275,
+                362,
+                15
+              ],
+              "identifier" : "",
+              "label" : "ASSETS",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                275,
+                362,
+                15
+              ],
+              "identifier" : "",
+              "label" : "ASSETS",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                306,
+                362,
+                72
+              ],
+              "identifier" : "asset_row_RUP",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                323,
+                186,
+                19
+              ],
+              "identifier" : "",
+              "label" : "Rupee",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                323,
+                186,
+                19
+              ],
+              "identifier" : "",
+              "label" : "Rupee",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                308,
+                325,
+                57,
+                35
+              ],
+              "identifier" : "asset_buy_RUP",
+              "label" : "Buy",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                235,
+                333,
+                61,
+                19
+              ],
+              "identifier" : "asset_value_RUP",
+              "label" : "$200.00",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                235,
+                333,
+                61,
+                19
+              ],
+              "identifier" : "",
+              "label" : "$200.00",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                344,
+                186,
+                18
+              ],
+              "identifier" : "asset_qty_RUP",
+              "label" : "160 RUP",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                344,
+                186,
+                18
+              ],
+              "identifier" : "",
+              "label" : "160 RUP",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                394,
+                362,
+                72
+              ],
+              "identifier" : "asset_row_KOR",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                410,
+                195,
+                19
+              ],
+              "identifier" : "",
+              "label" : "Korok Seed",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                410,
+                195,
+                19
+              ],
+              "identifier" : "",
+              "label" : "Korok Seed",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                308,
+                412,
+                57,
+                35
+              ],
+              "identifier" : "asset_buy_KOR",
+              "label" : "Buy",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                244,
+                420,
+                52,
+                19
+              ],
+              "identifier" : "asset_value_KOR",
+              "label" : "$40.80",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                244,
+                420,
+                52,
+                19
+              ],
+              "identifier" : "",
+              "label" : "$40.80",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                432,
+                195,
+                18
+              ],
+              "identifier" : "asset_qty_KOR",
+              "label" : "12 KOR",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                432,
+                195,
+                18
+              ],
+              "identifier" : "",
+              "label" : "12 KOR",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                482,
+                362,
+                72
+              ],
+              "identifier" : "asset_row_TRI",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                498,
+                189,
+                19
+              ],
+              "identifier" : "",
+              "label" : "Triforce Shard",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                498,
+                189,
+                19
+              ],
+              "identifier" : "",
+              "label" : "Triforce Shard",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                308,
+                500,
+                57,
+                35
+              ],
+              "identifier" : "asset_buy_TRI",
+              "label" : "Buy",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                237,
+                508,
+                59,
+                19
+              ],
+              "identifier" : "asset_value_TRI",
+              "label" : "$421.25",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                237,
+                508,
+                59,
+                19
+              ],
+              "identifier" : "",
+              "label" : "$421.25",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                520,
+                189,
+                18
+              ],
+              "identifier" : "asset_qty_TRI",
+              "label" : "0.5 TRI",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                520,
+                189,
+                18
+              ],
+              "identifier" : "",
+              "label" : "0.5 TRI",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                570,
+                362,
+                49
+              ],
+              "identifier" : "sign_out_button",
+              "label" : "Sign out",
+              "type" : "button",
+              "value" : ""
+            }
+          ]
+        },
+        "lorule" : {
+          "audit" : [
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "portfolio_total_text",
+              "elementLabel" : "$3,111.06",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "",
+              "elementLabel" : "ASSETS",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "sign_out_button",
+              "elementLabel" : "Sign out",
+              "elementType" : "button",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "",
+              "elementLabel" : "Rupee",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "asset_value_RUP",
+              "elementLabel" : "$200.00",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "asset_buy_TRI",
+              "elementLabel" : "Buy",
+              "elementType" : "button",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "asset_buy_KOR",
+              "elementLabel" : "Buy",
+              "elementType" : "button",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "portfolio_cash_text",
+              "elementLabel" : "Cash $2,449.01",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "asset_qty_RUP",
+              "elementLabel" : "160 RUP",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "asset_qty_TRI",
+              "elementLabel" : "0.5 TRI",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "asset_qty_KOR",
+              "elementLabel" : "12 KOR",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "asset_value_KOR",
+              "elementLabel" : "$40.80",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "",
+              "elementLabel" : "TOTAL BALANCE",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "asset_buy_RUP",
+              "elementLabel" : "Buy",
+              "elementType" : "button",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "",
+              "elementLabel" : "Triforce Shard",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "",
+              "elementLabel" : "Korok Seed",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "dynamicType",
+              "detail" : "User will not be able to change the font size of this SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "asset_value_TRI",
+              "elementLabel" : "$421.25",
+              "elementType" : "staticText",
+              "summary" : "Dynamic Type font sizes are unsupported"
+            },
+            {
+              "auditType" : "sufficientElementDescription",
+              "detail" : "The accessibilityLabel of this SwiftUI.AccessibilityNode is not human-readable.",
+              "elementIdentifier" : "portfolio_total_text",
+              "elementLabel" : "$3,111.06",
+              "elementType" : "staticText",
+              "summary" : "Label not human-readable"
+            },
+            {
+              "auditType" : "sufficientElementDescription",
+              "detail" : "The accessibilityLabel of this SwiftUI.AccessibilityNode is not human-readable.",
+              "elementIdentifier" : "asset_value_RUP",
+              "elementLabel" : "$200.00",
+              "elementType" : "staticText",
+              "summary" : "Label not human-readable"
+            },
+            {
+              "auditType" : "sufficientElementDescription",
+              "detail" : "The accessibilityLabel of this SwiftUI.AccessibilityNode is not human-readable.",
+              "elementIdentifier" : "asset_value_KOR",
+              "elementLabel" : "$40.80",
+              "elementType" : "staticText",
+              "summary" : "Label not human-readable"
+            },
+            {
+              "auditType" : "sufficientElementDescription",
+              "detail" : "The accessibilityLabel of this SwiftUI.AccessibilityNode is not human-readable.",
+              "elementIdentifier" : "asset_value_TRI",
+              "elementLabel" : "$421.25",
+              "elementType" : "staticText",
+              "summary" : "Label not human-readable"
+            }
+          ],
+          "elements" : [
+            {
+              "enabled" : true,
+              "frame" : [
+                167,
+                73,
+                68,
+                20
+              ],
+              "identifier" : "",
+              "label" : "Portfolio",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                152,
+                107,
+                15
+              ],
+              "identifier" : "",
+              "label" : "TOTAL BALANCE",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                175,
+                154,
+                40
+              ],
+              "identifier" : "portfolio_total_text",
+              "label" : "$3,111.06",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                224,
+                107,
+                18
+              ],
+              "identifier" : "portfolio_cash_text",
+              "label" : "Cash $2,449.01",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                274,
+                51,
+                15
+              ],
+              "identifier" : "",
+              "label" : "ASSETS",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                19,
+                305,
+                362,
+                71
+              ],
+              "identifier" : "asset_row_RUP",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                322,
+                48,
+                19
+              ],
+              "identifier" : "",
+              "label" : "Rupee",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                309,
+                324,
+                57,
+                35
+              ],
+              "identifier" : "asset_buy_RUP",
+              "label" : "Buy",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                235,
+                332,
+                61,
+                19
+              ],
+              "identifier" : "asset_value_RUP",
+              "label" : "$200.00",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                343,
+                59,
+                18
+              ],
+              "identifier" : "asset_qty_RUP",
+              "label" : "160 RUP",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                19,
+                393,
+                362,
+                71
+              ],
+              "identifier" : "asset_row_KOR",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                409,
+                86,
+                19
+              ],
+              "identifier" : "",
+              "label" : "Korok Seed",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                309,
+                411,
+                57,
+                35
+              ],
+              "identifier" : "asset_buy_KOR",
+              "label" : "Buy",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                244,
+                419,
+                52,
+                19
+              ],
+              "identifier" : "asset_value_KOR",
+              "label" : "$40.80",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                430,
+                49,
+                18
+              ],
+              "identifier" : "asset_qty_KOR",
+              "label" : "12 KOR",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                19,
+                480,
+                362,
+                71
+              ],
+              "identifier" : "asset_row_TRI",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                496,
+                107,
+                19
+              ],
+              "identifier" : "",
+              "label" : "Triforce Shard",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                309,
+                498,
+                57,
+                35
+              ],
+              "identifier" : "asset_buy_TRI",
+              "label" : "Buy",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                238,
+                506,
+                59,
+                19
+              ],
+              "identifier" : "asset_value_TRI",
+              "label" : "$421.25",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                518,
+                48,
+                18
+              ],
+              "identifier" : "asset_qty_TRI",
+              "label" : "0.5 TRI",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                19,
+                567,
+                363,
+                48
+              ],
+              "identifier" : "sign_out_button",
+              "label" : "Sign out",
+              "type" : "button",
+              "value" : ""
+            }
+          ]
+        }
+      },
+      "findings" : [
+
+      ],
+      "hyrule" : {
+        "asset_buy_KOR" : "Buy",
+        "asset_buy_RUP" : "Buy",
+        "asset_buy_TRI" : "Buy",
+        "asset_qty_KOR" : "12 KOR",
+        "asset_qty_RUP" : "160 RUP",
+        "asset_qty_TRI" : "0.5 TRI",
+        "asset_row_KOR" : "<present>",
+        "asset_row_RUP" : "<present>",
+        "asset_row_TRI" : "<present>",
+        "asset_value_KOR" : "$40.80",
+        "asset_value_RUP" : "$200.00",
+        "asset_value_TRI" : "$421.25",
+        "portfolio_cash_text" : "Cash $2,449.01",
+        "portfolio_total_text" : "$3,111.06",
+        "sign_out_button" : "Sign out"
+      },
+      "lorule" : {
+        "asset_buy_KOR" : "Buy",
+        "asset_buy_RUP" : "Buy",
+        "asset_buy_TRI" : "Buy",
+        "asset_qty_KOR" : "12 KOR",
+        "asset_qty_RUP" : "160 RUP",
+        "asset_qty_TRI" : "0.5 TRI",
+        "asset_row_KOR" : "<present>",
+        "asset_row_RUP" : "<present>",
+        "asset_row_TRI" : "<present>",
+        "asset_value_KOR" : "$40.80",
+        "asset_value_RUP" : "$200.00",
+        "asset_value_TRI" : "$421.25",
+        "portfolio_cash_text" : "Cash $2,449.01",
+        "portfolio_total_text" : "$3,111.06",
+        "sign_out_button" : "Sign out"
+      },
+      "name" : "portfolio_after_buy"
+    }
+  ],
+  "device" : "iPhone 17 Pro \/ iOS 26.5",
+  "generatedAt" : "2026-12-05T14:32:01Z",
+  "interruptions" : {
+    "hyrule" : [
+      "Dismissed \"Save Password?\" via \"Not Now\"",
+      "Dismissed \"Save Password?\" via \"Not Now\""
+    ],
+    "lorule" : [
+      "Dismissed \"Save Password?\" via \"Not Now\""
+    ]
+  },
+  "launchArguments" : [
+
+  ],
+  "suite" : "Mirror of Twilight",
+  "summary" : {
+    "checkpoints" : 11,
+    "parityDiffs" : 0,
+    "specViolations" : 0
+  },
+  "variant" : "standard"
+}

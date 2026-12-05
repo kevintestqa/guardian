@@ -38,6 +38,8 @@ def render(report, meta):
         "| | |",
         "|---|---|",
         f"| Device | {report['device']} |",
+        f"| Variant | {report.get('variant', 'standard')}"
+        f"{' (' + ' '.join(report['launchArguments']) + ')' if report.get('launchArguments') else ''} |",
         f"| Generated | {report['generatedAt']} |",
     ]
     for key, value in meta.items():

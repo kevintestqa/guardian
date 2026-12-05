@@ -41,7 +41,7 @@ Navigation is a native stack. Login replaces itself with Portfolio, so there's n
   - `asset_row_<SYM>`: container (not a single combined accessibility element; its children stay individually queryable)
   - `asset_qty_<SYM>`: quantity + symbol, e.g. "120 RUP"
   - `asset_value_<SYM>`: holding value, e.g. "$150.00"
-  - `asset_buy_<SYM>`: "Buy" button that opens Buy for that asset
+  - `asset_buy_<SYM>`: "Buy" button that opens Buy for that asset. Its **accessibility label** is "Buy <name>" (e.g. "Buy Rupee") so VoiceOver users can tell the three buttons apart; the visible text stays "Buy".
 - `sign_out_button`: "Sign out". Returns to Login. Cash, holdings and the order counter are kept until the app relaunches.
 
 ### 3. Buy (header title "Buy <name>", back button allowed)
@@ -70,6 +70,9 @@ After confirming, the same screen shows the completed state. The back button and
 - `order_success_text`: "Purchase complete"
 - `order_id_text`: order ID, e.g. "ORD-0001"
 - `order_done_button`: "Done", which returns to Portfolio with updated cash and holdings
+
+## Accessibility rules
+- **Unique button labels:** at every screen, no two enabled buttons share the same accessibility label (WCAG 2.2 SC 2.4.6). Checked by the Mirror of Twilight as a `SPEC_VIOLATION`. Promoted from Saria's finding A11Y-LABEL-UNIQUE (LRL-11).
 
 ## Math (integers only, no floating point)
 

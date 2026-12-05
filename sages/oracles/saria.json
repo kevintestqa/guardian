@@ -1,0 +1,22 @@
+{
+  "sage": "saria",
+  "domain": "accessibility",
+  "description": "Saria (Forest Sage) may cite only these rules. AUDIT-* rules map 1:1 to Apple's performAccessibilityAudit() types; the rest need judgment.",
+  "rules": [
+    { "id": "A11Y-AUDIT-CONTRAST", "title": "Text and controls have enough color contrast", "source": "WCAG 2.2 SC 1.4.3 / 1.4.11; Apple audit: contrast" },
+    { "id": "A11Y-AUDIT-DYNAMIC-TYPE", "title": "Text scales with the user's preferred text size", "source": "WCAG 2.2 SC 1.4.4; Apple HIG Typography; Apple audit: dynamicType" },
+    { "id": "A11Y-AUDIT-TEXT-CLIPPED", "title": "Text isn't clipped or truncated", "source": "WCAG 2.2 SC 1.4.4 / 1.4.10; Apple audit: textClipped" },
+    { "id": "A11Y-AUDIT-HIT-REGION", "title": "Touch targets are large enough (44×44 pt)", "source": "WCAG 2.2 SC 2.5.8; Apple HIG (44 pt); Apple audit: hitRegion" },
+    { "id": "A11Y-AUDIT-ELEMENT-DESCRIPTION", "title": "Elements have a sufficient accessibility description", "source": "WCAG 2.2 SC 1.1.1 / 4.1.2; Apple audit: sufficientElementDescription" },
+    { "id": "A11Y-AUDIT-ELEMENT-DETECTION", "title": "Visible content is exposed to assistive technology", "source": "WCAG 2.2 SC 4.1.2; Apple audit: elementDetection" },
+    { "id": "A11Y-AUDIT-TRAIT", "title": "Elements have the right accessibility traits (button, header, ...)", "source": "WCAG 2.2 SC 4.1.2; Apple audit: trait" },
+    { "id": "A11Y-AUDIT-OTHER", "title": "Other issue reported by Apple's accessibility audit", "source": "Apple performAccessibilityAudit()" },
+
+    { "id": "A11Y-LABEL-UNIQUE", "title": "Controls with different purposes don't share the same label on one screen", "source": "WCAG 2.2 SC 2.4.6 (Headings and Labels) / 2.4.4 (Link Purpose)" },
+    { "id": "A11Y-DECORATIVE-HIDDEN", "title": "Decorative glyphs and icons are hidden from VoiceOver", "source": "WCAG 2.2 SC 1.1.1 (decorative content)" },
+    { "id": "A11Y-ERROR-IDENTIFIED", "title": "Errors are identified in text, tied to the field, and announced", "source": "WCAG 2.2 SC 3.3.1 / 4.1.3 (Status Messages)" },
+    { "id": "A11Y-READING-ORDER", "title": "VoiceOver reading order matches the visual and logical order", "source": "WCAG 2.2 SC 1.3.2 (Meaningful Sequence)" },
+    { "id": "A11Y-LARGE-TEXT-USABLE", "title": "At the largest text size, all content and controls stay readable and reachable", "source": "WCAG 2.2 SC 1.4.4 / 1.4.10; Apple HIG Dynamic Type" },
+    { "id": "A11Y-PARITY", "title": "Hyrule and Lorule give assistive-technology users the same experience", "source": "Guardian D6 (parity); native rewrite must not regress accessibility" }
+  ]
+}

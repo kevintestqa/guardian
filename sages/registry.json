@@ -1,6 +1,13 @@
 {
   "description": "Registered Sages. Each Sage has one domain and one oracle (the rules it may cite). A finding citing a rule outside its own oracle is rejected.",
   "sages": {
-    "dry-run": { "domain": "framework-test", "oracle": "oracles/dry-run.json" }
+    "dry-run": {
+      "domain": "framework-test",
+      "oracle": "oracles/dry-run.json"
+    },
+    "saria": {
+      "domain": "accessibility",
+      "oracle": "oracles/saria.json"
+    }
   }
 }

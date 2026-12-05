@@ -17,11 +17,14 @@ struct AppDriver {
     let app: XCUIApplication
     let contract: MirrorContract
     let interruptions = InterruptionLog()
+    /// Strict drivers fail the test when an element can't be reached; advisory ones only record it.
+    let strict: Bool
 
     /// Buttons on iOS system prompts that can cover the app, e.g. Password AutoFill's "Save Password?" sheet.
     private static let dismissLabels = ["Not Now", "Don’t Allow", "Don't Allow"]
 
-    init(name: String, bundleID: String, contract: MirrorContract) {
+    init(name: String, bundleID: String, contract: MirrorContract, strict: Bool = true) {
+        self.strict = strict
         self.name = name
         self.app = XCUIApplication(bundleIdentifier: bundleID)
         self.contract = contract
@@ -42,8 +45,9 @@ struct AppDriver {
         return false
     }
 
-    func launch() {
+    func launch(arguments: [String] = []) {
         app.terminate()
+        app.launchArguments = arguments
         app.launch()
     }
 
@@ -55,20 +59,51 @@ struct AppDriver {
     func tap(_ id: String, file: StaticString = #filePath, line: UInt = #line) -> Bool {
         let el = element(id)
         guard el.waitForExistence(timeout: 10) else {
-            XCTFail("[\(name)] \(id) not found to tap", file: file, line: line)
+            interruptions.record("Unreachable: \(id) not found")
+            if strict { XCTFail("[\(name)] \(id) not found to tap", file: file, line: line) }
             return false
         }
-        // Something covering the element (usually a system prompt): clear it and wait for it to be tappable.
-        let deadline = Date().addingTimeInterval(5)
+        // Not tappable yet: a system prompt may cover it, or (e.g. at large text sizes) it may be scrolled
+        // off-screen. Dismiss prompts first, then scroll toward the element like a user would.
+        let deadline = Date().addingTimeInterval(8)
+        var swipes = 0
         while !el.isHittable && Date() < deadline {
-            if !dismissSystemPrompts() { Thread.sleep(forTimeInterval: 0.3) }
+            if dismissSystemPrompts() { continue }
+            if swipes < 8, scrollToward(el) {
+                swipes += 1
+            } else {
+                Thread.sleep(forTimeInterval: 0.3)
+            }
         }
         guard el.isHittable else {
-            XCTFail("[\(name)] \(id) exists but stays covered", file: file, line: line)
+            interruptions.record("Unreachable: \(id) stayed covered after \(swipes) scroll attempt(s)"
+                                 + (app.keyboards.firstMatch.exists ? " with the keyboard open" : ""))
+            if strict { XCTFail("[\(name)] \(id) exists but stays covered", file: file, line: line) }
             return false
         }
         el.tap()
         return true
+    }
+
+    /// Swipes the screen toward an off-screen element. Returns false if the element is already on screen.
+    private func scrollToward(_ el: XCUIElement) -> Bool {
+        let screen = app.windows.firstMatch.frame
+        let frame = el.frame
+        let surface = app.scrollViews.firstMatch.exists ? app.scrollViews.firstMatch : app.windows.firstMatch
+        // With the keyboard up, the visible area ends at the keyboard's top edge, not the screen's bottom.
+        let keyboard = app.keyboards.firstMatch
+        let visibleBottom = keyboard.exists ? min(screen.maxY, keyboard.frame.minY) : screen.maxY
+        if frame.maxY > visibleBottom - 8 {
+            surface.swipeUp(velocity: .slow)
+            interruptions.record("Scrolled down to reach \(el.identifier)")
+            return true
+        }
+        if frame.maxY <= screen.minY + 100 {
+            surface.swipeDown(velocity: .slow)
+            interruptions.record("Scrolled up to reach \(el.identifier)")
+            return true
+        }
+        return false
     }
 
     /// Replaces a field's contents. Deletes as many characters as the field holds (secure fields report

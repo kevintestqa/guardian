@@ -17,6 +17,8 @@ struct CheckpointResult: Codable {
     let hyrule: Snapshot
     let lorule: Snapshot
     let findings: [Finding]
+    /// Accessibility evidence per app ("hyrule"/"lorule"), present only when MIRROR_A11Y=1.
+    var a11y: [String: A11yCapture]? = nil
 }
 
 enum Mirror {
@@ -46,5 +48,21 @@ enum Mirror {
             }
         }
         return findings
+    }
+
+    /// Contract rule uniqueButtonLabels (promoted from Saria, LRL-11): no two enabled buttons on one screen
+    /// may share an accessibility label. Each offending button is a SPEC_VIOLATION for that app.
+    static func duplicateButtonLabels(checkpoint: String, app: String, snapshot: Snapshot,
+                                      buttonIDs: Set<String>, other: Snapshot) -> [Finding] {
+        let enabled = snapshot.filter { buttonIDs.contains($0.key) && !$0.value.hasSuffix("[disabled]") }
+        let byLabel = Dictionary(grouping: enabled.keys.sorted(), by: { enabled[$0]! })
+        return byLabel.filter { $0.value.count > 1 }.sorted(by: { $0.key < $1.key }).flatMap { label, ids in
+            ids.map { id in
+                Finding(kind: .SPEC_VIOLATION, checkpoint: checkpoint, id: id, app: app,
+                        expected: "unique button label (\(ids.count) buttons labeled \"\(label)\")",
+                        hyrule: app == "hyrule" ? snapshot[id] : other[id] ?? absent,
+                        lorule: app == "lorule" ? snapshot[id] : other[id] ?? absent)
+            }
+        }
     }
 }

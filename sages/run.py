@@ -65,8 +65,10 @@ def run(sage: str, brain: str, evidence: Path, out: Path, timeout: int = 600, ex
         bundle.make_read_only(sandbox / "evidence")
 
         before = ceiling.fingerprint(REPO)
-        env = {"PATH": os.environ.get("PATH", ""), "HOME": os.environ.get("HOME", ""),
-               "SAGE_NAME": sage, "SAGE_DOMAIN": entry["domain"], **(extra_env or {})}
+        # Minimal, explicit environment: enough for an AI CLI to authenticate, nothing else from the shell.
+        passthrough = ["PATH", "HOME", "USER", "LOGNAME", "TMPDIR", "LANG", "TERM"]
+        env = {k: os.environ[k] for k in passthrough if k in os.environ}
+        env.update({"SAGE_NAME": sage, "SAGE_DOMAIN": entry["domain"], **(extra_env or {})})
         started = datetime.now(timezone.utc)
         try:
             proc = subprocess.run(shlex.split(brain), cwd=sandbox, env=env, capture_output=True,

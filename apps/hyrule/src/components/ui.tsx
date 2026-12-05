@@ -38,17 +38,20 @@ type ButtonProps = {
   title: string;
   onPress: () => void;
   testID: string;
+  /** What VoiceOver says, when the visible title alone is ambiguous (e.g. "Buy Rupee" for a "Buy" button). */
+  accessibilityLabel?: string;
   disabled?: boolean;
   variant?: 'primary' | 'secondary';
   compact?: boolean;
 };
 
-export function Button({ title, onPress, testID, disabled, variant = 'primary', compact }: ButtonProps) {
+export function Button({ title, onPress, testID, accessibilityLabel, disabled, variant = 'primary', compact }: ButtonProps) {
   const secondary = variant === 'secondary';
   return (
     <Pressable
       testID={testID}
       accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel}
       accessibilityState={{ disabled: !!disabled }}
       disabled={disabled}
       onPress={onPress}

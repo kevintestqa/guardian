@@ -16,7 +16,9 @@ struct MirrorContract {
         let user: User
     }
     private struct CheckpointsFile: Decodable {
+        struct Rule: Decodable { let enabled: Bool }
         let allowedParityDiffs: [String]
+        let rules: [String: Rule]?
         let checkpoints: [Checkpoint]
     }
 
@@ -26,6 +28,9 @@ struct MirrorContract {
     let checkpoints: [String: Checkpoint]
     let checkpointOrder: [String]
     let allowedParityDiffs: Set<String>
+    /// Contract IDs of buttons (keys ending in "Button", prefix IDs expanded).
+    let buttonIDs: Set<String>
+    let uniqueButtonLabels: Bool
 
     /// Every concrete ID that can appear on screen (prefix IDs expanded with each asset symbol).
     let allScreenIDs: [String]
@@ -51,6 +56,16 @@ struct MirrorContract {
         checkpoints = Dictionary(uniqueKeysWithValues: checkpointsFile.checkpoints.map { ($0.name, $0) })
         checkpointOrder = checkpointsFile.checkpoints.map(\.name)
         allowedParityDiffs = Set(checkpointsFile.allowedParityDiffs)
+        uniqueButtonLabels = checkpointsFile.rules?["uniqueButtonLabels"]?.enabled ?? false
+        var buttons: Set<String> = []
+        for (key, value) in ids where key.contains("Button") {
+            if key.hasSuffix("Prefix") {
+                fixtures.assets.forEach { buttons.insert(value + $0.symbol) }
+            } else {
+                buttons.insert(value)
+            }
+        }
+        buttonIDs = buttons
 
         var all: [String] = []
         for (key, value) in ids.sorted(by: { $0.key < $1.key }) {

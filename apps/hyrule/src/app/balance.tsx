@@ -46,6 +46,7 @@ export default function Balance() {
               compact
               testID={ids.assetBuyButtonPrefix + asset.symbol}
               title="Buy"
+              accessibilityLabel={`Buy ${asset.name}`}
               onPress={() => router.push({ pathname: '/buy', params: { symbol: asset.symbol } })}
             />
           </Card>

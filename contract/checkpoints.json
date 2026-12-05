@@ -1,15 +1,28 @@
 {
   "version": 1,
   "description": "Expected on-screen values per checkpoint, from SPEC.md's reference table. Keys are contract IDs; values are the element's text. Buttons that are disabled read as '<label> [disabled]'. 'absent' lists IDs that must not be on screen. The Mirror of Twilight checks each app against this (SPEC_VIOLATION) and the two apps against each other (PARITY_DIFF).",
-  "allowedParityDiffs": ["app_title"],
+  "allowedParityDiffs": [
+    "app_title"
+  ],
+  "rules": {
+    "uniqueButtonLabels": {
+      "enabled": true,
+      "description": "At every checkpoint, no two enabled buttons may share the same accessibility label (WCAG 2.2 SC 2.4.6). Promoted from Saria finding A11Y-LABEL-UNIQUE (LRL-11), approved by the project owner.",
+      "promotedFrom": "LRL-11 / A11Y-LABEL-UNIQUE"
+    }
+  },
   "checkpoints": [
     {
       "name": "login_empty_submit",
-      "expect": { "login_error_text": "Enter your email and password." }
+      "expect": {
+        "login_error_text": "Enter your email and password."
+      }
     },
     {
       "name": "login_wrong_password",
-      "expect": { "login_error_text": "Incorrect email or password." }
+      "expect": {
+        "login_error_text": "Incorrect email or password."
+      }
     },
     {
       "name": "portfolio_fresh",
@@ -21,9 +34,15 @@
         "asset_qty_KOR": "12 KOR",
         "asset_value_KOR": "$40.80",
         "asset_qty_TRI": "0.5 TRI",
-        "asset_value_TRI": "$421.25"
+        "asset_value_TRI": "$421.25",
+        "asset_buy_RUP": "Buy Rupee",
+        "asset_buy_KOR": "Buy Korok Seed",
+        "asset_buy_TRI": "Buy Triforce Shard"
       },
-      "absent": ["login_error_text", "login_submit_button"]
+      "absent": [
+        "login_error_text",
+        "login_submit_button"
+      ]
     },
     {
       "name": "buy_rup_opened",
@@ -32,7 +51,11 @@
         "buy_cash_text": "Available $2,500.00",
         "buy_review_button": "Review order [disabled]"
       },
-      "absent": ["buy_error_text", "buy_estimate_text", "buy_fee_text"]
+      "absent": [
+        "buy_error_text",
+        "buy_estimate_text",
+        "buy_fee_text"
+      ]
     },
     {
       "name": "buy_rup_below_minimum",
@@ -40,7 +63,9 @@
         "buy_error_text": "Minimum buy is $1.00.",
         "buy_review_button": "Review order [disabled]"
       },
-      "absent": ["buy_estimate_text"]
+      "absent": [
+        "buy_estimate_text"
+      ]
     },
     {
       "name": "buy_rup_over_cash",
@@ -48,7 +73,9 @@
         "buy_error_text": "Not enough cash. Available $2,500.00.",
         "buy_review_button": "Review order [disabled]"
       },
-      "absent": ["buy_estimate_text"]
+      "absent": [
+        "buy_estimate_text"
+      ]
     },
     {
       "name": "buy_rup_bad_format",
@@ -56,7 +83,9 @@
         "buy_error_text": "Enter a valid amount.",
         "buy_review_button": "Review order [disabled]"
       },
-      "absent": ["buy_estimate_text"]
+      "absent": [
+        "buy_estimate_text"
+      ]
     },
     {
       "name": "buy_rup_valid_50",
@@ -65,7 +94,9 @@
         "buy_fee_text": "Fee $0.99",
         "buy_review_button": "Review order"
       },
-      "absent": ["buy_error_text"]
+      "absent": [
+        "buy_error_text"
+      ]
     },
     {
       "name": "review_rup_50",
@@ -85,7 +116,9 @@
         "order_id_text": "ORD-0001",
         "order_done_button": "Done"
       },
-      "absent": ["review_confirm_button"]
+      "absent": [
+        "review_confirm_button"
+      ]
     },
     {
       "name": "portfolio_after_buy",
@@ -95,9 +128,15 @@
         "asset_qty_RUP": "160 RUP",
         "asset_value_RUP": "$200.00",
         "asset_qty_KOR": "12 KOR",
-        "asset_qty_TRI": "0.5 TRI"
+        "asset_qty_TRI": "0.5 TRI",
+        "asset_buy_RUP": "Buy Rupee",
+        "asset_buy_KOR": "Buy Korok Seed",
+        "asset_buy_TRI": "Buy Triforce Shard"
       },
-      "absent": ["order_success_text", "buy_amount_input"]
+      "absent": [
+        "order_success_text",
+        "buy_amount_input"
+      ]
     }
   ]
 }

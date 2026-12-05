@@ -4,7 +4,7 @@ Advisory agents that look for problems scripted tests don't (accessibility, loca
 
 | Sage | Domain | Story |
 |---|---|---|
-| Saria (Forest) | Accessibility | LRL-11 |
+| Saria (Forest) | Accessibility | LRL-11: **built** (baseline + read-only AI layer); see [`evidence/LRL-11`](../evidence/LRL-11) |
 | Nabooru (Spirit) | Localization | LRL-12 |
 | Impa (Shadow) | Security | LRL-13 |
 | `dry-run` | Framework test only | LRL-10 |
@@ -44,6 +44,13 @@ python3 -m unittest discover -s sages/tests -t . -v
 ```
 
 Exit codes: `0` valid run · `3` ceiling breach (run void) · `2` setup error.
+
+Saria (accessibility) on an evidence run captured with `TEST_RUNNER_MIRROR_A11Y=1`:
+```bash
+python3 -m sages.run --sage saria --brain "python3 sages/brains/saria.py --ai" \
+  --evidence evidence/LRL-11 --out evidence/LRL-11/saria
+```
+Drop `--ai` for the deterministic baseline only. The AI layer runs the Claude CLI with **Read/Glob tools only** and no MCP servers.
 
 ## Adding a Sage
 1. Write its oracle: `sages/oracles/<name>.json` (rules with IDs like `A11Y-LABEL-UNIQUE`, each with a source).

@@ -1,0 +1,613 @@
+[
+  {
+    "domain": "accessibility",
+    "checkpoint": "login_wrong_password",
+    "oracle_rule": "A11Y-LARGE-TEXT-USABLE",
+    "title": "[ai] Hyrule at the largest text size: header pushed off-screen and keyboard covers Sign in, blocking login",
+    "severity": "critical",
+    "apps": [
+      "hyrule"
+    ],
+    "sages": [
+      "saria"
+    ],
+    "parity": true,
+    "reports": 1,
+    "evidence": [
+      {
+        "type": "screenshot",
+        "path": "screenshots/largest-text-hyrule-login_wrong_password.png",
+        "note": "Title clipped, keyboard hides the password field, error and Sign in button"
+      },
+      {
+        "type": "snapshot",
+        "path": "mirror-report-largest-text.json",
+        "note": "hyrule frames y=-372/-178 for header; login_submit_button at y=867 under the keyboard; later checkpoints still on login"
+      }
+    ],
+    "repro": [
+      "Set Settings > Accessibility > Display & Text Size > Larger Text to the maximum",
+      "Launch Hyrule and tap the email field",
+      "The header is clipped off the top; the keyboard covers the password field and Sign in with no way to scroll them into view"
+    ],
+    "status": "awaiting human review"
+  },
+  {
+    "domain": "accessibility",
+    "checkpoint": "buy_rup_valid_50",
+    "oracle_rule": "A11Y-LARGE-TEXT-USABLE",
+    "title": "[ai] Lorule ignores Dynamic Type: text does not grow at the largest size",
+    "severity": "high",
+    "apps": [
+      "lorule"
+    ],
+    "sages": [
+      "saria"
+    ],
+    "parity": true,
+    "reports": 1,
+    "evidence": [
+      {
+        "type": "screenshot",
+        "path": "screenshots/largest-text-lorule-buy_rup_valid_50.png",
+        "note": "Text at the largest setting is the same size as standard"
+      },
+      {
+        "type": "snapshot",
+        "path": "mirror-report-largest-text.json",
+        "note": "lorule frames match the standard variant exactly; hyrule frames grow a lot"
+      }
+    ],
+    "repro": [
+      "Set Larger Text to the maximum accessibility size",
+      "Launch Lorule, sign in, open Buy Rupee and enter 50",
+      "All text renders at default size"
+    ],
+    "status": "awaiting human review"
+  },
+  {
+    "domain": "accessibility",
+    "checkpoint": "login_empty_submit",
+    "oracle_rule": "A11Y-AUDIT-DYNAMIC-TYPE",
+    "title": "[largest-text] Dynamic Type font sizes are unsupported",
+    "severity": "high",
+    "apps": [
+      "lorule"
+    ],
+    "sages": [
+      "saria"
+    ],
+    "parity": true,
+    "reports": 2,
+    "evidence": [
+      {
+        "type": "screenshot",
+        "path": "screenshots/largest-text-lorule-login_empty_submit.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/largest-text-lorule-login_wrong_password.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/largest-text-lorule-portfolio_fresh.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/largest-text-lorule-buy_rup_opened.png"
+      },
+      {
+        "type": "audit",
+        "path": "mirror-report-largest-text.json",
+        "note": "checkpoints[login_empty_submit, login_wrong_password, portfolio_fresh, buy_rup_opened, buy_rup_below_minimum, buy_rup_over_cash, buy_rup_bad_format, buy_rup_valid_50, review_rup_50, order_complete, portfolio_after_buy].a11y"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/lorule-login_empty_submit.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/lorule-login_wrong_password.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/lorule-portfolio_fresh.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/lorule-buy_rup_opened.png"
+      },
+      {
+        "type": "audit",
+        "path": "mirror-report.json",
+        "note": "checkpoints[login_empty_submit, login_wrong_password, portfolio_fresh, buy_rup_opened, buy_rup_below_minimum, buy_rup_over_cash, buy_rup_bad_format, buy_rup_valid_50, review_rup_50, order_complete, portfolio_after_buy].a11y"
+      }
+    ],
+    "repro": [
+      "Run the Mirror of Twilight with MIRROR_A11Y=1 (largest-text variant)",
+      "Open Lorule at checkpoint login_empty_submit",
+      "Inspect with VoiceOver or Accessibility Inspector"
+    ],
+    "status": "awaiting human review"
+  },
+  {
+    "domain": "accessibility",
+    "checkpoint": "login_empty_submit",
+    "oracle_rule": "A11Y-LARGE-TEXT-USABLE",
+    "title": "[largest-text] login_password_input can't be reached at the largest text size",
+    "severity": "high",
+    "apps": [
+      "hyrule"
+    ],
+    "sages": [
+      "saria"
+    ],
+    "parity": true,
+    "reports": 1,
+    "evidence": [
+      {
+        "type": "screenshot",
+        "path": "screenshots/largest-text-hyrule-login_empty_submit.png"
+      },
+      {
+        "type": "snapshot",
+        "path": "mirror-report-largest-text.json",
+        "note": "interruptions (driver couldn't reach the element)"
+      }
+    ],
+    "repro": [
+      "Run the Mirror of Twilight with MIRROR_A11Y=1 (largest-text variant)",
+      "Open Hyrule at checkpoint login_empty_submit",
+      "Inspect with VoiceOver or Accessibility Inspector"
+    ],
+    "status": "awaiting human review"
+  },
+  {
+    "domain": "accessibility",
+    "checkpoint": "portfolio_fresh",
+    "oracle_rule": "A11Y-AUDIT-ELEMENT-DESCRIPTION",
+    "title": "[standard] Label not human-readable",
+    "severity": "high",
+    "apps": [
+      "hyrule",
+      "lorule"
+    ],
+    "sages": [
+      "saria"
+    ],
+    "parity": false,
+    "reports": 1,
+    "evidence": [
+      {
+        "type": "screenshot",
+        "path": "screenshots/hyrule-portfolio_fresh.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/hyrule-review_rup_50.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/lorule-review_rup_50.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/hyrule-portfolio_after_buy.png"
+      },
+      {
+        "type": "audit",
+        "path": "mirror-report.json",
+        "note": "checkpoints[portfolio_fresh, review_rup_50, portfolio_after_buy].a11y"
+      }
+    ],
+    "repro": [
+      "Run the Mirror of Twilight with MIRROR_A11Y=1 (standard variant)",
+      "Open Hyrule at checkpoint portfolio_fresh",
+      "Inspect with VoiceOver or Accessibility Inspector"
+    ],
+    "status": "awaiting human review"
+  },
+  {
+    "domain": "accessibility",
+    "checkpoint": "portfolio_fresh",
+    "oracle_rule": "A11Y-AUDIT-ELEMENT-DETECTION",
+    "title": "[largest-text] Potentially inaccessible text",
+    "severity": "high",
+    "apps": [
+      "hyrule",
+      "lorule"
+    ],
+    "sages": [
+      "saria"
+    ],
+    "parity": false,
+    "reports": 2,
+    "evidence": [
+      {
+        "type": "screenshot",
+        "path": "screenshots/largest-text-lorule-portfolio_fresh.png"
+      },
+      {
+        "type": "audit",
+        "path": "mirror-report-largest-text.json",
+        "note": "checkpoints[portfolio_fresh].a11y"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/hyrule-portfolio_fresh.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/lorule-portfolio_fresh.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/hyrule-portfolio_after_buy.png"
+      },
+      {
+        "type": "audit",
+        "path": "mirror-report.json",
+        "note": "checkpoints[portfolio_fresh, portfolio_after_buy].a11y"
+      }
+    ],
+    "repro": [
+      "Run the Mirror of Twilight with MIRROR_A11Y=1 (largest-text variant)",
+      "Open Lorule at checkpoint portfolio_fresh",
+      "Inspect with VoiceOver or Accessibility Inspector"
+    ],
+    "status": "awaiting human review"
+  },
+  {
+    "domain": "accessibility",
+    "checkpoint": "review_rup_50",
+    "oracle_rule": "A11Y-AUDIT-ELEMENT-DESCRIPTION",
+    "title": "[largest-text] Label not human-readable",
+    "severity": "high",
+    "apps": [
+      "lorule"
+    ],
+    "sages": [
+      "saria"
+    ],
+    "parity": true,
+    "reports": 1,
+    "evidence": [
+      {
+        "type": "screenshot",
+        "path": "screenshots/largest-text-lorule-review_rup_50.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/largest-text-lorule-portfolio_after_buy.png"
+      },
+      {
+        "type": "audit",
+        "path": "mirror-report-largest-text.json",
+        "note": "checkpoints[review_rup_50, portfolio_after_buy].a11y"
+      }
+    ],
+    "repro": [
+      "Run the Mirror of Twilight with MIRROR_A11Y=1 (largest-text variant)",
+      "Open Lorule at checkpoint review_rup_50",
+      "Inspect with VoiceOver or Accessibility Inspector"
+    ],
+    "status": "awaiting human review"
+  },
+  {
+    "domain": "accessibility",
+    "checkpoint": "review_rup_50",
+    "oracle_rule": "A11Y-READING-ORDER",
+    "title": "[ai] Review order rows read the value before its label",
+    "severity": "high",
+    "apps": [
+      "hyrule",
+      "lorule"
+    ],
+    "sages": [
+      "saria"
+    ],
+    "parity": false,
+    "reports": 1,
+    "evidence": [
+      {
+        "type": "screenshot",
+        "path": "screenshots/hyrule-review_rup_50.png",
+        "note": "Each row is label on the left, value on the right"
+      },
+      {
+        "type": "snapshot",
+        "path": "mirror-report.json",
+        "note": "standard/review_rup_50: value elements (y\u2248152/220/288/356/424) come before label elements (y\u2248153/221/289/357/425) in reading order"
+      }
+    ],
+    "repro": [
+      "Buy Rupee with $50 and tap Review order",
+      "With VoiceOver, swipe through the summary rows",
+      "Values such as '$50.00' are announced before their labels such as 'Amount'"
+    ],
+    "status": "awaiting human review"
+  },
+  {
+    "domain": "accessibility",
+    "checkpoint": "login_empty_submit",
+    "oracle_rule": "A11Y-AUDIT-CONTRAST",
+    "title": "[largest-text] Contrast failed",
+    "severity": "medium",
+    "apps": [
+      "lorule"
+    ],
+    "sages": [
+      "saria"
+    ],
+    "parity": true,
+    "reports": 2,
+    "evidence": [
+      {
+        "type": "screenshot",
+        "path": "screenshots/largest-text-lorule-login_empty_submit.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/largest-text-lorule-login_wrong_password.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/largest-text-lorule-buy_rup_opened.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/largest-text-lorule-buy_rup_below_minimum.png"
+      },
+      {
+        "type": "audit",
+        "path": "mirror-report-largest-text.json",
+        "note": "checkpoints[login_empty_submit, login_wrong_password, buy_rup_opened, buy_rup_below_minimum, buy_rup_over_cash, buy_rup_bad_format, order_complete].a11y"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/lorule-login_empty_submit.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/lorule-login_wrong_password.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/lorule-buy_rup_opened.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/lorule-buy_rup_below_minimum.png"
+      },
+      {
+        "type": "audit",
+        "path": "mirror-report.json",
+        "note": "checkpoints[login_empty_submit, login_wrong_password, buy_rup_opened, buy_rup_below_minimum, buy_rup_over_cash, buy_rup_bad_format, order_complete].a11y"
+      }
+    ],
+    "repro": [
+      "Run the Mirror of Twilight with MIRROR_A11Y=1 (largest-text variant)",
+      "Open Lorule at checkpoint login_empty_submit",
+      "Inspect with VoiceOver or Accessibility Inspector"
+    ],
+    "status": "awaiting human review"
+  },
+  {
+    "domain": "accessibility",
+    "checkpoint": "login_empty_submit",
+    "oracle_rule": "A11Y-DECORATIVE-HIDDEN",
+    "title": "[ai] Decorative \u25b2 logo glyph is read aloud on the login screen (twice in Hyrule)",
+    "severity": "medium",
+    "apps": [
+      "hyrule",
+      "lorule"
+    ],
+    "sages": [
+      "saria"
+    ],
+    "parity": false,
+    "reports": 1,
+    "evidence": [
+      {
+        "type": "screenshot",
+        "path": "screenshots/lorule-login_empty_submit.png",
+        "note": "Triangle is a purely decorative logo above 'Lorule Wallet'"
+      },
+      {
+        "type": "snapshot",
+        "path": "mirror-report.json",
+        "note": "standard/login_empty_submit: hyrule has 2\u00d7 staticText '\u25b2', lorule has 1\u00d7 staticText '\u25b2'"
+      }
+    ],
+    "repro": [
+      "Launch either app on the login screen",
+      "Turn on VoiceOver and swipe from the top",
+      "VoiceOver reads the triangle glyph before 'Hyrule Wallet' / 'Lorule Wallet' (twice in Hyrule)"
+    ],
+    "status": "awaiting human review"
+  },
+  {
+    "domain": "accessibility",
+    "checkpoint": "portfolio_after_buy",
+    "oracle_rule": "A11Y-LABEL-UNIQUE",
+    "title": "[largest-text] 3 buttons are all labeled \"Buy\"",
+    "severity": "medium",
+    "apps": [
+      "lorule"
+    ],
+    "sages": [
+      "saria"
+    ],
+    "parity": true,
+    "reports": 1,
+    "evidence": [
+      {
+        "type": "screenshot",
+        "path": "screenshots/largest-text-lorule-portfolio_after_buy.png"
+      },
+      {
+        "type": "snapshot",
+        "path": "mirror-report-largest-text.json",
+        "note": "checkpoints[portfolio_after_buy].a11y"
+      }
+    ],
+    "repro": [
+      "Run the Mirror of Twilight with MIRROR_A11Y=1 (largest-text variant)",
+      "Open Lorule at checkpoint portfolio_after_buy",
+      "Inspect with VoiceOver or Accessibility Inspector"
+    ],
+    "status": "awaiting human review"
+  },
+  {
+    "domain": "accessibility",
+    "checkpoint": "portfolio_after_buy",
+    "oracle_rule": "A11Y-READING-ORDER",
+    "title": "[ai] Asset rows read out of visual order: Buy button comes before value and quantity",
+    "severity": "medium",
+    "apps": [
+      "hyrule",
+      "lorule"
+    ],
+    "sages": [
+      "saria"
+    ],
+    "parity": false,
+    "reports": 1,
+    "evidence": [
+      {
+        "type": "screenshot",
+        "path": "screenshots/hyrule-portfolio_fresh.png",
+        "note": "Row layout: name/qty on the left, value and Buy on the right"
+      },
+      {
+        "type": "snapshot",
+        "path": "mirror-report.json",
+        "note": "standard/portfolio_after_buy: order is name, asset_buy_*, asset_value_*, asset_qty_* in both apps"
+      }
+    ],
+    "repro": [
+      "Sign in to Portfolio",
+      "With VoiceOver, swipe through the Rupee row",
+      "Heard: 'Rupee', 'Buy', '$200.00', '160 RUP'"
+    ],
+    "status": "awaiting human review"
+  },
+  {
+    "domain": "accessibility",
+    "checkpoint": "portfolio_fresh",
+    "oracle_rule": "A11Y-LABEL-UNIQUE",
+    "title": "[standard] 3 buttons are all labeled \"Buy\"",
+    "severity": "medium",
+    "apps": [
+      "hyrule",
+      "lorule"
+    ],
+    "sages": [
+      "saria"
+    ],
+    "parity": false,
+    "reports": 2,
+    "evidence": [
+      {
+        "type": "screenshot",
+        "path": "screenshots/hyrule-portfolio_fresh.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/hyrule-portfolio_after_buy.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/lorule-portfolio_after_buy.png"
+      },
+      {
+        "type": "snapshot",
+        "path": "mirror-report.json",
+        "note": "checkpoints[portfolio_fresh, portfolio_after_buy].a11y"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/hyrule-portfolio_fresh.png",
+        "note": "Three identical 'Buy' buttons, one per asset row"
+      },
+      {
+        "type": "snapshot",
+        "path": "mirror-report.json",
+        "note": "standard/portfolio_fresh (hyrule) and portfolio_after_buy (lorule): asset_buy_RUP/KOR/TRI all labelled 'Buy'"
+      }
+    ],
+    "repro": [
+      "Run the Mirror of Twilight with MIRROR_A11Y=1 (standard variant)",
+      "Open Hyrule at checkpoint portfolio_fresh",
+      "Inspect with VoiceOver or Accessibility Inspector"
+    ],
+    "status": "awaiting human review"
+  },
+  {
+    "domain": "accessibility",
+    "checkpoint": "portfolio_fresh",
+    "oracle_rule": "A11Y-PARITY",
+    "title": "[ai] Hyrule exposes every text element twice, doubling VoiceOver output compared with Lorule",
+    "severity": "medium",
+    "apps": [
+      "hyrule"
+    ],
+    "sages": [
+      "saria"
+    ],
+    "parity": true,
+    "reports": 1,
+    "evidence": [
+      {
+        "type": "snapshot",
+        "path": "mirror-report.json",
+        "note": "standard/portfolio_fresh hyrule: each label appears twice with identical frames; lorule (portfolio_after_buy) once"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/hyrule-portfolio_fresh.png",
+        "note": "Each text appears only once visually"
+      }
+    ],
+    "repro": [
+      "Sign in to Hyrule's Portfolio with VoiceOver on",
+      "Swipe through the balance card",
+      "Each item ('TOTAL BALANCE', '$3,112.05', 'Cash $2,500.00') is announced twice; Lorule announces each once"
+    ],
+    "status": "awaiting human review"
+  },
+  {
+    "domain": "accessibility",
+    "checkpoint": "order_complete",
+    "oracle_rule": "A11Y-DECORATIVE-HIDDEN",
+    "title": "[ai] Decorative \u2726 sparkle on the order-confirmation screen is read aloud",
+    "severity": "low",
+    "apps": [
+      "hyrule",
+      "lorule"
+    ],
+    "sages": [
+      "saria"
+    ],
+    "parity": false,
+    "reports": 1,
+    "evidence": [
+      {
+        "type": "screenshot",
+        "path": "screenshots/lorule-order_complete.png",
+        "note": "Sparkle glyph is a decorative ornament above 'Purchase complete'"
+      },
+      {
+        "type": "snapshot",
+        "path": "mirror-report.json",
+        "note": "standard/order_complete: hyrule 2\u00d7 staticText '\u2726' [183,168,35,43]; lorule 1\u00d7 staticText '\u2726' [183,168,35,52]"
+      }
+    ],
+    "repro": [
+      "Sign in and buy $50 of Rupee, then confirm the purchase",
+      "On the 'Purchase complete' screen, swipe through with VoiceOver",
+      "The '\u2726' glyph is announced before 'Purchase complete'"
+    ],
+    "status": "awaiting human review"
+  }
+]

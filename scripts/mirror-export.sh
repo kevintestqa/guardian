@@ -15,18 +15,21 @@ mkdir -p "$out/screenshots"
 python3 - "$tmp" "$out" <<'PY'
 import json, shutil, sys, pathlib
 tmp, out = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
-found = False
+reports = []
 for test in json.load(open(tmp / "manifest.json")):
     for a in test["attachments"]:
         name, src = a["suggestedHumanReadableName"], tmp / a["exportedFileName"]
-        if name.startswith("mirror-report"):
-            shutil.copy(src, out / "mirror-report.json"); found = True
-        elif name.startswith(("hyrule-", "lorule-")) and src.suffix == ".png":
-            shutil.copy(src, out / "screenshots" / (name.rsplit("_0_", 1)[0] + ".png"))
-if not found:
-    sys.exit("mirror-report.json not found in the result bundle")
-r = json.load(open(out / "mirror-report.json"))
-print(f'{r["device"]}: {r["summary"]}')
+        base = name.rsplit("_0_", 1)[0]
+        if base.startswith("mirror-report"):
+            dest = out / (base if base.endswith(".json") else base + ".json")
+            shutil.copy(src, dest); reports.append(dest)
+        elif base.startswith(("hyrule-", "lorule-", "largest-text-")) and src.suffix == ".png":
+            shutil.copy(src, out / "screenshots" / (base + ".png"))
+if not reports:
+    sys.exit("no mirror-report*.json found in the result bundle")
+for r in sorted(reports):
+    d = json.load(open(r))
+    print(f'{r.name} [{d.get("variant", "standard")}] {d["device"]}: {d["summary"]}')
 PY
 
 # App versions as installed on the booted simulator, and the repo state at export time.
@@ -36,10 +39,12 @@ version() {
 root="$(cd "$(dirname "$0")/.." && pwd)"
 commit="$(git -C "$root" rev-parse --short HEAD)$(git -C "$root" diff --quiet || echo ' (uncommitted changes)')"
 
-python3 "$root/scripts/mirror-report.py" "$out/mirror-report.json" \
-  --checkpoints "$root/contract/checkpoints.json" \
-  --meta "Hyrule (RN) version=$(version com.lorule.hyrule || true)" \
-  --meta "Lorule (SwiftUI) version=$(version com.lorule.native || true)" \
-  --meta "Repo commit at export=$commit" \
-  > "$out/mirror-report.md"
-echo "Wrote $out/mirror-report.md"
+for report in "$out"/mirror-report*.json; do
+  python3 "$root/scripts/mirror-report.py" "$report" \
+    --checkpoints "$root/contract/checkpoints.json" \
+    --meta "Hyrule (RN) version=$(version com.lorule.hyrule || true)" \
+    --meta "Lorule (SwiftUI) version=$(version com.lorule.native || true)" \
+    --meta "Repo commit at export=$commit" \
+    > "${report%.json}.md"
+  echo "Wrote ${report%.json}.md"
+done

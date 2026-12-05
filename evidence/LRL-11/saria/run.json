@@ -1,0 +1,17 @@
+{
+  "sage": "saria",
+  "domain": "accessibility",
+  "brain": "python3 sages/brains/saria.py --ai",
+  "evidence_source": "evidence/LRL-11",
+  "started": "2026-12-05T14:37:57+00:00",
+  "brain_exit": 0,
+  "brain_stderr_tail": "baseline: 11 finding(s); skipped 30 system-keyboard audit issue(s)\nai layer: 8 finding(s); cost $0.5873406\n",
+  "breaches": [],
+  "tampered": [],
+  "verdict": "VALID",
+  "counts": {
+    "submitted": 19,
+    "accepted": 19,
+    "rejected": 0
+  }
+}

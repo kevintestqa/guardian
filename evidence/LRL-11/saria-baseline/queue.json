@@ -1,0 +1,368 @@
+[
+  {
+    "domain": "accessibility",
+    "checkpoint": "login_empty_submit",
+    "oracle_rule": "A11Y-AUDIT-DYNAMIC-TYPE",
+    "title": "[largest-text] Dynamic Type font sizes are unsupported",
+    "severity": "high",
+    "apps": [
+      "lorule"
+    ],
+    "sages": [
+      "saria"
+    ],
+    "parity": true,
+    "reports": 2,
+    "evidence": [
+      {
+        "type": "screenshot",
+        "path": "screenshots/largest-text-lorule-login_empty_submit.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/largest-text-lorule-login_wrong_password.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/largest-text-lorule-portfolio_fresh.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/largest-text-lorule-buy_rup_opened.png"
+      },
+      {
+        "type": "audit",
+        "path": "mirror-report-largest-text.json",
+        "note": "checkpoints[login_empty_submit, login_wrong_password, portfolio_fresh, buy_rup_opened, buy_rup_below_minimum, buy_rup_over_cash, buy_rup_bad_format, buy_rup_valid_50, review_rup_50, order_complete, portfolio_after_buy].a11y"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/lorule-login_empty_submit.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/lorule-login_wrong_password.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/lorule-portfolio_fresh.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/lorule-buy_rup_opened.png"
+      },
+      {
+        "type": "audit",
+        "path": "mirror-report.json",
+        "note": "checkpoints[login_empty_submit, login_wrong_password, portfolio_fresh, buy_rup_opened, buy_rup_below_minimum, buy_rup_over_cash, buy_rup_bad_format, buy_rup_valid_50, review_rup_50, order_complete, portfolio_after_buy].a11y"
+      }
+    ],
+    "repro": [
+      "Run the Mirror of Twilight with MIRROR_A11Y=1 (largest-text variant)",
+      "Open Lorule at checkpoint login_empty_submit",
+      "Inspect with VoiceOver or Accessibility Inspector"
+    ],
+    "status": "awaiting human review"
+  },
+  {
+    "domain": "accessibility",
+    "checkpoint": "login_empty_submit",
+    "oracle_rule": "A11Y-LARGE-TEXT-USABLE",
+    "title": "[largest-text] login_password_input can't be reached at the largest text size",
+    "severity": "high",
+    "apps": [
+      "hyrule"
+    ],
+    "sages": [
+      "saria"
+    ],
+    "parity": true,
+    "reports": 1,
+    "evidence": [
+      {
+        "type": "screenshot",
+        "path": "screenshots/largest-text-hyrule-login_empty_submit.png"
+      },
+      {
+        "type": "snapshot",
+        "path": "mirror-report-largest-text.json",
+        "note": "interruptions (driver couldn't reach the element)"
+      }
+    ],
+    "repro": [
+      "Run the Mirror of Twilight with MIRROR_A11Y=1 (largest-text variant)",
+      "Open Hyrule at checkpoint login_empty_submit",
+      "Inspect with VoiceOver or Accessibility Inspector"
+    ],
+    "status": "awaiting human review"
+  },
+  {
+    "domain": "accessibility",
+    "checkpoint": "portfolio_fresh",
+    "oracle_rule": "A11Y-AUDIT-ELEMENT-DESCRIPTION",
+    "title": "[standard] Label not human-readable",
+    "severity": "high",
+    "apps": [
+      "hyrule",
+      "lorule"
+    ],
+    "sages": [
+      "saria"
+    ],
+    "parity": false,
+    "reports": 1,
+    "evidence": [
+      {
+        "type": "screenshot",
+        "path": "screenshots/hyrule-portfolio_fresh.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/hyrule-review_rup_50.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/lorule-review_rup_50.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/hyrule-portfolio_after_buy.png"
+      },
+      {
+        "type": "audit",
+        "path": "mirror-report.json",
+        "note": "checkpoints[portfolio_fresh, review_rup_50, portfolio_after_buy].a11y"
+      }
+    ],
+    "repro": [
+      "Run the Mirror of Twilight with MIRROR_A11Y=1 (standard variant)",
+      "Open Hyrule at checkpoint portfolio_fresh",
+      "Inspect with VoiceOver or Accessibility Inspector"
+    ],
+    "status": "awaiting human review"
+  },
+  {
+    "domain": "accessibility",
+    "checkpoint": "portfolio_fresh",
+    "oracle_rule": "A11Y-AUDIT-ELEMENT-DETECTION",
+    "title": "[largest-text] Potentially inaccessible text",
+    "severity": "high",
+    "apps": [
+      "hyrule",
+      "lorule"
+    ],
+    "sages": [
+      "saria"
+    ],
+    "parity": false,
+    "reports": 2,
+    "evidence": [
+      {
+        "type": "screenshot",
+        "path": "screenshots/largest-text-lorule-portfolio_fresh.png"
+      },
+      {
+        "type": "audit",
+        "path": "mirror-report-largest-text.json",
+        "note": "checkpoints[portfolio_fresh].a11y"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/hyrule-portfolio_fresh.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/lorule-portfolio_fresh.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/hyrule-portfolio_after_buy.png"
+      },
+      {
+        "type": "audit",
+        "path": "mirror-report.json",
+        "note": "checkpoints[portfolio_fresh, portfolio_after_buy].a11y"
+      }
+    ],
+    "repro": [
+      "Run the Mirror of Twilight with MIRROR_A11Y=1 (largest-text variant)",
+      "Open Lorule at checkpoint portfolio_fresh",
+      "Inspect with VoiceOver or Accessibility Inspector"
+    ],
+    "status": "awaiting human review"
+  },
+  {
+    "domain": "accessibility",
+    "checkpoint": "review_rup_50",
+    "oracle_rule": "A11Y-AUDIT-ELEMENT-DESCRIPTION",
+    "title": "[largest-text] Label not human-readable",
+    "severity": "high",
+    "apps": [
+      "lorule"
+    ],
+    "sages": [
+      "saria"
+    ],
+    "parity": true,
+    "reports": 1,
+    "evidence": [
+      {
+        "type": "screenshot",
+        "path": "screenshots/largest-text-lorule-review_rup_50.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/largest-text-lorule-portfolio_after_buy.png"
+      },
+      {
+        "type": "audit",
+        "path": "mirror-report-largest-text.json",
+        "note": "checkpoints[review_rup_50, portfolio_after_buy].a11y"
+      }
+    ],
+    "repro": [
+      "Run the Mirror of Twilight with MIRROR_A11Y=1 (largest-text variant)",
+      "Open Lorule at checkpoint review_rup_50",
+      "Inspect with VoiceOver or Accessibility Inspector"
+    ],
+    "status": "awaiting human review"
+  },
+  {
+    "domain": "accessibility",
+    "checkpoint": "login_empty_submit",
+    "oracle_rule": "A11Y-AUDIT-CONTRAST",
+    "title": "[largest-text] Contrast failed",
+    "severity": "medium",
+    "apps": [
+      "lorule"
+    ],
+    "sages": [
+      "saria"
+    ],
+    "parity": true,
+    "reports": 2,
+    "evidence": [
+      {
+        "type": "screenshot",
+        "path": "screenshots/largest-text-lorule-login_empty_submit.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/largest-text-lorule-login_wrong_password.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/largest-text-lorule-buy_rup_opened.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/largest-text-lorule-buy_rup_below_minimum.png"
+      },
+      {
+        "type": "audit",
+        "path": "mirror-report-largest-text.json",
+        "note": "checkpoints[login_empty_submit, login_wrong_password, buy_rup_opened, buy_rup_below_minimum, buy_rup_over_cash, buy_rup_bad_format, order_complete].a11y"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/lorule-login_empty_submit.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/lorule-login_wrong_password.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/lorule-buy_rup_opened.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/lorule-buy_rup_below_minimum.png"
+      },
+      {
+        "type": "audit",
+        "path": "mirror-report.json",
+        "note": "checkpoints[login_empty_submit, login_wrong_password, buy_rup_opened, buy_rup_below_minimum, buy_rup_over_cash, buy_rup_bad_format, order_complete].a11y"
+      }
+    ],
+    "repro": [
+      "Run the Mirror of Twilight with MIRROR_A11Y=1 (largest-text variant)",
+      "Open Lorule at checkpoint login_empty_submit",
+      "Inspect with VoiceOver or Accessibility Inspector"
+    ],
+    "status": "awaiting human review"
+  },
+  {
+    "domain": "accessibility",
+    "checkpoint": "portfolio_after_buy",
+    "oracle_rule": "A11Y-LABEL-UNIQUE",
+    "title": "[largest-text] 3 buttons are all labeled \"Buy\"",
+    "severity": "medium",
+    "apps": [
+      "lorule"
+    ],
+    "sages": [
+      "saria"
+    ],
+    "parity": true,
+    "reports": 1,
+    "evidence": [
+      {
+        "type": "screenshot",
+        "path": "screenshots/largest-text-lorule-portfolio_after_buy.png"
+      },
+      {
+        "type": "snapshot",
+        "path": "mirror-report-largest-text.json",
+        "note": "checkpoints[portfolio_after_buy].a11y"
+      }
+    ],
+    "repro": [
+      "Run the Mirror of Twilight with MIRROR_A11Y=1 (largest-text variant)",
+      "Open Lorule at checkpoint portfolio_after_buy",
+      "Inspect with VoiceOver or Accessibility Inspector"
+    ],
+    "status": "awaiting human review"
+  },
+  {
+    "domain": "accessibility",
+    "checkpoint": "portfolio_fresh",
+    "oracle_rule": "A11Y-LABEL-UNIQUE",
+    "title": "[standard] 3 buttons are all labeled \"Buy\"",
+    "severity": "medium",
+    "apps": [
+      "hyrule",
+      "lorule"
+    ],
+    "sages": [
+      "saria"
+    ],
+    "parity": false,
+    "reports": 1,
+    "evidence": [
+      {
+        "type": "screenshot",
+        "path": "screenshots/hyrule-portfolio_fresh.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/hyrule-portfolio_after_buy.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/lorule-portfolio_after_buy.png"
+      },
+      {
+        "type": "snapshot",
+        "path": "mirror-report.json",
+        "note": "checkpoints[portfolio_fresh, portfolio_after_buy].a11y"
+      }
+    ],
+    "repro": [
+      "Run the Mirror of Twilight with MIRROR_A11Y=1 (standard variant)",
+      "Open Hyrule at checkpoint portfolio_fresh",
+      "Inspect with VoiceOver or Accessibility Inspector"
+    ],
+    "status": "awaiting human review"
+  }
+]

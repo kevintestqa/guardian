@@ -61,6 +61,7 @@ private struct AssetRow: View {
                 .accessibilityIdentifier(ids.assetValuePrefix + asset.symbol)
             Button("Buy", action: onBuy)
                 .buttonStyle(GuardianButtonStyle(compact: true))
+                .accessibilityLabel("Buy \(asset.name)") // visible text stays "Buy" (SPEC.md accessibility rules)
                 .accessibilityIdentifier(ids.assetBuyButtonPrefix + asset.symbol)
         }
         .card()

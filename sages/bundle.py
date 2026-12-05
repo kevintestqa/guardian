@@ -26,7 +26,8 @@ def build(source: Path, dest: Path) -> dict:
         raise FileNotFoundError(f"{report} not found; export a Mirror of Twilight run first")
 
     dest.mkdir(parents=True)
-    shutil.copy(report, dest / "mirror-report.json")
+    for extra in sorted(source.glob("mirror-report*.json")):  # standard + variants (e.g. largest-text)
+        shutil.copy(extra, dest / extra.name)
     shots = source / "screenshots"
     if shots.is_dir():
         shutil.copytree(shots, dest / "screenshots")
@@ -37,7 +38,8 @@ def build(source: Path, dest: Path) -> dict:
         for p in sorted(dest.rglob("*")) if p.is_file()
     }
     manifest = {
-        "source": str(source),
+        "source": source.name,
+        "reports": sorted(p.name for p in dest.glob("mirror-report*.json")),
         "device": data.get("device"),
         "apps": ["hyrule", "lorule"],
         "checkpoints": [c["name"] for c in data["checkpoints"]],

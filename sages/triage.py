@@ -21,8 +21,9 @@ def build_queue(findings: list[dict]) -> list[dict]:
             "status": "awaiting human review",
         })
         g["reports"] += 1
-        g["parity"] = g["parity"] or f["parity"]
         g["apps"] = sorted(set(g["apps"]) | set(f["apps"]))
+        # A group is a parity difference only if one app is affected (or the rule itself is about parity).
+        g["parity"] = len(g["apps"]) == 1 or g["oracle_rule"].endswith("-PARITY")
         g["sages"] = sorted(set(g["sages"]) | {f["sage"]})
         for ev in f["evidence"]:
             if ev not in g["evidence"]:
