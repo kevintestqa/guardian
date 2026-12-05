@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "description": "Expected on-screen values per checkpoint, from SPEC.md's reference table. Keys are contract IDs; values are the element's text. Buttons that are disabled read as '<label> [disabled]'. 'absent' lists IDs that must not be on screen. The Mirror of Twilight checks each app against this (SPEC_VIOLATION) and the two apps against each other (PARITY_DIFF).",
+  "allowedParityDiffs": ["app_title"],
+  "checkpoints": [
+    {
+      "name": "login_empty_submit",
+      "expect": { "login_error_text": "Enter your email and password." }
+    },
+    {
+      "name": "login_wrong_password",
+      "expect": { "login_error_text": "Incorrect email or password." }
+    },
+    {
+      "name": "portfolio_fresh",
+      "expect": {
+        "portfolio_total_text": "$3,112.05",
+        "portfolio_cash_text": "Cash $2,500.00",
+        "asset_qty_RUP": "120 RUP",
+        "asset_value_RUP": "$150.00",
+        "asset_qty_KOR": "12 KOR",
+        "asset_value_KOR": "$40.80",
+        "asset_qty_TRI": "0.5 TRI",
+        "asset_value_TRI": "$421.25"
+      },
+      "absent": ["login_error_text", "login_submit_button"]
+    },
+    {
+      "name": "buy_rup_opened",
+      "expect": {
+        "buy_price_text": "1 RUP = $1.25",
+        "buy_cash_text": "Available $2,500.00",
+        "buy_review_button": "Review order [disabled]"
+      },
+      "absent": ["buy_error_text", "buy_estimate_text", "buy_fee_text"]
+    },
+    {
+      "name": "buy_rup_below_minimum",
+      "expect": {
+        "buy_error_text": "Minimum buy is $1.00.",
+        "buy_review_button": "Review order [disabled]"
+      },
+      "absent": ["buy_estimate_text"]
+    },
+    {
+      "name": "buy_rup_over_cash",
+      "expect": {
+        "buy_error_text": "Not enough cash. Available $2,500.00.",
+        "buy_review_button": "Review order [disabled]"
+      },
+      "absent": ["buy_estimate_text"]
+    },
+    {
+      "name": "buy_rup_bad_format",
+      "expect": {
+        "buy_error_text": "Enter a valid amount.",
+        "buy_review_button": "Review order [disabled]"
+      },
+      "absent": ["buy_estimate_text"]
+    },
+    {
+      "name": "buy_rup_valid_50",
+      "expect": {
+        "buy_estimate_text": "You get 40 RUP",
+        "buy_fee_text": "Fee $0.99",
+        "buy_review_button": "Review order"
+      },
+      "absent": ["buy_error_text"]
+    },
+    {
+      "name": "review_rup_50",
+      "expect": {
+        "review_asset_text": "Rupee (RUP)",
+        "review_amount_text": "$50.00",
+        "review_fee_text": "$0.99",
+        "review_total_text": "$50.99",
+        "review_qty_text": "40 RUP",
+        "review_confirm_button": "Confirm purchase"
+      }
+    },
+    {
+      "name": "order_complete",
+      "expect": {
+        "order_success_text": "Purchase complete",
+        "order_id_text": "ORD-0001",
+        "order_done_button": "Done"
+      },
+      "absent": ["review_confirm_button"]
+    },
+    {
+      "name": "portfolio_after_buy",
+      "expect": {
+        "portfolio_total_text": "$3,111.06",
+        "portfolio_cash_text": "Cash $2,449.01",
+        "asset_qty_RUP": "160 RUP",
+        "asset_value_RUP": "$200.00",
+        "asset_qty_KOR": "12 KOR",
+        "asset_qty_TRI": "0.5 TRI"
+      },
+      "absent": ["order_success_text", "buy_amount_input"]
+    }
+  ]
+}

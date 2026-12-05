@@ -45,6 +45,25 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.lorule.native.uitests
         GENERATE_INFOPLIST_FILE: YES
         TEST_TARGET_NAME: Lorule
+  # Mirror of Twilight parity suite. Sources live in repo-root /mirror so it belongs to neither app.
+  MirrorOfTwilight:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: ../../mirror
+      - path: ../../contract/accessibility-ids.json
+        buildPhase: resources
+      - path: ../../contract/fixtures.json
+        buildPhase: resources
+      - path: ../../contract/checkpoints.json
+        buildPhase: resources
+    dependencies:
+      - target: Lorule
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.lorule.mirror
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: Lorule
 schemes:
   Lorule:
     build:
@@ -54,3 +73,11 @@ schemes:
     test:
       targets:
         - LoruleUITests
+  MirrorOfTwilight:
+    build:
+      targets:
+        Lorule: all
+        MirrorOfTwilight: [test]
+    test:
+      targets:
+        - MirrorOfTwilight

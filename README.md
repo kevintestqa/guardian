@@ -55,6 +55,22 @@ xcodebuild test -project Lorule.xcodeproj -scheme Lorule \
 
 The smoke tests launch **both** apps by bundle ID, so install Hyrule on the same simulator first.
 
+## Run the Mirror of Twilight (parity suite)
+
+One journey (login errors → login → portfolio → buy validation → purchase → updated portfolio) runs through **both** apps. Each of the 11 checkpoints is checked two ways (decision D6):
+
+- **SPEC_VIOLATION:** an app doesn't match the expected values in `contract/checkpoints.json`
+- **PARITY_DIFF:** Hyrule and Lorule show different things (only `app_title` may differ)
+
+```bash
+cd apps/lorule && xcodegen generate
+xcodebuild test -project Lorule.xcodeproj -scheme MirrorOfTwilight \
+  -destination "platform=iOS Simulator,name=iPhone 17 Pro" -resultBundlePath build/Mirror.xcresult
+cd ../.. && scripts/mirror-export.sh apps/lorule/build/Mirror.xcresult evidence/<story>
+```
+
+The suite lives in `mirror/` so it belongs to neither app. System prompts such as Password AutoFill's "Save Password?" are dismissed automatically and listed in the report under `interruptions`.
+
 ## Checks
 
 ```bash

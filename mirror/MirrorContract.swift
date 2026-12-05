@@ -1,0 +1,74 @@
+import Foundation
+
+/// The shared contract as the parity suite sees it. Loaded from the JSON files bundled into the test target.
+struct MirrorContract {
+    struct Checkpoint: Decodable {
+        let name: String
+        let expect: [String: String]
+        let absent: [String]?
+    }
+
+    private struct IDsFile: Decodable { let ids: [String: String] }
+    private struct FixturesFile: Decodable {
+        struct Asset: Decodable { let symbol: String }
+        struct User: Decodable { let email: String; let password: String }
+        let assets: [Asset]
+        let user: User
+    }
+    private struct CheckpointsFile: Decodable {
+        let allowedParityDiffs: [String]
+        let checkpoints: [Checkpoint]
+    }
+
+    let ids: [String: String]
+    let symbols: [String]
+    let user: (email: String, password: String)
+    let checkpoints: [String: Checkpoint]
+    let checkpointOrder: [String]
+    let allowedParityDiffs: Set<String>
+
+    /// Every concrete ID that can appear on screen (prefix IDs expanded with each asset symbol).
+    let allScreenIDs: [String]
+
+    static func load() throws -> MirrorContract {
+        let bundle = Bundle(for: MirrorBundleToken.self)
+        func decode<T: Decodable>(_ name: String, as: T.Type) throws -> T {
+            guard let url = bundle.url(forResource: name, withExtension: "json") else {
+                throw NSError(domain: "Mirror", code: 1, userInfo: [NSLocalizedDescriptionKey: "\(name).json not bundled"])
+            }
+            return try JSONDecoder().decode(T.self, from: Data(contentsOf: url))
+        }
+        let ids = try decode("accessibility-ids", as: IDsFile.self).ids
+        let fixtures = try decode("fixtures", as: FixturesFile.self)
+        let cps = try decode("checkpoints", as: CheckpointsFile.self)
+        return MirrorContract(ids: ids, fixtures: fixtures, checkpointsFile: cps)
+    }
+
+    private init(ids: [String: String], fixtures: FixturesFile, checkpointsFile: CheckpointsFile) {
+        self.ids = ids
+        symbols = fixtures.assets.map(\.symbol)
+        user = (fixtures.user.email, fixtures.user.password)
+        checkpoints = Dictionary(uniqueKeysWithValues: checkpointsFile.checkpoints.map { ($0.name, $0) })
+        checkpointOrder = checkpointsFile.checkpoints.map(\.name)
+        allowedParityDiffs = Set(checkpointsFile.allowedParityDiffs)
+
+        var all: [String] = []
+        for (key, value) in ids.sorted(by: { $0.key < $1.key }) {
+            if key.hasSuffix("Prefix") {
+                all += fixtures.assets.map { value + $0.symbol }
+            } else {
+                all.append(value)
+            }
+        }
+        allScreenIDs = all
+    }
+
+    /// Contract ID by its key name, e.g. `id("buyAmountInput")`. Crashes on unknown keys so typos fail fast.
+    func id(_ key: String, _ symbol: String? = nil) -> String {
+        guard let value = ids[key] else { fatalError("Unknown contract key \(key)") }
+        return value + (symbol ?? "")
+    }
+}
+
+/// Anchor class for locating the test bundle.
+final class MirrorBundleToken {}
