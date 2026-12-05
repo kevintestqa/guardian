@@ -8,7 +8,7 @@ Every command runs from the repo root unless a step says otherwise.
 
 ## 0. Pick the simulator by ID, not by name
 
-This Mac has **two** simulators named "iPhone 17 Pro", so `-destination "name=iPhone 17 Pro"` is ambiguous and fails. Use the ID:
+This Mac has **five** simulators named "iPhone 17 Pro" (one per installed iOS version), so `-destination "name=iPhone 17 Pro"` is ambiguous and fails. Use the ID:
 
 ```bash
 xcrun simctl list devices booted          # the booted one; or `available` to choose
@@ -151,7 +151,7 @@ Sages never file Jira issues themselves.
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| `Unable to find a device matching the provided destination specifier` | Two simulators share the name "iPhone 17 Pro" | Use `-destination "id=$SIM"` (section 0) |
+| `Unable to find a device matching the provided destination specifier` | Five simulators share the name "iPhone 17 Pro" | Use `-destination "id=$SIM"` (section 0) |
 | `simctl install … No such file or directory` | The build before it failed | Read the build log; the install is a symptom |
 | Hyrule crashes on launch after moving or renaming the repo | Stale generated `ios/` (H-04) | `npx expo prebuild --clean --platform ios`, then rebuild |
 | `npx expo lint` installs ESLint and edits `package.json` | The project has no ESLint config | Don't run it. `git checkout apps/hyrule/package.json` if it already ran. Use `npx tsc --noEmit`. |
