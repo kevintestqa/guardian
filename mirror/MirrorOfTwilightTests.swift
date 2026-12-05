@@ -4,8 +4,10 @@ import XCTest
 /// snapshots each checkpoint, then applies the spec + mirror checks (D6).
 /// Hyrule must already be installed on the simulator.
 ///
-/// Set MIRROR_A11Y=1 (pass TEST_RUNNER_MIRROR_A11Y=1 to xcodebuild) to also capture accessibility
-/// evidence for the Sages and run the largest-text variant. That capture is advisory and never fails the suite.
+/// The journey runs twice, at the standard text size and at the largest accessibility size. Both are release
+/// gates (D6, D8): any spec violation, parity diff or unreachable element fails the suite.
+/// Set MIRROR_A11Y=1 (pass TEST_RUNNER_MIRROR_A11Y=1 to xcodebuild) to also capture accessibility evidence for
+/// the Sages. That capture is advisory and never fails the suite.
 @MainActor
 final class MirrorOfTwilightTests: XCTestCase {
     private struct Variant {
@@ -34,16 +36,14 @@ final class MirrorOfTwilightTests: XCTestCase {
         journey(Self.standard)
     }
 
-    /// Same journey at the largest accessibility text size (Dynamic Type). Only runs for the Sages.
+    /// Same journey at the largest accessibility text size (Dynamic Type). A release gate since LRL-29 (D8).
     func testFullJourneyLargestText() throws {
-        try XCTSkipUnless(captureA11y, "Largest-text variant runs only with MIRROR_A11Y=1")
         journey(Self.largestText)
     }
 
     private func journey(_ variant: Variant) {
-        let strict = variant.name == Self.standard.name
-        let hyruleDriver = AppDriver(name: "Hyrule", bundleID: "com.lorule.hyrule", contract: contract, strict: strict)
-        let loruleDriver = AppDriver(name: "Lorule", bundleID: "com.lorule.native", contract: contract, strict: strict)
+        let hyruleDriver = AppDriver(name: "Hyrule", bundleID: "com.lorule.hyrule", contract: contract)
+        let loruleDriver = AppDriver(name: "Lorule", bundleID: "com.lorule.native", contract: contract)
         let hyrule = run(hyruleDriver, variant)
         let lorule = run(loruleDriver, variant)
 
@@ -71,8 +71,6 @@ final class MirrorOfTwilightTests: XCTestCase {
             "lorule": loruleDriver.interruptions.events,
         ])
 
-        // The largest-text variant is advisory evidence for the Sages: its differences go in the report only.
-        guard variant.name == Self.standard.name else { return }
         for f in results.flatMap(\.findings) {
             let who = f.app.map { " (\($0))" } ?? ""
             let expected = f.expected.map { " expected=\"\($0)\"" } ?? ""

@@ -62,7 +62,7 @@ The smoke tests launch **both** apps by bundle ID, so install Hyrule on the same
 
 ## Run the Mirror of Twilight (parity suite)
 
-One journey (login errors → login → portfolio → buy validation → purchase → updated portfolio) runs through **both** apps. Each of the 11 checkpoints is checked two ways (decision D6):
+One journey (login errors → login → portfolio → buy validation → purchase → updated portfolio) runs through **both** apps, twice: at the standard text size and at the largest accessibility text size. Both runs are release gates (see [Release gate](#release-gate)). Each of the 11 checkpoints is checked two ways (decision D6):
 
 - **SPEC_VIOLATION:** an app doesn't match the expected values in `contract/checkpoints.json`
 - **PARITY_DIFF:** Hyrule and Lorule show different things (only `app_title` may differ)
@@ -74,9 +74,36 @@ xcodebuild test -project Lorule.xcodeproj -scheme MirrorOfTwilight \
 cd ../.. && scripts/mirror-export.sh apps/lorule/build/Mirror.xcresult evidence/<story>
 ```
 
-The export writes `mirror-report.json`, a readable **`mirror-report.md`** (verdict first, then only the findings, then every checkpoint folded away), and checkpoint screenshots. Example: [a passing run](evidence/LRL-7/mirror-report.md) and [the planted-bug run](evidence/LRL-8/mirror-report.md). Any saved JSON can be re-rendered with `scripts/mirror-report.py`.
+The export writes `mirror-report.json` and `mirror-report-largest-text.json`, a readable **`mirror-report.md`** (verdict first, then only the findings, then every checkpoint folded away), and checkpoint screenshots. Example: [a passing run](evidence/LRL-7/mirror-report.md) and [the planted-bug run](evidence/LRL-8/mirror-report.md). Any saved JSON can be re-rendered with `scripts/mirror-report.py`.
 
 The suite lives in `mirror/` so it belongs to neither app. System prompts such as Password AutoFill's "Save Password?" are dismissed automatically and listed in the report under `interruptions`.
+
+## Release gate
+
+A release ships only if **every** blocking check passes. Fail-closed: a check that can't run counts as failed.
+
+| Check | Blocks a release? | Since |
+|---|---|---|
+| Mirror of Twilight, **standard text size**: 11 checkpoints, 0 spec violations, 0 parity diffs, every element reachable | **Yes** | D6 (Epic 2) |
+| Mirror of Twilight, **largest accessibility text size** (AX-XXXL): the same checks | **Yes** | **D8**, 2026-12-05 ([LRL-29](https://kevindevops0920-1794359562414.atlassian.net/browse/LRL-29)) |
+| Accessibility capture (Apple's `performAccessibilityAudit`), the Sages (Saria, Rauru) | No: advisory, human triage | D7 |
+
+**D8: the largest-text journey is a release gate.** Approved by the project owner on 2026-12-05.
+- **Why:** users who set the largest text size must be able to sign in, see their holdings and buy. The run had never passed, so until B-05 ([LRL-14](https://kevindevops0920-1794359562414.atlassian.net/browse/LRL-14)) and B-14 ([LRL-25](https://kevindevops0920-1794359562414.atlassian.net/browse/LRL-25)) were fixed it was advisory only. It now passes with 0 findings in both apps.
+- **Proof it blocks:** with Hyrule's B-14 fix planted back out, the gate failed with 6 spec violations and 6 parity diffs ([planted run](evidence/LRL-29/planted/mirror-report-largest-text.md)). With the real apps it passes ([green run](evidence/LRL-29/green/mirror-report-largest-text.md)).
+- **Limits:** the gate checks values and that every element can be reached, **not how the screen looks**. Words broken mid-word, or text that doesn't scale at all (B-04), would still pass. Screenshot review and Saria cover those.
+
+### Decision log
+| ID | Decision |
+|---|---|
+| D1 | iOS first |
+| D2 | XCUITest, not Appium: one Swift suite launches both apps by bundle ID |
+| D3 | Hyrule is an Expo app, tested only as a real native build, never in Expo Go |
+| D4 | iOS matrix: 18 through 27 |
+| D5 | Project renamed Lorule → Guardian (the name clashed with the SwiftUI app); parity suite named Mirror of Twilight |
+| D6 | Two oracles per checkpoint: the spec (`SPEC_VIOLATION`) and the other app (`PARITY_DIFF`); only `app_title` may differ |
+| D7 | Sages read a captured evidence bundle and never drive the apps; they're advisory and can't affect the gate |
+| D8 | The largest-text journey is a release gate (above) |
 
 ## The Sages (specialist AI test agents)
 
