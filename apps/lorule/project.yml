@@ -64,6 +64,27 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.lorule.mirror
         GENERATE_INFOPLIST_FILE: YES
         TEST_TARGET_NAME: Lorule
+  # Temple of Time: performance evidence for Rauru (LRL-26). Reuses the Mirror's driver and contract loader.
+  TempleOfTime:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: ../../temple
+      - path: ../../mirror/AppDriver.swift
+      - path: ../../mirror/MirrorContract.swift
+      - path: ../../contract/accessibility-ids.json
+        buildPhase: resources
+      - path: ../../contract/fixtures.json
+        buildPhase: resources
+      - path: ../../contract/checkpoints.json
+        buildPhase: resources
+    dependencies:
+      - target: Lorule
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.lorule.temple
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: Lorule
 schemes:
   Lorule:
     build:
@@ -81,3 +102,13 @@ schemes:
     test:
       targets:
         - MirrorOfTwilight
+  # Release, so Lorule is measured the way Hyrule is (Hyrule is installed as a Release build).
+  TempleOfTime:
+    build:
+      targets:
+        Lorule: all
+        TempleOfTime: [test]
+    test:
+      config: Release
+      targets:
+        - TempleOfTime

@@ -1,6 +1,7 @@
 """Evidence bundles: the only thing a Sage is allowed to read (decision D7).
 
-A bundle is built from an exported Mirror of Twilight run (mirror-report.json + screenshots/).
+A bundle is built from an exported Mirror of Twilight run (mirror-report.json + screenshots/), or from
+Temple of Time performance evidence (perf-report.json + perf-profile.json) for Rauru.
 It gets a manifest with a SHA-256 per file, so any change during a Sage run is detectable.
 """
 import hashlib
@@ -21,6 +22,8 @@ def sha256(path: Path) -> str:
 
 def build(source: Path, dest: Path) -> dict:
     """Copy an exported mirror run into `dest` and write manifest.json. Returns the manifest."""
+    if (source / "perf-report.json").is_file() and not (source / "mirror-report.json").is_file():
+        return build_perf(source, dest)
     report = source / "mirror-report.json"
     if not report.is_file():
         raise FileNotFoundError(f"{report} not found; export a Mirror of Twilight run first")
@@ -44,6 +47,25 @@ def build(source: Path, dest: Path) -> dict:
         "apps": ["hyrule", "lorule"],
         "checkpoints": [c["name"] for c in data["checkpoints"]],
         "files": files,
+    }
+    (dest / "manifest.json").write_text(json.dumps(manifest, indent=2, sort_keys=True))
+    return manifest
+
+
+def build_perf(source: Path, dest: Path) -> dict:
+    """Bundle Temple of Time evidence. Performance findings are app-wide, so the only checkpoint is "global"."""
+    dest.mkdir(parents=True)
+    for name in ("perf-report.json", "perf-profile.json"):
+        if (source / name).is_file():
+            shutil.copy(source / name, dest / name)
+    data = json.loads((dest / "perf-report.json").read_text())
+    manifest = {
+        "source": source.name,
+        "reports": sorted(p.name for p in dest.glob("perf-*.json")),
+        "device": data.get("device"),
+        "apps": ["hyrule", "lorule"],
+        "checkpoints": [],
+        "files": {p.name: sha256(p) for p in sorted(dest.iterdir()) if p.is_file()},
     }
     (dest / "manifest.json").write_text(json.dumps(manifest, indent=2, sort_keys=True))
     return manifest

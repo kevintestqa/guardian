@@ -1,0 +1,98 @@
+{
+  "kind": "temple-of-time-profile",
+  "runsPerApp": 3,
+  "tool": "Instruments Time Profiler (xctrace)",
+  "meaning": {
+    "cpu_ms": "CPU samples in the app process during launch (~1 ms each): how much work launch costs",
+    "main_thread_ms": "of which on the main thread (blocks the UI)",
+    "library_loading_ms": "of which loading libraries (dyld) on the main thread",
+    "javascript_thread_ms": "React Native's JavaScript thread (Hyrule only)",
+    "busy_span_ms": "first to last CPU sample: roughly when launch work stops, not when the screen is usable"
+  },
+  "apps": {
+    "hyrule": {
+      "cpu_ms": {
+        "samples": [
+          666,
+          670,
+          670
+        ],
+        "mean": 669
+      },
+      "main_thread_ms": {
+        "samples": [
+          531,
+          526,
+          528
+        ],
+        "mean": 528
+      },
+      "library_loading_ms": {
+        "samples": [
+          384,
+          385,
+          388
+        ],
+        "mean": 386
+      },
+      "javascript_thread_ms": {
+        "samples": [
+          75,
+          78,
+          74
+        ],
+        "mean": 76
+      },
+      "busy_span_ms": {
+        "samples": [
+          2153,
+          2140,
+          2127
+        ],
+        "mean": 2140
+      }
+    },
+    "lorule": {
+      "cpu_ms": {
+        "samples": [
+          315,
+          307,
+          319
+        ],
+        "mean": 314
+      },
+      "main_thread_ms": {
+        "samples": [
+          243,
+          240,
+          251
+        ],
+        "mean": 245
+      },
+      "library_loading_ms": {
+        "samples": [
+          106,
+          110,
+          111
+        ],
+        "mean": 109
+      },
+      "javascript_thread_ms": {
+        "samples": [
+          0,
+          0,
+          0
+        ],
+        "mean": 0
+      },
+      "busy_span_ms": {
+        "samples": [
+          1342,
+          853,
+          1434
+        ],
+        "mean": 1210
+      }
+    }
+  }
+}

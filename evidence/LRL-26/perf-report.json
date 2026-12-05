@@ -1,0 +1,144 @@
+{
+  "kind": "temple-of-time",
+  "generated": "2026-12-05T18:18:42Z",
+  "device": "iPhone 17 Pro / iOS 26.5",
+  "platform": "iOS Simulator",
+  "commit": "46dbfb4 (uncommitted changes)",
+  "builds": {
+    "hyrule": {
+      "configuration": "Release",
+      "verifiedBy": "main.jsbundle embedded (Debug builds load JS from the dev server instead)"
+    },
+    "lorule": {
+      "configuration": "Release",
+      "verifiedBy": "TempleOfTime scheme tests in Release; no *.debug.dylib in the installed app"
+    }
+  },
+  "caveat": "Simulator on the Mac's CPU: compare apps within this run only; absolute numbers don't match a phone.",
+  "apps": {
+    "hyrule": {
+      "launch_os_first_frame": {
+        "unit": "s",
+        "meaning": "OS launch metric: process start to first frame. Hyrule's first frame is its splash screen; Lorule's is the login screen.",
+        "samples": [
+          0.8533588750000001,
+          0.8540105,
+          0.8249066660000001,
+          0.837307417,
+          0.8489215410000001
+        ],
+        "mean": 0.8437,
+        "min": 0.8249066660000001,
+        "max": 0.8540105,
+        "rsdPercent": 1.48
+      },
+      "launch_to_login_screen": {
+        "unit": "s",
+        "meaning": "launch() until Sign in exists, as XCUITest sees it. Includes XCUITest's own launch and idle waits.",
+        "samples": [
+          3.958890751,
+          3.9321947080000004,
+          3.940033006,
+          3.9323373060000004,
+          3.9723715920000005
+        ],
+        "mean": 3.9472,
+        "min": 3.9321947080000004,
+        "max": 3.9723715920000005,
+        "rsdPercent": 0.45
+      },
+      "memory_peak": {
+        "unit": "kB",
+        "meaning": "Peak physical memory from the login screen to the settled portfolio.",
+        "samples": [
+          49858.888,
+          49629.536,
+          49711.432,
+          49187.168,
+          49662.28
+        ],
+        "mean": 49609.8608,
+        "min": 49187.168,
+        "max": 49858.888,
+        "rsdPercent": 0.51
+      },
+      "memory_end": {
+        "unit": "kB",
+        "meaning": "Physical memory at the end of the same interval.",
+        "samples": [
+          49711.432,
+          49449.312,
+          49514.824,
+          49023.328,
+          49482.056
+        ],
+        "mean": 49436.1904,
+        "min": 49023.328,
+        "max": 49711.432,
+        "rsdPercent": 0.51
+      }
+    },
+    "lorule": {
+      "launch_os_first_frame": {
+        "unit": "s",
+        "meaning": "OS launch metric: process start to first frame. Hyrule's first frame is its splash screen; Lorule's is the login screen.",
+        "samples": [
+          1.246562042,
+          1.237176083,
+          1.206336834,
+          1.2652323330000002,
+          1.218755375
+        ],
+        "mean": 1.2348,
+        "min": 1.206336834,
+        "max": 1.2652323330000002,
+        "rsdPercent": 1.87
+      },
+      "launch_to_login_screen": {
+        "unit": "s",
+        "meaning": "launch() until Sign in exists, as XCUITest sees it. Includes XCUITest's own launch and idle waits.",
+        "samples": [
+          4.403441,
+          4.371168793,
+          4.342006026,
+          4.393801326,
+          4.3643271640000005
+        ],
+        "mean": 4.3749,
+        "min": 4.342006026,
+        "max": 4.403441,
+        "rsdPercent": 0.56
+      },
+      "memory_peak": {
+        "unit": "kB",
+        "meaning": "Peak physical memory from the login screen to the settled portfolio.",
+        "samples": [
+          39176.448,
+          39078.168,
+          39110.936,
+          39012.632,
+          38979.888
+        ],
+        "mean": 39071.6144,
+        "min": 38979.888,
+        "max": 39176.448,
+        "rsdPercent": 0.2
+      },
+      "memory_end": {
+        "unit": "kB",
+        "meaning": "Physical memory at the end of the same interval.",
+        "samples": [
+          38816,
+          38816.024,
+          38783.256,
+          38652.184,
+          38717.744
+        ],
+        "mean": 38757.0416,
+        "min": 38652.184,
+        "max": 38816.024,
+        "rsdPercent": 0.18
+      }
+    }
+  }
+}

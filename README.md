@@ -82,6 +82,20 @@ The suite lives in `mirror/` so it belongs to neither app. System prompts such a
 
 Advisory agents for accessibility, localization and security that read a Mirror of Twilight evidence bundle and file findings for **human triage**. They can never affect the gate; a run that touches protected repo paths or its own evidence is voided. See [`sages/README.md`](sages/README.md).
 
+## Temple of Time (performance evidence for Rauru)
+
+Measures both apps as **Release** builds: cold launch (XCTest, 5 runs each), memory from login to portfolio, and launch CPU work (Instruments Time Profiler, 3 runs each). Install Hyrule's Release build first (see above).
+
+```bash
+cd apps/lorule && xcodegen generate
+xcodebuild test -project Lorule.xcodeproj -scheme TempleOfTime \
+  -destination "platform=iOS Simulator,name=iPhone 17 Pro" -resultBundlePath build/Temple.xcresult
+cd ../.. && scripts/temple-export.py apps/lorule/build/Temple.xcresult evidence/<story>
+scripts/temple-profile.py evidence/<story>
+```
+
+Simulator numbers are only meaningful **relative** to each other within one run. See [`evidence/LRL-26`](evidence/LRL-26/README.md).
+
 ## Checks
 
 ```bash

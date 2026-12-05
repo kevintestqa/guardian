@@ -19,6 +19,7 @@ PROTECTED = [
     "apps/lorule/Lorule",
     "apps/lorule/LoruleUITests",
     "apps/lorule/project.yml",
+    "temple",
     "scripts",
     "sages",
     ".github",

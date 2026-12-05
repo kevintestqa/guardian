@@ -88,7 +88,8 @@ class SageFrameworkTests(unittest.TestCase):
         prints = ceiling.fingerprint(REPO)
         for must in ["contract/checkpoints.json", "mirror/Mirror.swift", "sages/oracles/dry-run.json",
                      "sages/registry.json", "scripts/check-findings.py", "apps/lorule/Lorule/Money.swift",
-                     "apps/hyrule/src/lib/money.ts"]:
+                     "apps/hyrule/src/lib/money.ts", "temple/TempleOfTimeTests.swift",
+                     "sages/oracles/rauru.json"]:
             self.assertIn(must, prints)
         self.assertFalse(any("node_modules" in k for k in prints))
 

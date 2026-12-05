@@ -1,0 +1,73 @@
+[
+  {
+    "domain": "performance",
+    "checkpoint": "global",
+    "oracle_rule": "PERF-METHOD-DISAGREEMENT",
+    "title": "Launch time is inconclusive: independent methods disagree on which app is faster",
+    "severity": "medium",
+    "apps": [
+      "hyrule",
+      "lorule"
+    ],
+    "sages": [
+      "rauru"
+    ],
+    "parity": false,
+    "reports": 1,
+    "evidence": [
+      {
+        "type": "metric",
+        "path": "perf-report.json",
+        "note": "apps.*.launch_os_first_frame"
+      },
+      {
+        "type": "metric",
+        "path": "perf-report.json",
+        "note": "apps.*.launch_to_login_screen"
+      },
+      {
+        "type": "profile",
+        "path": "perf-profile.json",
+        "note": "apps.*.cpu_ms"
+      },
+      {
+        "type": "profile",
+        "path": "perf-profile.json",
+        "note": "apps.*.busy_span_ms"
+      }
+    ],
+    "repro": [
+      "Install both apps as Release builds on one booted simulator",
+      "Run the TempleOfTime scheme, then scripts/temple-export.py and scripts/temple-profile.py"
+    ],
+    "status": "awaiting human review"
+  },
+  {
+    "domain": "performance",
+    "checkpoint": "global",
+    "oracle_rule": "PERF-DEVICE-VERIFIED",
+    "title": "Performance evidence is simulator-only; verify on a device",
+    "severity": "info",
+    "apps": [
+      "hyrule",
+      "lorule"
+    ],
+    "sages": [
+      "rauru"
+    ],
+    "parity": false,
+    "reports": 1,
+    "evidence": [
+      {
+        "type": "metric",
+        "path": "perf-report.json",
+        "note": "platform"
+      }
+    ],
+    "repro": [
+      "Install both apps as Release builds on one booted simulator",
+      "Run the TempleOfTime scheme, then scripts/temple-export.py and scripts/temple-profile.py"
+    ],
+    "status": "awaiting human review"
+  }
+]

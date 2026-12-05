@@ -8,7 +8,7 @@
   "required": ["sage", "domain", "apps", "checkpoint", "title", "description", "severity", "oracle_rule", "evidence", "repro", "parity"],
   "properties": {
     "sage": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,30}$" },
-    "domain": { "type": "string", "enum": ["accessibility", "localization", "security", "framework-test"] },
+    "domain": { "type": "string", "enum": ["accessibility", "localization", "security", "performance", "framework-test"] },
     "apps": {
       "type": "array",
       "minItems": 1,
@@ -28,7 +28,7 @@
         "additionalProperties": false,
         "required": ["type", "path"],
         "properties": {
-          "type": { "type": "string", "enum": ["screenshot", "snapshot", "audit", "log", "bundle"] },
+          "type": { "type": "string", "enum": ["screenshot", "snapshot", "audit", "log", "bundle", "metric", "profile"] },
           "path": { "type": "string", "minLength": 1, "description": "Path relative to the evidence bundle root." },
           "note": { "type": "string" }
         }

@@ -7,6 +7,7 @@ Advisory agents that look for problems scripted tests don't (accessibility, loca
 | Saria (Forest) | Accessibility | LRL-11: **built** (baseline + read-only AI layer); see [`evidence/LRL-11`](../evidence/LRL-11) |
 | Nabooru (Spirit) | Localization | LRL-12 |
 | Impa (Shadow) | Security | LRL-13 |
+| Rauru (Light) | Performance | LRL-26: **built** (deterministic baseline) on Temple of Time evidence; see [`evidence/LRL-26`](../evidence/LRL-26) |
 | `dry-run` | Framework test only | LRL-10 |
 
 ## How a run works (decision D7: evidence bundle first)
@@ -50,7 +51,13 @@ Saria (accessibility) on an evidence run captured with `TEST_RUNNER_MIRROR_A11Y=
 python3 -m sages.run --sage saria --brain "python3 sages/brains/saria.py --ai" \
   --evidence evidence/LRL-11 --out evidence/LRL-11/saria
 ```
-Drop `--ai` for the deterministic baseline only. The AI layer runs the Claude CLI with **Read/Glob tools only** and no MCP servers.
+Drop `--ai` for the deterministic baseline only.
+
+Rauru (performance) on Temple of Time evidence (see the main README for producing it):
+```bash
+python3 -m sages.run --sage rauru --brain "python3 sages/brains/rauru.py" \
+  --evidence evidence/LRL-26 --out evidence/LRL-26/rauru
+``` The AI layer runs the Claude CLI with **Read/Glob tools only** and no MCP servers.
 
 ## Adding a Sage
 1. Write its oracle: `sages/oracles/<name>.json` (rules with IDs like `A11Y-LABEL-UNIQUE`, each with a source).

@@ -8,6 +8,10 @@
     "saria": {
       "domain": "accessibility",
       "oracle": "oracles/saria.json"
+    },
+    "rauru": {
+      "domain": "performance",
+      "oracle": "oracles/rauru.json"
     }
   }
 }

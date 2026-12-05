@@ -1,0 +1,13 @@
+{
+  "sage": "rauru",
+  "domain": "performance",
+  "description": "Rauru (Sage of Light, keeper of the Temple of Time) may cite only these rules. Thresholds follow XCTest's defaults (10% regression, 10% relative standard deviation).",
+  "rules": [
+    { "id": "PERF-BUILD-CONFIG", "title": "Both apps are measured as Release builds", "source": "Apple: measure performance in Release; a Debug build voids the comparison" },
+    { "id": "PERF-NOISY", "title": "Repeated measurements agree (relative standard deviation at most 10%)", "source": "XCTest default maxPercentRelativeStandardDeviation (10%)" },
+    { "id": "PERF-LAUNCH-PARITY", "title": "The native rewrite doesn't launch more than 10% slower than the legacy app, by every independent method", "source": "Guardian D6 (parity); XCTest default maxPercentRegression (10%)" },
+    { "id": "PERF-MEMORY-PARITY", "title": "The native rewrite doesn't use more than 10% more memory than the legacy app", "source": "Guardian D6 (parity); XCTest default maxPercentRegression (10%)" },
+    { "id": "PERF-METHOD-DISAGREEMENT", "title": "Independent launch measurements agree on which app is faster; if not, launch is inconclusive", "source": "Measurement practice: a performance claim needs agreement between independent methods" },
+    { "id": "PERF-DEVICE-VERIFIED", "title": "Performance conclusions are verified on a physical device", "source": "The simulator runs on the Mac's CPU and memory; absolute numbers don't transfer to phones" }
+  ]
+}

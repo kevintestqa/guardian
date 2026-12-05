@@ -1,0 +1,17 @@
+{
+  "sage": "rauru",
+  "domain": "performance",
+  "brain": "python3 sages/brains/rauru.py",
+  "evidence_source": "evidence/LRL-26",
+  "started": "2026-12-05T18:21:07+00:00",
+  "brain_exit": 0,
+  "brain_stderr_tail": "",
+  "breaches": [],
+  "tampered": [],
+  "verdict": "VALID",
+  "counts": {
+    "submitted": 2,
+    "accepted": 2,
+    "rejected": 0
+  }
+}
