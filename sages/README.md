@@ -8,6 +8,7 @@ Advisory agents that look for problems scripted tests don't (accessibility, loca
 | Nabooru (Spirit) | Localization | LRL-12 |
 | Impa (Shadow) | Security | LRL-13 |
 | Rauru (Light) | Performance | LRL-26: **built** (deterministic baseline) on Temple of Time evidence. **Physical devices only** (D9, LRL-30): the runner refuses simulator evidence, including the original [`evidence/LRL-26`](../evidence/LRL-26) |
+| Ruto (Water) | Network resilience | LRL-33 (epic): needs a fault-injecting mock backend first; neither app uses the network yet |
 | `dry-run` | Framework test only | LRL-10 |
 
 ## How a run works (decision D7: evidence bundle first)
