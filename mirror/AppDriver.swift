@@ -83,7 +83,14 @@ struct AppDriver {
 
     /// One accessibility-tree fetch, then a walk: much faster than querying each ID separately.
     func snapshot() -> Snapshot {
-        guard let root = try? app.snapshot() else { return [:] }
+        let root: XCUIElementSnapshot
+        do {
+            root = try app.snapshot()
+        } catch {
+            // Never silently read a failed snapshot as "nothing on screen": log it so it shows in the report.
+            interruptions.record("Snapshot failed: \(error.localizedDescription)")
+            return [:]
+        }
         let wanted = Set(contract.allScreenIDs)
         var result: Snapshot = [:]
 
@@ -119,7 +126,8 @@ struct AppDriver {
             let expectedValues = checkpoint.expect.allSatisfy { snap[$0.key] == $0.value }
             let absentGone = (checkpoint.absent ?? []).allSatisfy { snap[$0] == nil }
             if expectedPresent && expectedValues && absentGone { break }
-            Thread.sleep(forTimeInterval: 0.3)
+            // A system prompt (e.g. "Save Password?") can appear at any moment and hide the app's elements.
+            if !dismissSystemPrompts() { Thread.sleep(forTimeInterval: 0.3) }
             snap = snapshot()
         }
         return snap

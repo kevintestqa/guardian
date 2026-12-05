@@ -1,0 +1,392 @@
+{
+  "checkpoints" : [
+    {
+      "findings" : [
+
+      ],
+      "hyrule" : {
+        "app_title" : "Hyrule Wallet",
+        "login_demo_hint" : "Demo: link@hyrule.test \/ triforce",
+        "login_email_input" : "<input>",
+        "login_error_text" : "Enter your email and password.",
+        "login_password_input" : "<input>",
+        "login_submit_button" : "Sign in"
+      },
+      "lorule" : {
+        "app_title" : "Lorule Wallet",
+        "login_demo_hint" : "Demo: link@hyrule.test \/ triforce",
+        "login_email_input" : "<input>",
+        "login_error_text" : "Enter your email and password.",
+        "login_password_input" : "<input>",
+        "login_submit_button" : "Sign in"
+      },
+      "name" : "login_empty_submit"
+    },
+    {
+      "findings" : [
+        {
+          "app" : "hyrule",
+          "checkpoint" : "login_wrong_password",
+          "expected" : "Incorrect email or password.",
+          "hyrule" : "Invalid credentials.",
+          "id" : "login_error_text",
+          "kind" : "SPEC_VIOLATION",
+          "lorule" : "Incorrect email or password."
+        },
+        {
+          "checkpoint" : "login_wrong_password",
+          "hyrule" : "Invalid credentials.",
+          "id" : "login_error_text",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "Incorrect email or password."
+        }
+      ],
+      "hyrule" : {
+        "app_title" : "Hyrule Wallet",
+        "login_demo_hint" : "Demo: link@hyrule.test \/ triforce",
+        "login_email_input" : "<input>",
+        "login_error_text" : "Invalid credentials.",
+        "login_password_input" : "<input>",
+        "login_submit_button" : "Sign in"
+      },
+      "lorule" : {
+        "app_title" : "Lorule Wallet",
+        "login_demo_hint" : "Demo: link@hyrule.test \/ triforce",
+        "login_email_input" : "<input>",
+        "login_error_text" : "Incorrect email or password.",
+        "login_password_input" : "<input>",
+        "login_submit_button" : "Sign in"
+      },
+      "name" : "login_wrong_password"
+    },
+    {
+      "findings" : [
+
+      ],
+      "hyrule" : {
+        "asset_buy_KOR" : "Buy",
+        "asset_buy_RUP" : "Buy",
+        "asset_buy_TRI" : "Buy",
+        "asset_qty_KOR" : "12 KOR",
+        "asset_qty_RUP" : "120 RUP",
+        "asset_qty_TRI" : "0.5 TRI",
+        "asset_row_KOR" : "<present>",
+        "asset_row_RUP" : "<present>",
+        "asset_row_TRI" : "<present>",
+        "asset_value_KOR" : "$40.80",
+        "asset_value_RUP" : "$150.00",
+        "asset_value_TRI" : "$421.25",
+        "portfolio_cash_text" : "Cash $2,500.00",
+        "portfolio_total_text" : "$3,112.05",
+        "sign_out_button" : "Sign out"
+      },
+      "lorule" : {
+        "asset_buy_KOR" : "Buy",
+        "asset_buy_RUP" : "Buy",
+        "asset_buy_TRI" : "Buy",
+        "asset_qty_KOR" : "12 KOR",
+        "asset_qty_RUP" : "120 RUP",
+        "asset_qty_TRI" : "0.5 TRI",
+        "asset_row_KOR" : "<present>",
+        "asset_row_RUP" : "<present>",
+        "asset_row_TRI" : "<present>",
+        "asset_value_KOR" : "$40.80",
+        "asset_value_RUP" : "$150.00",
+        "asset_value_TRI" : "$421.25",
+        "portfolio_cash_text" : "Cash $2,500.00",
+        "portfolio_total_text" : "$3,112.05",
+        "sign_out_button" : "Sign out"
+      },
+      "name" : "portfolio_fresh"
+    },
+    {
+      "findings" : [
+
+      ],
+      "hyrule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order [disabled]"
+      },
+      "lorule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order [disabled]"
+      },
+      "name" : "buy_rup_opened"
+    },
+    {
+      "findings" : [
+        {
+          "app" : "hyrule",
+          "checkpoint" : "buy_rup_below_minimum",
+          "expected" : "Minimum buy is $1.00.",
+          "hyrule" : "Minimum purchase is $1.00.",
+          "id" : "buy_error_text",
+          "kind" : "SPEC_VIOLATION",
+          "lorule" : "Minimum purchase is $1.00."
+        },
+        {
+          "app" : "lorule",
+          "checkpoint" : "buy_rup_below_minimum",
+          "expected" : "Minimum buy is $1.00.",
+          "hyrule" : "Minimum purchase is $1.00.",
+          "id" : "buy_error_text",
+          "kind" : "SPEC_VIOLATION",
+          "lorule" : "Minimum purchase is $1.00."
+        }
+      ],
+      "hyrule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_error_text" : "Minimum purchase is $1.00.",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order [disabled]"
+      },
+      "lorule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_error_text" : "Minimum purchase is $1.00.",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order [disabled]"
+      },
+      "name" : "buy_rup_below_minimum"
+    },
+    {
+      "findings" : [
+
+      ],
+      "hyrule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_error_text" : "Not enough cash. Available $2,500.00.",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order [disabled]"
+      },
+      "lorule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_error_text" : "Not enough cash. Available $2,500.00.",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order [disabled]"
+      },
+      "name" : "buy_rup_over_cash"
+    },
+    {
+      "findings" : [
+
+      ],
+      "hyrule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_error_text" : "Enter a valid amount.",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order [disabled]"
+      },
+      "lorule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_error_text" : "Enter a valid amount.",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order [disabled]"
+      },
+      "name" : "buy_rup_bad_format"
+    },
+    {
+      "findings" : [
+        {
+          "app" : "lorule",
+          "checkpoint" : "buy_rup_valid_50",
+          "expected" : "Fee $0.99",
+          "hyrule" : "Fee $0.99",
+          "id" : "buy_fee_text",
+          "kind" : "SPEC_VIOLATION",
+          "lorule" : "Fee $1.00"
+        },
+        {
+          "checkpoint" : "buy_rup_valid_50",
+          "hyrule" : "Fee $0.99",
+          "id" : "buy_fee_text",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "Fee $1.00"
+        }
+      ],
+      "hyrule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_estimate_text" : "You get 40 RUP",
+        "buy_fee_text" : "Fee $0.99",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order"
+      },
+      "lorule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_estimate_text" : "You get 40 RUP",
+        "buy_fee_text" : "Fee $1.00",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order"
+      },
+      "name" : "buy_rup_valid_50"
+    },
+    {
+      "findings" : [
+        {
+          "app" : "lorule",
+          "checkpoint" : "review_rup_50",
+          "expected" : "$0.99",
+          "hyrule" : "$0.99",
+          "id" : "review_fee_text",
+          "kind" : "SPEC_VIOLATION",
+          "lorule" : "$1.00"
+        },
+        {
+          "app" : "lorule",
+          "checkpoint" : "review_rup_50",
+          "expected" : "$50.99",
+          "hyrule" : "$50.99",
+          "id" : "review_total_text",
+          "kind" : "SPEC_VIOLATION",
+          "lorule" : "$51.00"
+        },
+        {
+          "checkpoint" : "review_rup_50",
+          "hyrule" : "$0.99",
+          "id" : "review_fee_text",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "$1.00"
+        },
+        {
+          "checkpoint" : "review_rup_50",
+          "hyrule" : "$50.99",
+          "id" : "review_total_text",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "$51.00"
+        }
+      ],
+      "hyrule" : {
+        "review_amount_text" : "$50.00",
+        "review_asset_text" : "Rupee (RUP)",
+        "review_confirm_button" : "Confirm purchase",
+        "review_fee_text" : "$0.99",
+        "review_qty_text" : "40 RUP",
+        "review_total_text" : "$50.99"
+      },
+      "lorule" : {
+        "review_amount_text" : "$50.00",
+        "review_asset_text" : "Rupee (RUP)",
+        "review_confirm_button" : "Confirm purchase",
+        "review_fee_text" : "$1.00",
+        "review_qty_text" : "40 RUP",
+        "review_total_text" : "$51.00"
+      },
+      "name" : "review_rup_50"
+    },
+    {
+      "findings" : [
+
+      ],
+      "hyrule" : {
+        "order_done_button" : "Done",
+        "order_id_text" : "ORD-0001",
+        "order_success_text" : "Purchase complete"
+      },
+      "lorule" : {
+        "order_done_button" : "Done",
+        "order_id_text" : "ORD-0001",
+        "order_success_text" : "Purchase complete"
+      },
+      "name" : "order_complete"
+    },
+    {
+      "findings" : [
+        {
+          "app" : "lorule",
+          "checkpoint" : "portfolio_after_buy",
+          "expected" : "Cash $2,449.01",
+          "hyrule" : "Cash $2,449.01",
+          "id" : "portfolio_cash_text",
+          "kind" : "SPEC_VIOLATION",
+          "lorule" : "Cash $2,449.00"
+        },
+        {
+          "app" : "lorule",
+          "checkpoint" : "portfolio_after_buy",
+          "expected" : "$3,111.06",
+          "hyrule" : "$3,111.06",
+          "id" : "portfolio_total_text",
+          "kind" : "SPEC_VIOLATION",
+          "lorule" : "$3,111.05"
+        },
+        {
+          "checkpoint" : "portfolio_after_buy",
+          "hyrule" : "Cash $2,449.01",
+          "id" : "portfolio_cash_text",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "Cash $2,449.00"
+        },
+        {
+          "checkpoint" : "portfolio_after_buy",
+          "hyrule" : "$3,111.06",
+          "id" : "portfolio_total_text",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "$3,111.05"
+        }
+      ],
+      "hyrule" : {
+        "asset_buy_KOR" : "Buy",
+        "asset_buy_RUP" : "Buy",
+        "asset_buy_TRI" : "Buy",
+        "asset_qty_KOR" : "12 KOR",
+        "asset_qty_RUP" : "160 RUP",
+        "asset_qty_TRI" : "0.5 TRI",
+        "asset_row_KOR" : "<present>",
+        "asset_row_RUP" : "<present>",
+        "asset_row_TRI" : "<present>",
+        "asset_value_KOR" : "$40.80",
+        "asset_value_RUP" : "$200.00",
+        "asset_value_TRI" : "$421.25",
+        "portfolio_cash_text" : "Cash $2,449.01",
+        "portfolio_total_text" : "$3,111.06",
+        "sign_out_button" : "Sign out"
+      },
+      "lorule" : {
+        "asset_buy_KOR" : "Buy",
+        "asset_buy_RUP" : "Buy",
+        "asset_buy_TRI" : "Buy",
+        "asset_qty_KOR" : "12 KOR",
+        "asset_qty_RUP" : "160 RUP",
+        "asset_qty_TRI" : "0.5 TRI",
+        "asset_row_KOR" : "<present>",
+        "asset_row_RUP" : "<present>",
+        "asset_row_TRI" : "<present>",
+        "asset_value_KOR" : "$40.80",
+        "asset_value_RUP" : "$200.00",
+        "asset_value_TRI" : "$421.25",
+        "portfolio_cash_text" : "Cash $2,449.00",
+        "portfolio_total_text" : "$3,111.05",
+        "sign_out_button" : "Sign out"
+      },
+      "name" : "portfolio_after_buy"
+    }
+  ],
+  "device" : "iPhone 17 Pro \/ iOS 26.5",
+  "generatedAt" : "2026-12-05T02:49:57Z",
+  "interruptions" : {
+    "hyrule" : [
+      "Dismissed \"Save Password?\" via \"Not Now\"",
+      "Dismissed \"Save Password?\" via \"Not Now\""
+    ],
+    "lorule" : [
+      "Dismissed \"Save Password?\" via \"Not Now\""
+    ]
+  },
+  "suite" : "Mirror of Twilight",
+  "summary" : {
+    "checkpoints" : 11,
+    "parityDiffs" : 6,
+    "specViolations" : 8
+  }
+}

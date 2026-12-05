@@ -37,9 +37,14 @@ evidence/            Gate evidence per Jira story
 ```bash
 cd apps/hyrule
 npm install
-npx expo run:ios --configuration Release   # real app with its own bundle ID (don't use Expo Go)
+npx expo prebuild --clean --platform ios   # always regenerate ios/ (a stale one crashed after a repo move; see evidence/LRL-8)
+xcodebuild -workspace ios/Hyrule.xcworkspace -scheme Hyrule -configuration Release \
+  -destination "platform=iOS Simulator,name=iPhone 17 Pro" -derivedDataPath ios/build build
+xcrun simctl install booted ios/build/Build/Products/Release-iphonesimulator/Hyrule.app
 xcrun simctl launch booted com.lorule.hyrule
 ```
+
+Don't use Expo Go, and prefer `xcodebuild` over `npx expo run:ios` for test builds: the latter keeps streaming logs and opens the app with a dev-server link.
 
 Demo login: `link@hyrule.test` / `triforce`
 

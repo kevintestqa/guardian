@@ -1,0 +1,25 @@
+{
+  "description": "Findings the Mirror of Twilight MUST report for the LRL-8 planted bugs, written before the run. The check passes only if the actual findings match this set exactly (nothing missing, nothing extra).",
+  "experiments": {
+    "1_lorule_fee_2_percent": [
+      ["SPEC_VIOLATION", "buy_rup_valid_50", "buy_fee_text", "lorule"],
+      ["PARITY_DIFF", "buy_rup_valid_50", "buy_fee_text", null],
+      ["SPEC_VIOLATION", "review_rup_50", "review_fee_text", "lorule"],
+      ["PARITY_DIFF", "review_rup_50", "review_fee_text", null],
+      ["SPEC_VIOLATION", "review_rup_50", "review_total_text", "lorule"],
+      ["PARITY_DIFF", "review_rup_50", "review_total_text", null],
+      ["SPEC_VIOLATION", "portfolio_after_buy", "portfolio_total_text", "lorule"],
+      ["PARITY_DIFF", "portfolio_after_buy", "portfolio_total_text", null],
+      ["SPEC_VIOLATION", "portfolio_after_buy", "portfolio_cash_text", "lorule"],
+      ["PARITY_DIFF", "portfolio_after_buy", "portfolio_cash_text", null]
+    ],
+    "2_same_text_both_apps": [
+      ["SPEC_VIOLATION", "buy_rup_below_minimum", "buy_error_text", "hyrule"],
+      ["SPEC_VIOLATION", "buy_rup_below_minimum", "buy_error_text", "lorule"]
+    ],
+    "3_hyrule_only_login_text": [
+      ["SPEC_VIOLATION", "login_wrong_password", "login_error_text", "hyrule"],
+      ["PARITY_DIFF", "login_wrong_password", "login_error_text", null]
+    ]
+  }
+}
