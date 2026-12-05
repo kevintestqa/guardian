@@ -105,6 +105,7 @@ A release ships only if **every** blocking check passes. Fail-closed: a check th
 | D7 | Sages read a captured evidence bundle and never drive the apps; they're advisory and can't affect the gate |
 | D8 | The largest-text journey is a release gate (above) |
 | D9 | Rauru (performance) judges physical-device evidence only; simulator evidence is refused ([LRL-30](https://kevindevops0920-1794359562414.atlassian.net/browse/LRL-30)) |
+| D10 | Signing out clears everything about the user from the app; signing back in restores only that user's own data, as brokerage apps do. Decided 2026-12-05; implemented in [LRL-35](https://kevindevops0920-1794359562414.atlassian.net/browse/LRL-35) (epic [LRL-34](https://kevindevops0920-1794359562414.atlassian.net/browse/LRL-34)) |
 
 ## The Sages (specialist AI test agents)
 

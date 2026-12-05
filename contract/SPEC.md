@@ -42,7 +42,7 @@ Navigation is a native stack. Login replaces itself with Portfolio, so there's n
   - `asset_qty_<SYM>`: quantity + symbol, e.g. "120 RUP"
   - `asset_value_<SYM>`: holding value, e.g. "$150.00"
   - `asset_buy_<SYM>`: "Buy" button that opens Buy for that asset. Its **accessibility label** is "Buy <name>" (e.g. "Buy Rupee") so VoiceOver users can tell the three buttons apart; the visible text stays "Buy".
-- `sign_out_button`: "Sign out". Returns to Login. Cash, holdings and the order counter are kept until the app relaunches.
+- `sign_out_button`: "Sign out". Returns to Login. Cash, holdings and the order counter are kept until the app relaunches. **Replaced by D10 (LRL-34): signing out will clear all user data. Both apps change with LRL-35; until then this line describes current behavior.**
 
 ### 3. Buy (header title "Buy <name>", back button allowed)
 - `buy_price_text`: "1 <SYM> = <price>", e.g. "1 RUP = $1.25"
