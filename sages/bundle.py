@@ -20,6 +20,10 @@ def sha256(path: Path) -> str:
     return h.hexdigest()
 
 
+class EvidenceRefused(Exception):
+    """The evidence exists but breaks a project rule, so no Sage may read it."""
+
+
 def build(source: Path, dest: Path) -> dict:
     """Copy an exported mirror run into `dest` and write manifest.json. Returns the manifest."""
     if (source / "perf-report.json").is_file() and not (source / "mirror-report.json").is_file():
@@ -54,11 +58,15 @@ def build(source: Path, dest: Path) -> dict:
 
 def build_perf(source: Path, dest: Path) -> dict:
     """Bundle Temple of Time evidence. Performance findings are app-wide, so the only checkpoint is "global"."""
+    data = json.loads((source / "perf-report.json").read_text())
+    # D9: performance is judged on physical devices only. A simulator runs on the Mac's CPU and memory.
+    if "Simulator" in data.get("platform", "Simulator"):
+        raise EvidenceRefused(f"D9: Rauru reads physical-device evidence only; {source.name} was measured on "
+                              f"{data.get('device', 'an unknown device')} ({data.get('platform', 'platform unknown')})")
     dest.mkdir(parents=True)
     for name in ("perf-report.json", "perf-profile.json"):
         if (source / name).is_file():
             shutil.copy(source / name, dest / name)
-    data = json.loads((dest / "perf-report.json").read_text())
     manifest = {
         "source": source.name,
         "reports": sorted(p.name for p in dest.glob("perf-*.json")),

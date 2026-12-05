@@ -1,5 +1,7 @@
 # LRL-26: Rauru, the Performance Sage
 
+> **Superseded by D9 ([LRL-30](https://kevindevops0920-1794359562414.atlassian.net/browse/LRL-30), 2026-12-05):** Rauru now judges physical-device evidence only. This folder's evidence was measured on a simulator, so the runner refuses it; it's kept as the record of why D9 was made. `PERF-DEVICE-VERIFIED`, listed below, has been retired.
+
 **Question:** the usual reason to rewrite an RN app natively is performance. Is Lorule actually faster and lighter than Hyrule?
 
 Rauru (Sage of Light, keeper of the Temple of Time) answers from evidence. As with every Sage (decision D7), **the harness measures and Rauru interprets**. Rauru never drives the apps and never affects the gate.

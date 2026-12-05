@@ -7,7 +7,7 @@ Advisory agents that look for problems scripted tests don't (accessibility, loca
 | Saria (Forest) | Accessibility | LRL-11: **built** (baseline + read-only AI layer); see [`evidence/LRL-11`](../evidence/LRL-11) |
 | Nabooru (Spirit) | Localization | LRL-12 |
 | Impa (Shadow) | Security | LRL-13 |
-| Rauru (Light) | Performance | LRL-26: **built** (deterministic baseline) on Temple of Time evidence; see [`evidence/LRL-26`](../evidence/LRL-26) |
+| Rauru (Light) | Performance | LRL-26: **built** (deterministic baseline) on Temple of Time evidence. **Physical devices only** (D9, LRL-30): the runner refuses simulator evidence, including the original [`evidence/LRL-26`](../evidence/LRL-26) |
 | `dry-run` | Framework test only | LRL-10 |
 
 ## How a run works (decision D7: evidence bundle first)
@@ -53,10 +53,10 @@ python3 -m sages.run --sage saria --brain "python3 sages/brains/saria.py --ai" \
 ```
 Drop `--ai` for the deterministic baseline only.
 
-Rauru (performance) on Temple of Time evidence (see the main README for producing it):
+Rauru (performance) on Temple of Time evidence from a **physical device** (D9; see the main README for producing it). Simulator evidence, such as `evidence/LRL-26`, is refused with exit code 2:
 ```bash
 python3 -m sages.run --sage rauru --brain "python3 sages/brains/rauru.py" \
-  --evidence evidence/LRL-26 --out evidence/LRL-26/rauru
+  --evidence evidence/<story> --out evidence/<story>/rauru
 ``` The AI layer runs the Claude CLI with **Read/Glob tools only** and no MCP servers.
 
 ## Adding a Sage

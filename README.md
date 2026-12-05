@@ -104,6 +104,7 @@ A release ships only if **every** blocking check passes. Fail-closed: a check th
 | D6 | Two oracles per checkpoint: the spec (`SPEC_VIOLATION`) and the other app (`PARITY_DIFF`); only `app_title` may differ |
 | D7 | Sages read a captured evidence bundle and never drive the apps; they're advisory and can't affect the gate |
 | D8 | The largest-text journey is a release gate (above) |
+| D9 | Rauru (performance) judges physical-device evidence only; simulator evidence is refused ([LRL-30](https://kevindevops0920-1794359562414.atlassian.net/browse/LRL-30)) |
 
 ## The Sages (specialist AI test agents)
 
@@ -113,15 +114,17 @@ Advisory agents for accessibility, localization and security that read a Mirror 
 
 Measures both apps as **Release** builds: cold launch (XCTest, 5 runs each), memory from login to portfolio, and launch CPU work (Instruments Time Profiler, 3 runs each). Install Hyrule's Release build first (see above).
 
+**Physical devices only (D9, [LRL-30](https://kevindevops0920-1794359562414.atlassian.net/browse/LRL-30)).** A simulator runs on the Mac's CPU and memory, so its numbers say nothing about a phone. The tests skip on a simulator, and the Sage runner refuses simulator evidence before Rauru reads it. Device runs come with the device farm; until then the commands below need a connected, signed iPhone, and `temple-profile.py` still has to be ported from the simulator to devices.
+
 ```bash
 cd apps/lorule && xcodegen generate
 xcodebuild test -project Lorule.xcodeproj -scheme TempleOfTime \
-  -destination "platform=iOS Simulator,name=iPhone 17 Pro" -resultBundlePath build/Temple.xcresult
+  -destination "id=<physical iPhone UDID>" -resultBundlePath build/Temple.xcresult
 cd ../.. && scripts/temple-export.py apps/lorule/build/Temple.xcresult evidence/<story>
 scripts/temple-profile.py evidence/<story>
 ```
 
-Simulator numbers are only meaningful **relative** to each other within one run. See [`evidence/LRL-26`](evidence/LRL-26/README.md).
+The first Rauru evidence ([`evidence/LRL-26`](evidence/LRL-26/README.md)) was measured on a simulator before D9. Its launch result was inconclusive, which is why D9 exists; Rauru now refuses it.
 
 ## Checks
 

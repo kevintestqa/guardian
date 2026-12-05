@@ -71,7 +71,6 @@ def main(result: str, out: str) -> None:
         "platform": device["platform"],
         "commit": commit + (" (uncommitted changes)" if dirty else ""),
         "builds": {app: build_config(app) for app in apps},
-        "caveat": "Simulator on the Mac's CPU: compare apps within this run only; absolute numbers don't match a phone.",
         "apps": apps,
     }
     (out_dir / "perf-report.json").write_text(json.dumps(report, indent=2))
@@ -79,7 +78,7 @@ def main(result: str, out: str) -> None:
     lines = ["# Temple of Time: performance evidence", "",
              f"| | |\n|---|---|\n| Device | {report['device']} ({report['platform']}) |\n| Commit | {report['commit']} |"
              f"\n| Builds | Hyrule {report['builds']['hyrule']['configuration']}, Lorule {report['builds']['lorule']['configuration']} |",
-             "", f"**Caveat:** {report['caveat']}", "",
+             "",
              "| Metric | Hyrule (RN) | Lorule (SwiftUI) | Lorule vs Hyrule | Noise (RSD) |", "|---|---|---|---|---|"]
     for name, unit, _ in [v for v in METRICS.values()]:
         h, l = apps["hyrule"].get(name), apps["lorule"].get(name)

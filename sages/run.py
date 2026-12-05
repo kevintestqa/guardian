@@ -58,7 +58,11 @@ def run(sage: str, brain: str, evidence: Path, out: Path, timeout: int = 600, ex
 
     sandbox = Path(tempfile.mkdtemp(prefix=f"sage-{sage}-"))
     try:
-        manifest = bundle.build(evidence, sandbox / "evidence")
+        try:
+            manifest = bundle.build(evidence, sandbox / "evidence")
+        except bundle.EvidenceRefused as e:
+            print(f"Evidence refused: {e}", file=sys.stderr)
+            return 2
         shutil.copy(SAGES / entry["oracle"], sandbox / "oracle.json")
         shutil.copy(REPO / "contract" / "sage-finding.schema.json", sandbox / "finding.schema.json")
         (sandbox / "outbox").mkdir()

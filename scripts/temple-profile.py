@@ -4,6 +4,9 @@
 A second, independent view of launch: XCUITest timings include XCUITest's own overhead, while this counts
 the work the app process itself does. Writes perf-profile.json next to perf-report.json.
 Usage: scripts/temple-profile.py <evidence/dir> [runs per app, default 3]
+
+Simulator-only so far (simctl), and D9 allows physical devices only, so this refuses to run until it's ported
+to devices (devicectl + xctrace --device), planned with the device farm (Epic 3).
 """
 import collections
 import json
@@ -67,6 +70,7 @@ def device_id() -> str:
 
 
 def main(out: str, runs: int = 3) -> None:
+    sys.exit("D9: Rauru reads physical-device evidence only; this profiler still targets the simulator (port pending)")
     result = {"kind": "temple-of-time-profile", "runsPerApp": runs, "tool": "Instruments Time Profiler (xctrace)",
               "meaning": {
                   "cpu_ms": "CPU samples in the app process during launch (~1 ms each): how much work launch costs",

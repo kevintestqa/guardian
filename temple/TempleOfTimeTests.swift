@@ -1,11 +1,17 @@
 import XCTest
 
 /// Temple of Time: performance evidence for Rauru, the Performance Sage (LRL-26).
-/// Measures both apps the same way, as Release builds. The simulator runs on the Mac's CPU, so only
-/// relative numbers (Hyrule vs Lorule, same machine, same run) mean anything.
+/// Measures both apps the same way, as Release builds, on physical devices only (D9): a simulator runs on the
+/// Mac's CPU and memory, so its numbers say nothing about a phone.
 @MainActor
 final class TempleOfTimeTests: XCTestCase {
     private static let apps = ["hyrule": "com.lorule.hyrule", "lorule": "com.lorule.native"]
+
+    override func setUpWithError() throws {
+        #if targetEnvironment(simulator)
+        throw XCTSkip("D9: performance is measured on physical devices only")
+        #endif
+    }
 
     private var options: XCTMeasureOptions {
         let o = XCTMeasureOptions()

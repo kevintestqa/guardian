@@ -19,7 +19,7 @@ def metric(mean, rsd=1.0):
             "rsdPercent": rsd}
 
 
-def evidence(hyrule, lorule, *, profile=None, builds=("Release", "Release"), platform="iOS Simulator"):
+def evidence(hyrule, lorule, *, profile=None, builds=("Release", "Release"), platform="iOS"):
     """hyrule/lorule: (first_frame_s, to_login_s, memory_peak_kB, noise_rsd). profile: ((cpu, span), (cpu, span))."""
     apps = {}
     for app, (first, login, mem, rsd) in (("hyrule", hyrule), ("lorule", lorule)):
@@ -46,33 +46,40 @@ class RauruTests(unittest.TestCase):
         shutil.rmtree(self.src, ignore_errors=True)
         shutil.rmtree(self.out, ignore_errors=True)
 
-    def rules(self, files, source=None):
-        if source is None:
-            for name, data in files.items():
-                (self.src / name).write_text(json.dumps(data))
-        code = run("rauru", BRAIN, source or self.src, self.out)
+    def write(self, files):
+        for name, data in files.items():
+            (self.src / name).write_text(json.dumps(data))
+
+    def rules(self, files):
+        self.write(files)
+        code = run("rauru", BRAIN, self.src, self.out)
         self.assertEqual(code, 0)
         self.assertEqual(json.loads((self.out / "run.json").read_text())["verdict"], "VALID")
         self.assertEqual((self.out / "rejected.jsonl").read_text(), "")
         return sorted(json.loads(l)["oracle_rule"] for l in (self.out / "accepted.jsonl").read_text().splitlines())
 
     def test_slower_and_heavier_rewrite_fails_launch_and_memory_parity(self):
-        files = evidence((0.8, 3.9, 40000, 1), (1.2, 4.5, 50000, 1), profile=((300, 900), (600, 2000)),
-                         platform="iOS")
+        files = evidence((0.8, 3.9, 40000, 1), (1.2, 4.5, 50000, 1), profile=((300, 900), (600, 2000)))
         self.assertEqual(self.rules(files), ["PERF-LAUNCH-PARITY", "PERF-MEMORY-PARITY"])
 
     def test_debug_build_and_noisy_samples_are_flagged(self):
-        files = evidence((1.0, 4.0, 40000, 25), (1.0, 4.0, 40000, 1), builds=("Debug", "Release"), platform="iOS")
+        files = evidence((1.0, 4.0, 40000, 25), (1.0, 4.0, 40000, 1), builds=("Debug", "Release"))
         self.assertEqual(self.rules(files), ["PERF-BUILD-CONFIG", "PERF-NOISY"])
 
     def test_faster_lighter_rewrite_on_a_device_produces_no_findings(self):
-        files = evidence((1.2, 4.5, 50000, 1), (0.8, 3.9, 40000, 1), profile=((600, 2000), (300, 900)),
-                         platform="iOS")
+        files = evidence((1.2, 4.5, 50000, 1), (0.8, 3.9, 40000, 1), profile=((600, 2000), (300, 900)))
         self.assertEqual(self.rules(files), [])
 
-    def test_real_lrl26_evidence_is_inconclusive_on_launch(self):
-        self.assertEqual(self.rules({}, source=REPO / "evidence" / "LRL-26"),
-                         ["PERF-DEVICE-VERIFIED", "PERF-METHOD-DISAGREEMENT"])
+    def test_disagreeing_launch_methods_are_inconclusive(self):
+        files = evidence((0.84, 3.95, 49600, 1), (1.24, 4.38, 39100, 1), profile=((669, 2140), (314, 1210)))
+        self.assertEqual(self.rules(files), ["PERF-METHOD-DISAGREEMENT"])
+
+    def test_simulator_evidence_is_refused(self):
+        """D9: the real LRL-26 evidence was measured on a simulator, so Rauru never gets to read it."""
+        self.assertEqual(run("rauru", BRAIN, REPO / "evidence" / "LRL-26", self.out), 2)
+        self.write(evidence((1.0, 4.0, 40000, 1), (1.0, 4.0, 40000, 1), platform="iOS Simulator"))
+        self.assertEqual(run("rauru", BRAIN, self.src, self.out), 2)
+        self.assertFalse((self.out / "accepted.jsonl").exists())
 
 
 if __name__ == "__main__":

@@ -86,7 +86,7 @@ def main():
             "Launch time is inconclusive: independent methods disagree on which app is faster",
             f"{summary}. XCUITest timings favor Hyrule but include XCUITest's own launch and idle waits, and "
             "Hyrule's first frame is a splash screen while Lorule's is the login screen. Time Profiler shows Lorule "
-            "doing less launch work. Don't claim a launch winner from this run; measure on a device.",
+            "doing less launch work. Don't claim a launch winner from this run.",
             evidence))
     elif votes == {"hyrule"}:
         findings.append(finding("PERF-LAUNCH-PARITY", "high", ["lorule"],
@@ -94,13 +94,6 @@ def main():
             f"{summary}. Every independent method agrees the native rewrite launches more than {MARGIN:.0f}% slower.",
             evidence))
 
-    # 5. Simulator-only evidence: conclusions still need a device.
-    if "Simulator" in report.get("platform", ""):
-        findings.append(finding("PERF-DEVICE-VERIFIED", "info", ["hyrule", "lorule"],
-            "Performance evidence is simulator-only; verify on a device",
-            f"Measured on {report['device']} ({report['platform']}), which runs on the Mac's CPU and memory. "
-            "Relative comparisons within this run hold; absolute numbers and close calls need a physical device (Epic 3).",
-            [{"type": "metric", "path": REPORT, "note": "platform"}], parity=False))
 
     Path("outbox/findings.jsonl").write_text("".join(json.dumps(f) + "\n" for f in findings))
 
