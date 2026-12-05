@@ -67,7 +67,7 @@ struct AppDriver {
         // off-screen. Dismiss prompts first, then scroll toward the element like a user would.
         let deadline = Date().addingTimeInterval(8)
         var swipes = 0
-        while !el.isHittable && Date() < deadline {
+        while !isReachable(el) && Date() < deadline {
             if dismissSystemPrompts() { continue }
             if swipes < 8, scrollToward(el) {
                 swipes += 1
@@ -75,7 +75,7 @@ struct AppDriver {
                 Thread.sleep(forTimeInterval: 0.3)
             }
         }
-        guard el.isHittable else {
+        guard isReachable(el) else {
             interruptions.record("Unreachable: \(id) stayed covered after \(swipes) scroll attempt(s)"
                                  + (app.keyboards.firstMatch.exists ? " with the keyboard open" : ""))
             if strict { XCTFail("[\(name)] \(id) exists but stays covered", file: file, line: line) }
@@ -85,25 +85,59 @@ struct AppDriver {
         return true
     }
 
+    /// Hittable and entirely above the keyboard. `isHittable` alone says yes for an element whose center is
+    /// under the keyboard's suggestion bar, and the tap then lands on the bar (H-10).
+    private func isReachable(_ el: XCUIElement) -> Bool {
+        guard el.isHittable else { return false }
+        guard let top = keyboardTop() else { return true }
+        return el.frame.maxY <= top
+    }
+
+    /// Top edge of the keyboard, including the suggestion (QuickType) bar above the keys. XCUITest's Keyboard
+    /// element leaves that bar out, so look for a full-width strip sitting directly on top of it.
+    private func keyboardTop() -> CGFloat? {
+        let keyboard = app.keyboards.firstMatch
+        guard keyboard.exists, let root = try? app.snapshot() else { return nil }
+        let keys = keyboard.frame
+        var top = keys.minY
+        func walk(_ node: XCUIElementSnapshot) {
+            let f = node.frame
+            if abs(f.maxY - keys.minY) < 1, abs(f.width - keys.width) < 1, f.height > 0, f.height <= 60 {
+                top = min(top, f.minY)
+            }
+            node.children.forEach(walk)
+        }
+        walk(root)
+        return top
+    }
+
     /// Swipes the screen toward an off-screen element. Returns false if the element is already on screen.
     private func scrollToward(_ el: XCUIElement) -> Bool {
         let screen = app.windows.firstMatch.frame
         let frame = el.frame
-        let surface = app.scrollViews.firstMatch.exists ? app.scrollViews.firstMatch : app.windows.firstMatch
         // With the keyboard up, the visible area ends at the keyboard's top edge, not the screen's bottom.
-        let keyboard = app.keyboards.firstMatch
-        let visibleBottom = keyboard.exists ? min(screen.maxY, keyboard.frame.minY) : screen.maxY
+        let visibleBottom = min(screen.maxY, keyboardTop() ?? screen.maxY)
+        let low = visibleBottom - 40, high = screen.minY + 120
         if frame.maxY > visibleBottom - 8 {
-            surface.swipeUp(velocity: .slow)
+            drag(from: low, to: high)
             interruptions.record("Scrolled down to reach \(el.identifier)")
             return true
         }
         if frame.maxY <= screen.minY + 100 {
-            surface.swipeDown(velocity: .slow)
+            drag(from: high, to: low)
             interruptions.record("Scrolled up to reach \(el.identifier)")
             return true
         }
         return false
+    }
+
+    /// Drags vertically in the screen's left margin (both apps pad screens by 20 pt), so the finger never lands
+    /// on a field or button. A swipe from the screen's center can start on a focused field, and the page then
+    /// snaps back to it instead of scrolling (B-05 diagnostic, LRL-14).
+    private func drag(from startY: CGFloat, to endY: CGFloat) {
+        let origin = app.coordinate(withNormalizedOffset: .zero)
+        origin.withOffset(CGVector(dx: 8, dy: startY))
+            .press(forDuration: 0.05, thenDragTo: origin.withOffset(CGVector(dx: 8, dy: endY)))
     }
 
     /// Replaces a field's contents, then checks the field holds exactly `text`, retrying up to 3 times.

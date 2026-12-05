@@ -12,13 +12,17 @@ export const colors = {
   border: '#E1E6E0',
 };
 
-/** Scrollable screen body. Automatic insets keep content clear of the (iOS 26 glass) header. */
+/**
+ * Scrollable screen body. Automatic insets keep content clear of the (iOS 26 glass) header and of the keyboard,
+ * so fields and buttons below the keyboard can still be scrolled to at large text sizes (B-05), as in SwiftUI.
+ */
 export function Screen({ children }: { children: ReactNode }) {
   return (
     <ScrollView
       style={{ backgroundColor: colors.bg }}
       contentContainerStyle={styles.screen}
       contentInsetAdjustmentBehavior="automatic"
+      automaticallyAdjustKeyboardInsets
       keyboardShouldPersistTaps="handled"
     >
       {children}
