@@ -17,6 +17,7 @@ struct LoginView: View {
                     .foregroundStyle(Theme.gold)
                 Text(verbatim: "Lorule Wallet")
                     .scaledFont(34, weight: .bold)
+                    .titleFits()
                     .foregroundStyle(Theme.primary)
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier(ids.appTitle)

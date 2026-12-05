@@ -23,6 +23,9 @@ export function useAccessibilityTextSize() {
 /** Money stays on one line and shrinks to fit rather than breaking mid-number ("$3,11 / 2.05", B-14). */
 export const moneyFits = { numberOfLines: 1, adjustsFontSizeToFit: true, minimumFontScale: 0.5 } as const;
 
+/** Titles wrap to at most 2 lines and shrink to fit rather than breaking a word ("Hyrul / e", B-06). */
+export const titleFits = { numberOfLines: 2, adjustsFontSizeToFit: true, minimumFontScale: 0.5 } as const;
+
 /**
  * Scrollable screen body. Automatic insets keep content clear of the (iOS 26 glass) header and of the keyboard,
  * so fields and buttons below the keyboard can still be scrolled to at large text sizes (B-05), as in SwiftUI.

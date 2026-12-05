@@ -3,7 +3,7 @@ import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Text, TextInput, View } from 'react-native';
 
-import { Button, colors, ErrorText, Screen, styles } from '@/components/ui';
+import { Button, colors, ErrorText, Screen, styles, titleFits } from '@/components/ui';
 import { fixtures, ids } from '@/lib/contract';
 import { useWallet } from '@/state/wallet';
 
@@ -33,7 +33,12 @@ export default function Login() {
     <Screen>
       <View style={{ alignItems: 'center', gap: 6, marginTop: 48, marginBottom: 24 }}>
         <Text style={{ fontSize: 44 }}>▲</Text>
-        <Text testID={ids.appTitle} style={[styles.big, { color: colors.primary }]} accessibilityRole="header">
+        <Text
+          testID={ids.appTitle}
+          style={[styles.big, { color: colors.primary, textAlign: 'center' }]}
+          accessibilityRole="header"
+          {...titleFits}
+        >
           Hyrule Wallet
         </Text>
         <Text testID={ids.loginDemoHint} style={styles.muted}>

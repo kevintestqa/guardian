@@ -78,6 +78,11 @@ extension View {
         lineLimit(1).minimumScaleFactor(0.5)
     }
 
+    /// Titles wrap to at most 2 lines and shrink to fit rather than breaking a word ("Hyrul / e", B-06).
+    func titleFits() -> some View {
+        lineLimit(2).minimumScaleFactor(0.5).multilineTextAlignment(.center)
+    }
+
     func inputField(fontSize: CGFloat = 17, weight: Font.Weight = .regular) -> some View {
         scaledFont(fontSize, weight: weight)
             .foregroundStyle(Theme.text)
