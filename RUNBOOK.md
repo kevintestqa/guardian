@@ -1,0 +1,217 @@
+# Guardian runbook
+
+Step-by-step operations: build the apps, run the release gate, run the Sages, record results, and recover from known failures. For *what* Guardian is and *why* it works this way, see the [README](README.md) and its decision log (D1–D9).
+
+Every command runs from the repo root unless a step says otherwise.
+
+---
+
+## 0. Pick the simulator by ID, not by name
+
+This Mac has **two** simulators named "iPhone 17 Pro", so `-destination "name=iPhone 17 Pro"` is ambiguous and fails. Use the ID:
+
+```bash
+xcrun simctl list devices booted          # the booted one; or `available` to choose
+export SIM=CE1C4A4C-DD81-4B32-A93F-DD01550E1E85   # iPhone 17 Pro, iOS 26.5 (the reference simulator)
+xcrun simctl boot $SIM 2>/dev/null; open -a Simulator
+```
+
+---
+
+## 1. One-time setup
+
+| Need | Command / check |
+|---|---|
+| Full Xcode (not just Command Line Tools) | `xcodebuild -version` |
+| XcodeGen | `brew install xcodegen` |
+| Hyrule's dependencies | `cd apps/hyrule && npm install` |
+| Python 3 (stdlib only) for scripts and Sages | `python3 --version` |
+| Jira access (Atlassian connector) | Project **LRL**; the Done transition is id **31** |
+
+---
+
+## 2. Build and install the apps
+
+**Hyrule (React Native, Release).** Always regenerate `ios/` first; a stale one crashed after a repo move (H-04).
+
+```bash
+cd apps/hyrule
+npx expo prebuild --clean --platform ios
+xcodebuild -workspace ios/Hyrule.xcworkspace -scheme Hyrule -configuration Release \
+  -destination "id=$SIM" -derivedDataPath ios/build build
+xcrun simctl install $SIM ios/build/Build/Products/Release-iphonesimulator/Hyrule.app
+cd ../..
+```
+
+- After a **JS-only change**, you can skip `prebuild` and just rerun `xcodebuild`; the Release build re-bundles the JavaScript.
+- Don't use `npx expo run:ios` for test builds (it never exits, H-05) or Expo Go (D3).
+- Typecheck: `cd apps/hyrule && npx tsc --noEmit`.
+
+**Lorule (SwiftUI)** needs no separate step: the test schemes build and install it.
+
+```bash
+cd apps/lorule && xcodegen generate && cd ../..   # after any project.yml change, or a fresh clone
+```
+
+---
+
+## 3. Run the release gate
+
+The gate is the Mirror of Twilight journey at **two text sizes**, standard (D6) and largest accessibility size (D8). Both block a release.
+
+```bash
+cd apps/lorule && xcodegen generate
+rm -rf build/Mirror.xcresult
+xcodebuild test -project Lorule.xcodeproj -scheme MirrorOfTwilight \
+  -destination "id=$SIM" -resultBundlePath build/Mirror.xcresult
+echo "gate exit: $?"
+cd ../..
+scripts/mirror-export.sh apps/lorule/build/Mirror.xcresult evidence/<JIRA-KEY>
+```
+
+Takes about **3 minutes**. Hyrule must be installed first (step 2).
+
+### Reading the verdict
+| Signal | Pass | Fail |
+|---|---|---|
+| `xcodebuild` exit code | `0` | `65` (test failures); anything else is a build or setup problem |
+| Test cases | `testFullJourney` **and** `testFullJourneyLargestText` passed | either failed |
+| Export summary line | `{'checkpoints': 11, 'parityDiffs': 0, 'specViolations': 0}` for **both** reports | any non-zero count |
+
+Then open `evidence/<JIRA-KEY>/mirror-report.md` and `mirror-report-largest-text.md`: the verdict is first, then only the findings.
+
+| Finding | Means |
+|---|---|
+| `SPEC_VIOLATION` | an app doesn't match `contract/checkpoints.json` |
+| `PARITY_DIFF` | Hyrule and Lorule show different things (only `app_title` may differ) |
+| `interruptions` (report section) | what the driver had to do: dismissed system prompts, scrolls, retypes, **`Unreachable: …`** |
+
+**Always look at the screenshots too.** The gate checks values and reachability, not appearance. Mid-word breaks and unscaled text pass it (README, D8 limits).
+
+---
+
+## 4. Run the Sages (advisory; never affect the gate)
+
+### Saria (accessibility)
+Needs a Mirror run **with accessibility capture**:
+
+```bash
+cd apps/lorule && rm -rf build/Mirror.xcresult
+MIRROR_A11Y=1 TEST_RUNNER_MIRROR_A11Y=1 xcodebuild test -project Lorule.xcodeproj -scheme MirrorOfTwilight \
+  -destination "id=$SIM" -resultBundlePath build/Mirror.xcresult
+cd ../.. && scripts/mirror-export.sh apps/lorule/build/Mirror.xcresult evidence/<JIRA-KEY>
+
+# deterministic baseline (Apple's audit + rules)
+python3 -m sages.run --sage saria --brain "python3 sages/brains/saria.py" \
+  --evidence evidence/<JIRA-KEY> --out evidence/<JIRA-KEY>/saria-baseline
+# add the AI layer (Claude CLI, read-only tools)
+python3 -m sages.run --sage saria --brain "python3 sages/brains/saria.py --ai" \
+  --evidence evidence/<JIRA-KEY> --out evidence/<JIRA-KEY>/saria
+```
+
+The capture makes the run several minutes longer.
+
+### Rauru (performance): physical devices only (D9)
+Not runnable until the device farm (section 8) is set up. On a simulator the Temple of Time tests **skip**, and the runner **refuses** simulator evidence. `scripts/temple-profile.py` still targets the simulator and refuses to run until it's ported.
+
+### Sage exit codes
+| Exit | Meaning | Do |
+|---|---|---|
+| `0` | VALID: findings went to `<out>/queue.md` | triage the queue (section 5) |
+| `2` | setup error, e.g. evidence missing or refused (D9) | fix the input; nothing was judged |
+| `3` | VOID: the Sage touched protected paths or the evidence | treat every finding as untrusted; investigate the brain |
+
+Framework tests: `python3 -m unittest discover -s sages/tests -t .` (11 tests).
+
+---
+
+## 5. Record results
+
+The same commit records the evidence, the ledger and Jira.
+
+1. **Evidence:** `evidence/<JIRA-KEY>/` holds the exported reports, screenshots, Sage queues and a `README.md`: what changed, a before/after verification table, and anything the work uncovered.
+2. **Bug ledger:** update [`BUGS.md`](BUGS.md) for every bug found, fixed or reclassified.
+   - **App bugs** are `B-nn`; **harness bugs** are `H-nn`.
+   - Credit the agent that **first found** it, plus every agent that **confirmed** it.
+   - Update the scoreboard.
+   - New bugs start 🔴 open or 🔍 investigate.
+3. **Jira:** a new bug gets an LRL issue. On completion, add a comment with the results table, then move the issue to Done (transition **31**).
+4. **Commit and push** to `main`. Name the Jira key in the subject.
+
+**Sage triage:** a human decides each queue item:
+- confirm it, and file it as a bug;
+- mark it ⚪ (false positive, or not a bug);
+- or mark it 🔍 (needs verification).
+
+Sages never file Jira issues themselves.
+
+---
+
+## 6. Troubleshooting (failures we've actually hit)
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| `Unable to find a device matching the provided destination specifier` | Two simulators share the name "iPhone 17 Pro" | Use `-destination "id=$SIM"` (section 0) |
+| `simctl install … No such file or directory` | The build before it failed | Read the build log; the install is a symptom |
+| Hyrule crashes on launch after moving or renaming the repo | Stale generated `ios/` (H-04) | `npx expo prebuild --clean --platform ios`, then rebuild |
+| `npx expo lint` installs ESLint and edits `package.json` | The project has no ESLint config | Don't run it. `git checkout apps/hyrule/package.json` if it already ran. Use `npx tsc --noEmit`. |
+| Taps fail behind "Save Password?" | Password AutoFill prompt (H-02, H-03) | Handled automatically; listed under `interruptions` |
+| A field holds the wrong text (e.g. `wrtriforce`, 22 characters instead of 8) | Caret not at the end before clearing (H-01, H-08) | Handled: the driver taps the trailing edge, verifies, and retries 3×. A `Retyped …` interruption shows it happened |
+| `050` typed instead of `0.50` | XCUITest dropped a keystroke (H-09) | Handled by the same verify-and-retry |
+| `Neither element nor any descendant has keyboard focus` | Tap landed on the keyboard's suggestion bar, which XCUITest's Keyboard element leaves out (H-10) | Handled: the driver measures the keyboard top including the bar |
+| Page snaps back instead of scrolling with the keyboard up | Swipe started on a form control (H-10) | Handled: the driver drags in the 20 pt left margin |
+| `Unreachable: <id> stayed covered after 8 scroll attempt(s)` | A real app bug (like B-05) **or** a driver limitation | Prove which: write a temporary diagnostic test in `mirror/` (focus, drag, log frames), run it with `-only-testing:MirrorOfTwilight/<Class>`, then **delete it** |
+| Sage run exits `2` with "Evidence refused: D9" | Simulator performance evidence | Expected; Rauru needs device evidence |
+
+**Debugging tips:**
+- **Full UI tree:** the xcodebuild log prints the whole UI hierarchy with frames on each failure. Search it for the element ID.
+- **Per-step timings:** `xcrun xcresulttool get test-results activities --path <xcresult> --test-id <id>`.
+- **Proving an app fix:** separate "the app is fixed" from "the driver can reach it". A diagnostic test that measures frames settles it; LRL-14 is the example.
+
+---
+
+## 7. Prove a gate catches bugs (planted bug)
+
+Do this when adding or changing a gate (examples: LRL-8, LRL-29).
+
+1. **Plant the bug.** Revert one fix on the working tree and mark it `// PLANTED`. **Never commit it.**
+2. **Rebuild the affected app**, then run only the gate test:
+   ```bash
+   xcodebuild test … -only-testing:MirrorOfTwilight/MirrorOfTwilightTests/testFullJourneyLargestText \
+     -resultBundlePath build/Planted.xcresult
+   ```
+   Expect exit `65`, with exactly the findings the real bug produced.
+3. **Export** to `evidence/<KEY>/planted`.
+4. **Restore the file** (`git diff` must show no plant). Rebuild and rerun the full gate. Export to `evidence/<KEY>/green`.
+
+---
+
+## 8. Device farm setup (planned, not yet verified)
+
+> These steps haven't been run yet. Update this section as they're verified, and record every surprise in `BUGS.md` as a harness bug.
+
+**Devices:** iPhone 13, iPhone 15 Pro, iPhone 17 Pro Max (iOS 27.3). **Signing:** a free Apple ID (Personal Team).
+
+**On each phone (one time):**
+1. Connect by USB, unlock, and tap **Trust This Computer**.
+2. Settings → Privacy & Security → **Developer Mode** on, then restart.
+3. After the first install: Settings → General → VPN & Device Management → **trust the developer profile**.
+
+**On the Mac:**
+1. Xcode → Settings → Accounts: the Apple ID shows a **Personal Team**. Note its team ID.
+2. Confirm the phones are visible: `xcrun devicectl list devices` should list each one as `available (paired)`, `physical`.
+3. Build for a device with automatic signing:
+   `-destination "id=<device UDID>" -allowProvisioningUpdates DEVELOPMENT_TEAM=<team ID>`.
+
+**Free Apple ID limits** to watch for:
+
+| Limit | What to do |
+|---|---|
+| Profiles expire after 7 days | Rebuild before each run |
+| Apps per device appear to be capped (believed to be 3) | Hyrule + Lorule + one test runner just fits. Verify on the first install. If so, Rauru's tests may need to share the Mirror's runner. |
+| Bundle IDs might be taken | If `com.lorule.*` won't register, add a suffix |
+
+**Device tiering (target):**
+- **Simulator:** the release gate on every change.
+- **Devices:** the same gate nightly and on release candidates, plus Rauru.
+- **Cloud farms** (Firebase `--additional-ipas`, BrowserStack `otherApps`, AWS `auxiliaryApps`): deferred, since they realistically need a paid developer account.
