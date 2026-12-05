@@ -15,11 +15,11 @@ struct BuyView: View {
         Screen {
             VStack(alignment: .leading, spacing: 8) {
                 Text(verbatim: "1 \(asset.symbol) = \(Money.usd(asset.priceCents))")
-                    .font(.system(size: 16))
+                    .scaledFont(16)
                     .foregroundStyle(Theme.text)
                     .accessibilityIdentifier(ids.buyPriceText)
                 Text(verbatim: "Available \(Money.usd(app.cashCents))")
-                    .font(.system(size: 15))
+                    .scaledFont(15)
                     .foregroundStyle(Theme.muted)
                     .accessibilityIdentifier(ids.buyCashText)
             }
@@ -36,18 +36,18 @@ struct BuyView: View {
             case .valid(_, let feeCents, let qtyMicros):
                 VStack(alignment: .leading, spacing: 8) {
                     Text(verbatim: "You get \(Money.qty(qtyMicros)) \(asset.symbol)")
-                        .font(.system(size: 16))
+                        .scaledFont(16)
                         .foregroundStyle(Theme.text)
                         .accessibilityIdentifier(ids.buyEstimateText)
                     Text(verbatim: "Fee \(Money.usd(feeCents))")
-                        .font(.system(size: 15))
+                        .scaledFont(15)
                         .foregroundStyle(Theme.muted)
                         .accessibilityIdentifier(ids.buyFeeText)
                 }
                 .card()
             case .invalid(let message):
                 Text(verbatim: message)
-                    .font(.system(size: 15))
+                    .scaledFont(15)
                     .foregroundStyle(Theme.error)
                     .accessibilityIdentifier(ids.buyErrorText)
             case .empty:

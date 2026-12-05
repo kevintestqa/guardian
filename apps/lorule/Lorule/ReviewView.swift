@@ -15,15 +15,15 @@ struct ReviewView: View {
             if let orderId {
                 VStack(spacing: 8) {
                     Text(verbatim: "✦")
-                        .font(.system(size: 44))
+                        .scaledFont(44)
                         .foregroundStyle(Theme.gold)
                     Text(verbatim: "Purchase complete")
-                        .font(.system(size: 26, weight: .bold))
+                        .scaledFont(26, weight: .bold)
                         .foregroundStyle(Theme.text)
                         .accessibilityAddTraits(.isHeader)
                         .accessibilityIdentifier(ids.orderSuccessText)
                     Text(verbatim: orderId)
-                        .font(.system(size: 15))
+                        .scaledFont(15)
                         .foregroundStyle(Theme.muted)
                         .accessibilityIdentifier(ids.orderIdText)
                 }
@@ -72,11 +72,11 @@ private struct Line: View {
     var body: some View {
         HStack {
             Text(verbatim: label)
-                .font(.system(size: 15))
+                .scaledFont(15)
                 .foregroundStyle(Theme.muted)
             Spacer()
             Text(verbatim: value)
-                .font(.system(size: 16, weight: .semibold))
+                .scaledFont(16, weight: .semibold)
                 .foregroundStyle(Theme.text)
                 .accessibilityIdentifier(id)
         }

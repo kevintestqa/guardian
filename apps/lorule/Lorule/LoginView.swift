@@ -13,15 +13,15 @@ struct LoginView: View {
         Screen {
             VStack(spacing: 6) {
                 Text(verbatim: "▲")
-                    .font(.system(size: 44))
+                    .scaledFont(44)
                     .foregroundStyle(Theme.gold)
                 Text(verbatim: "Lorule Wallet")
-                    .font(.system(size: 34, weight: .bold))
+                    .scaledFont(34, weight: .bold)
                     .foregroundStyle(Theme.primary)
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier(ids.appTitle)
                 Text(verbatim: "Demo: \(user.email) / \(user.password)")
-                    .font(.system(size: 15))
+                    .scaledFont(15)
                     .foregroundStyle(Theme.muted)
                     .accessibilityIdentifier(ids.loginDemoHint)
             }
@@ -45,7 +45,7 @@ struct LoginView: View {
 
             if let error {
                 Text(verbatim: error)
-                    .font(.system(size: 15))
+                    .scaledFont(15)
                     .foregroundStyle(Theme.error)
                     .accessibilityIdentifier(ids.loginErrorText)
             }

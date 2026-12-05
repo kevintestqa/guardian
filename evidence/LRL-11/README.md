@@ -45,7 +45,7 @@ Saria reads a Mirror of Twilight evidence bundle (decision D7) and files accessi
 5. **Green after the fix:** see [`promotion-green/mirror-report.md`](promotion-green/mirror-report.md).
 
 ## Not done yet (candidates for the next promotions)
-- Lorule text-size support (the biggest parity regression). Fixing it may expose the same keyboard problem Hyrule has.
+- ~~Lorule text-size support~~: **done in [LRL-15](../LRL-15/README.md)**. Lorule did *not* inherit Hyrule's keyboard problem; the fix surfaced a driver bug (H-08) and a layout bug (B-14) instead.
 - Hyrule keyboard-aware scrolling at large text.
 - Hiding decorative ▲ / ✦ from VoiceOver in both apps.
 - Verifying the two AI over-reach claims with Accessibility Inspector or a VoiceOver-order capture.

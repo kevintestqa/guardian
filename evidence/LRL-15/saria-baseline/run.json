@@ -1,0 +1,17 @@
+{
+  "sage": "saria",
+  "domain": "accessibility",
+  "brain": "python3 sages/brains/saria.py",
+  "evidence_source": "evidence/LRL-15",
+  "started": "2026-12-05T17:22:58+00:00",
+  "brain_exit": 0,
+  "brain_stderr_tail": "baseline: 7 finding(s); skipped 30 system-keyboard audit issue(s)\n",
+  "breaches": [],
+  "tampered": [],
+  "verdict": "VALID",
+  "counts": {
+    "submitted": 7,
+    "accepted": 7,
+    "rejected": 0
+  }
+}

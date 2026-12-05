@@ -22,6 +22,29 @@ extension Color {
     }
 }
 
+/// A design-size font that follows the user's text size (Dynamic Type), like React Native's default
+/// font scaling in Hyrule. Scales relative to `.body`, which is the multiplier RN applies on iOS (B-04).
+private struct ScaledFont: ViewModifier {
+    @ScaledMetric private var size: CGFloat
+    let weight: Font.Weight
+
+    init(size: CGFloat, weight: Font.Weight) {
+        _size = ScaledMetric(wrappedValue: size, relativeTo: .body)
+        self.weight = weight
+    }
+
+    func body(content: Content) -> some View {
+        content.font(.system(size: size, weight: weight))
+    }
+}
+
+extension View {
+    /// Use instead of `.font(.system(size:))`, which ignores the user's text size.
+    func scaledFont(_ size: CGFloat, weight: Font.Weight = .regular) -> some View {
+        modifier(ScaledFont(size: size, weight: weight))
+    }
+}
+
 struct GuardianButtonStyle: ButtonStyle {
     var secondary = false
     var compact = false
@@ -29,7 +52,7 @@ struct GuardianButtonStyle: ButtonStyle {
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.system(size: 16, weight: .semibold))
+            .scaledFont(16, weight: .semibold)
             .foregroundStyle(secondary ? Theme.primary : .white)
             .frame(maxWidth: compact ? nil : .infinity)
             .padding(.vertical, compact ? 8 : 14)
@@ -51,7 +74,7 @@ extension View {
     }
 
     func inputField(fontSize: CGFloat = 17, weight: Font.Weight = .regular) -> some View {
-        font(.system(size: fontSize, weight: weight))
+        scaledFont(fontSize, weight: weight)
             .foregroundStyle(Theme.text)
             .padding(.horizontal, 14)
             .padding(.vertical, 12)
@@ -80,7 +103,7 @@ struct SectionLabel: View {
     var body: some View {
         Text(verbatim: text)
             .textCase(.uppercase)
-            .font(.system(size: 13, weight: .semibold))
+            .scaledFont(13, weight: .semibold)
             .foregroundStyle(Theme.muted)
     }
 }

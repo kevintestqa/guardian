@@ -9,11 +9,11 @@ struct PortfolioView: View {
             VStack(alignment: .leading, spacing: 8) {
                 SectionLabel(text: "Total balance")
                 Text(verbatim: Money.usd(app.totalCents))
-                    .font(.system(size: 34, weight: .bold))
+                    .scaledFont(34, weight: .bold)
                     .foregroundStyle(Theme.text)
                     .accessibilityIdentifier(ids.portfolioTotalText)
                 Text(verbatim: "Cash \(Money.usd(app.cashCents))")
-                    .font(.system(size: 15))
+                    .scaledFont(15)
                     .foregroundStyle(Theme.muted)
                     .accessibilityIdentifier(ids.portfolioCashText)
             }
@@ -47,16 +47,16 @@ private struct AssetRow: View {
         HStack(spacing: 12) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(verbatim: asset.name)
-                    .font(.system(size: 16, weight: .semibold))
+                    .scaledFont(16, weight: .semibold)
                     .foregroundStyle(Theme.text)
                 Text(verbatim: "\(Money.qty(micros)) \(asset.symbol)")
-                    .font(.system(size: 15))
+                    .scaledFont(15)
                     .foregroundStyle(Theme.muted)
                     .accessibilityIdentifier(ids.assetQtyPrefix + asset.symbol)
             }
             Spacer()
             Text(verbatim: Money.usd(Money.holdingValue(micros, priceCents: asset.priceCents)))
-                .font(.system(size: 16))
+                .scaledFont(16)
                 .foregroundStyle(Theme.text)
                 .accessibilityIdentifier(ids.assetValuePrefix + asset.symbol)
             Button("Buy", action: onBuy)

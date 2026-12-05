@@ -1,0 +1,6314 @@
+{
+  "checkpoints" : [
+    {
+      "a11y" : {
+        "hyrule" : {
+          "audit" : [
+
+          ],
+          "elements" : [
+            {
+              "enabled" : true,
+              "frame" : [
+                140,
+                -372,
+                120,
+                187
+              ],
+              "identifier" : "",
+              "label" : "▲",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                140,
+                -372,
+                120,
+                187
+              ],
+              "identifier" : "",
+              "label" : "▲",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                -178,
+                362,
+                435
+              ],
+              "identifier" : "app_title",
+              "label" : "Hyrule Wallet",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                -178,
+                362,
+                435
+              ],
+              "identifier" : "",
+              "label" : "Hyrule Wallet",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                262,
+                362,
+                192
+              ],
+              "identifier" : "login_demo_hint",
+              "label" : "Demo: link@hyrule.test \/ triforce",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                262,
+                362,
+                192
+              ],
+              "identifier" : "",
+              "label" : "Demo: link@hyrule.test \/ triforce",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                21,
+                495,
+                360,
+                96
+              ],
+              "identifier" : "login_email_input",
+              "label" : "",
+              "type" : "textField",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                21,
+                610,
+                360,
+                96
+              ],
+              "identifier" : "login_password_input",
+              "label" : "",
+              "type" : "secureTextField",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                723,
+                362,
+                128
+              ],
+              "identifier" : "login_error_text",
+              "label" : "Enter your email and password.",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                723,
+                362,
+                128
+              ],
+              "identifier" : "",
+              "label" : "Enter your email and password.",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                867,
+                362,
+                96
+              ],
+              "identifier" : "login_submit_button",
+              "label" : "Sign in",
+              "type" : "button",
+              "value" : ""
+            }
+          ]
+        },
+        "lorule" : {
+          "audit" : [
+            {
+              "auditType" : "contrast",
+              "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "login_demo_hint",
+              "elementLabel" : "Demo: link@hyrule.test \/ triforce",
+              "elementType" : "staticText",
+              "summary" : "Contrast failed"
+            }
+          ],
+          "elements" : [
+            {
+              "enabled" : true,
+              "frame" : [
+                153,
+                130,
+                95,
+                148
+              ],
+              "identifier" : "",
+              "label" : "▲",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                55,
+                284,
+                291,
+                228
+              ],
+              "identifier" : "app_title",
+              "label" : "Lorule Wallet",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                43,
+                518,
+                316,
+                151
+              ],
+              "identifier" : "login_demo_hint",
+              "label" : "Demo: link@hyrule.test \/ triforce",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                19,
+                709,
+                363,
+                83
+              ],
+              "identifier" : "login_email_input",
+              "label" : "",
+              "type" : "textField",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                19,
+                807,
+                363,
+                83
+              ],
+              "identifier" : "login_password_input",
+              "label" : "",
+              "type" : "secureTextField",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                906,
+                296,
+                101
+              ],
+              "identifier" : "login_error_text",
+              "label" : "Enter your email and password.",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                1023,
+                362,
+                82
+              ],
+              "identifier" : "login_submit_button",
+              "label" : "Sign in",
+              "type" : "button",
+              "value" : ""
+            }
+          ]
+        }
+      },
+      "findings" : [
+
+      ],
+      "hyrule" : {
+        "app_title" : "Hyrule Wallet",
+        "login_demo_hint" : "Demo: link@hyrule.test \/ triforce",
+        "login_email_input" : "<input>",
+        "login_error_text" : "Enter your email and password.",
+        "login_password_input" : "<input>",
+        "login_submit_button" : "Sign in"
+      },
+      "lorule" : {
+        "app_title" : "Lorule Wallet",
+        "login_demo_hint" : "Demo: link@hyrule.test \/ triforce",
+        "login_email_input" : "<input>",
+        "login_error_text" : "Enter your email and password.",
+        "login_password_input" : "<input>",
+        "login_submit_button" : "Sign in"
+      },
+      "name" : "login_empty_submit"
+    },
+    {
+      "a11y" : {
+        "hyrule" : {
+          "audit" : [
+            {
+              "auditType" : "sufficientElementDescription",
+              "detail" : "This TUIPredictionViewCell is missing useful accessibility information.",
+              "elementIdentifier" : "",
+              "elementLabel" : "",
+              "elementType" : "other",
+              "summary" : "Element has no description"
+            },
+            {
+              "auditType" : "sufficientElementDescription",
+              "detail" : "This TUIPredictionViewCell is missing useful accessibility information.",
+              "elementIdentifier" : "",
+              "elementLabel" : "",
+              "elementType" : "other",
+              "summary" : "Element has no description"
+            },
+            {
+              "auditType" : "sufficientElementDescription",
+              "detail" : "This TUIPredictionViewCell is missing useful accessibility information.",
+              "elementIdentifier" : "",
+              "elementLabel" : "",
+              "elementType" : "other",
+              "summary" : "Element has no description"
+            }
+          ],
+          "elements" : [
+            {
+              "enabled" : true,
+              "frame" : [
+                140,
+                -372,
+                120,
+                187
+              ],
+              "identifier" : "",
+              "label" : "▲",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                140,
+                -372,
+                120,
+                187
+              ],
+              "identifier" : "",
+              "label" : "▲",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                -178,
+                362,
+                435
+              ],
+              "identifier" : "app_title",
+              "label" : "Hyrule Wallet",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                -178,
+                362,
+                435
+              ],
+              "identifier" : "",
+              "label" : "Hyrule Wallet",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                262,
+                362,
+                192
+              ],
+              "identifier" : "login_demo_hint",
+              "label" : "Demo: link@hyrule.test \/ triforce",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                262,
+                362,
+                192
+              ],
+              "identifier" : "",
+              "label" : "Demo: link@hyrule.test \/ triforce",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                21,
+                495,
+                360,
+                96
+              ],
+              "identifier" : "login_email_input",
+              "label" : "",
+              "type" : "textField",
+              "value" : "link@hyrule.test"
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                0,
+                539,
+                402,
+                335
+              ],
+              "identifier" : "inputView",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                0,
+                539,
+                402,
+                44
+              ],
+              "identifier" : "SystemInputAssistantView",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                0,
+                539,
+                402,
+                44
+              ],
+              "identifier" : "CenterPageView",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                21,
+                610,
+                360,
+                96
+              ],
+              "identifier" : "login_password_input",
+              "label" : "",
+              "type" : "secureTextField",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                723,
+                362,
+                128
+              ],
+              "identifier" : "login_error_text",
+              "label" : "Enter your email and password.",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                723,
+                362,
+                128
+              ],
+              "identifier" : "",
+              "label" : "Enter your email and password.",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                8,
+                805,
+                68,
+                68
+              ],
+              "identifier" : "",
+              "label" : "Emoji",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                8,
+                805,
+                0,
+                0
+              ],
+              "identifier" : "",
+              "label" : "",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                325,
+                805,
+                68,
+                68
+              ],
+              "identifier" : "dictation",
+              "label" : "Dictate",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                325,
+                805,
+                0,
+                0
+              ],
+              "identifier" : "",
+              "label" : "",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                325,
+                805,
+                68,
+                68
+              ],
+              "identifier" : "dictation",
+              "label" : "Dictate",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                325,
+                805,
+                0,
+                0
+              ],
+              "identifier" : "",
+              "label" : "",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                867,
+                362,
+                96
+              ],
+              "identifier" : "login_submit_button",
+              "label" : "Sign in",
+              "type" : "button",
+              "value" : ""
+            }
+          ]
+        },
+        "lorule" : {
+          "audit" : [
+            {
+              "auditType" : "contrast",
+              "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "",
+              "elementLabel" : "▲",
+              "elementType" : "staticText",
+              "summary" : "Contrast failed"
+            },
+            {
+              "auditType" : "contrast",
+              "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "login_demo_hint",
+              "elementLabel" : "Demo: link@hyrule.test \/ triforce",
+              "elementType" : "staticText",
+              "summary" : "Contrast failed"
+            }
+          ],
+          "elements" : [
+            {
+              "enabled" : true,
+              "frame" : [
+                153,
+                130,
+                95,
+                148
+              ],
+              "identifier" : "",
+              "label" : "▲",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                55,
+                284,
+                291,
+                228
+              ],
+              "identifier" : "app_title",
+              "label" : "Lorule Wallet",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                43,
+                518,
+                316,
+                151
+              ],
+              "identifier" : "login_demo_hint",
+              "label" : "Demo: link@hyrule.test \/ triforce",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                0,
+                539,
+                402,
+                335
+              ],
+              "identifier" : "inputView",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                0,
+                539,
+                402,
+                44
+              ],
+              "identifier" : "SystemInputAssistantView",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                0,
+                539,
+                402,
+                44
+              ],
+              "identifier" : "CenterPageView",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                30,
+                539,
+                342,
+                44
+              ],
+              "identifier" : "",
+              "label" : "Passwords",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                138,
+                553,
+                13,
+                23
+              ],
+              "identifier" : "kb-autofill-key",
+              "label" : "",
+              "type" : "image",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                19,
+                709,
+                363,
+                84
+              ],
+              "identifier" : "login_email_input",
+              "label" : "",
+              "type" : "textField",
+              "value" : "link@hyrule.test"
+            },
+            {
+              "enabled" : false,
+              "frame" : [
+                325,
+                805,
+                68,
+                68
+              ],
+              "identifier" : "dictation",
+              "label" : "Dictate",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                325,
+                805,
+                0,
+                0
+              ],
+              "identifier" : "",
+              "label" : "",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                19,
+                808,
+                363,
+                82
+              ],
+              "identifier" : "login_password_input",
+              "label" : "",
+              "type" : "secureTextField",
+              "value" : "••••••••••••••"
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                906,
+                273,
+                101
+              ],
+              "identifier" : "login_error_text",
+              "label" : "Incorrect email or password.",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                1023,
+                362,
+                81
+              ],
+              "identifier" : "login_submit_button",
+              "label" : "Sign in",
+              "type" : "button",
+              "value" : ""
+            }
+          ]
+        }
+      },
+      "findings" : [
+        {
+          "app" : "hyrule",
+          "checkpoint" : "login_wrong_password",
+          "expected" : "Incorrect email or password.",
+          "hyrule" : "Enter your email and password.",
+          "id" : "login_error_text",
+          "kind" : "SPEC_VIOLATION",
+          "lorule" : "Incorrect email or password."
+        },
+        {
+          "checkpoint" : "login_wrong_password",
+          "hyrule" : "Enter your email and password.",
+          "id" : "login_error_text",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "Incorrect email or password."
+        }
+      ],
+      "hyrule" : {
+        "app_title" : "Hyrule Wallet",
+        "login_demo_hint" : "Demo: link@hyrule.test \/ triforce",
+        "login_email_input" : "<input>",
+        "login_error_text" : "Enter your email and password.",
+        "login_password_input" : "<input>",
+        "login_submit_button" : "Sign in"
+      },
+      "lorule" : {
+        "app_title" : "Lorule Wallet",
+        "login_demo_hint" : "Demo: link@hyrule.test \/ triforce",
+        "login_email_input" : "<input>",
+        "login_error_text" : "Incorrect email or password.",
+        "login_password_input" : "<input>",
+        "login_submit_button" : "Sign in"
+      },
+      "name" : "login_wrong_password"
+    },
+    {
+      "a11y" : {
+        "hyrule" : {
+          "audit" : [
+            {
+              "auditType" : "sufficientElementDescription",
+              "detail" : "This TUIPredictionViewCell is missing useful accessibility information.",
+              "elementIdentifier" : "",
+              "elementLabel" : "",
+              "elementType" : "other",
+              "summary" : "Element has no description"
+            },
+            {
+              "auditType" : "sufficientElementDescription",
+              "detail" : "This TUIPredictionViewCell is missing useful accessibility information.",
+              "elementIdentifier" : "",
+              "elementLabel" : "",
+              "elementType" : "other",
+              "summary" : "Element has no description"
+            },
+            {
+              "auditType" : "sufficientElementDescription",
+              "detail" : "This TUIPredictionViewCell is missing useful accessibility information.",
+              "elementIdentifier" : "",
+              "elementLabel" : "",
+              "elementType" : "other",
+              "summary" : "Element has no description"
+            }
+          ],
+          "elements" : [
+            {
+              "enabled" : true,
+              "frame" : [
+                140,
+                -372,
+                120,
+                187
+              ],
+              "identifier" : "",
+              "label" : "▲",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                140,
+                -372,
+                120,
+                187
+              ],
+              "identifier" : "",
+              "label" : "▲",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                -178,
+                362,
+                435
+              ],
+              "identifier" : "app_title",
+              "label" : "Hyrule Wallet",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                -178,
+                362,
+                435
+              ],
+              "identifier" : "",
+              "label" : "Hyrule Wallet",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                262,
+                362,
+                192
+              ],
+              "identifier" : "login_demo_hint",
+              "label" : "Demo: link@hyrule.test \/ triforce",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                262,
+                362,
+                192
+              ],
+              "identifier" : "",
+              "label" : "Demo: link@hyrule.test \/ triforce",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                21,
+                495,
+                360,
+                96
+              ],
+              "identifier" : "login_email_input",
+              "label" : "",
+              "type" : "textField",
+              "value" : "link@hyrule.test"
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                0,
+                539,
+                402,
+                335
+              ],
+              "identifier" : "inputView",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                0,
+                539,
+                402,
+                44
+              ],
+              "identifier" : "SystemInputAssistantView",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                0,
+                539,
+                402,
+                44
+              ],
+              "identifier" : "CenterPageView",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                21,
+                610,
+                360,
+                96
+              ],
+              "identifier" : "login_password_input",
+              "label" : "",
+              "type" : "secureTextField",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                723,
+                362,
+                128
+              ],
+              "identifier" : "login_error_text",
+              "label" : "Enter your email and password.",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                723,
+                362,
+                128
+              ],
+              "identifier" : "",
+              "label" : "Enter your email and password.",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                8,
+                805,
+                68,
+                68
+              ],
+              "identifier" : "",
+              "label" : "Emoji",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                8,
+                805,
+                0,
+                0
+              ],
+              "identifier" : "",
+              "label" : "",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                325,
+                805,
+                68,
+                68
+              ],
+              "identifier" : "dictation",
+              "label" : "Dictate",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                325,
+                805,
+                0,
+                0
+              ],
+              "identifier" : "",
+              "label" : "",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                325,
+                805,
+                68,
+                68
+              ],
+              "identifier" : "dictation",
+              "label" : "Dictate",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                325,
+                805,
+                0,
+                0
+              ],
+              "identifier" : "",
+              "label" : "",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                867,
+                362,
+                96
+              ],
+              "identifier" : "login_submit_button",
+              "label" : "Sign in",
+              "type" : "button",
+              "value" : ""
+            }
+          ]
+        },
+        "lorule" : {
+          "audit" : [
+
+          ],
+          "elements" : [
+            {
+              "enabled" : true,
+              "frame" : [
+                57,
+                82,
+                80,
+                60
+              ],
+              "identifier" : "",
+              "label" : "",
+              "type" : "image",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                71,
+                152,
+                260,
+                125
+              ],
+              "identifier" : "",
+              "label" : "Save Password?",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                71,
+                275,
+                260,
+                464
+              ],
+              "identifier" : "",
+              "label" : "Securely store your password so it’s filled automatically the next time you need it.",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                57,
+                655,
+                288,
+                87
+              ],
+              "identifier" : "",
+              "label" : "Save",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                57,
+                750,
+                288,
+                87
+              ],
+              "identifier" : "",
+              "label" : "Not Now",
+              "type" : "button",
+              "value" : ""
+            }
+          ]
+        }
+      },
+      "findings" : [
+        {
+          "app" : "hyrule",
+          "checkpoint" : "portfolio_fresh",
+          "expected" : "Buy Korok Seed",
+          "hyrule" : "<absent>",
+          "id" : "asset_buy_KOR",
+          "kind" : "SPEC_VIOLATION",
+          "lorule" : "Buy Korok Seed"
+        },
+        {
+          "app" : "hyrule",
+          "checkpoint" : "portfolio_fresh",
+          "expected" : "Buy Rupee",
+          "hyrule" : "<absent>",
+          "id" : "asset_buy_RUP",
+          "kind" : "SPEC_VIOLATION",
+          "lorule" : "Buy Rupee"
+        },
+        {
+          "app" : "hyrule",
+          "checkpoint" : "portfolio_fresh",
+          "expected" : "Buy Triforce Shard",
+          "hyrule" : "<absent>",
+          "id" : "asset_buy_TRI",
+          "kind" : "SPEC_VIOLATION",
+          "lorule" : "Buy Triforce Shard"
+        },
+        {
+          "app" : "hyrule",
+          "checkpoint" : "portfolio_fresh",
+          "expected" : "12 KOR",
+          "hyrule" : "<absent>",
+          "id" : "asset_qty_KOR",
+          "kind" : "SPEC_VIOLATION",
+          "lorule" : "12 KOR"
+        },
+        {
+          "app" : "hyrule",
+          "checkpoint" : "portfolio_fresh",
+          "expected" : "120 RUP",
+          "hyrule" : "<absent>",
+          "id" : "asset_qty_RUP",
+          "kind" : "SPEC_VIOLATION",
+          "lorule" : "120 RUP"
+        },
+        {
+          "app" : "hyrule",
+          "checkpoint" : "portfolio_fresh",
+          "expected" : "0.5 TRI",
+          "hyrule" : "<absent>",
+          "id" : "asset_qty_TRI",
+          "kind" : "SPEC_VIOLATION",
+          "lorule" : "0.5 TRI"
+        },
+        {
+          "app" : "hyrule",
+          "checkpoint" : "portfolio_fresh",
+          "expected" : "$40.80",
+          "hyrule" : "<absent>",
+          "id" : "asset_value_KOR",
+          "kind" : "SPEC_VIOLATION",
+          "lorule" : "$40.80"
+        },
+        {
+          "app" : "hyrule",
+          "checkpoint" : "portfolio_fresh",
+          "expected" : "$150.00",
+          "hyrule" : "<absent>",
+          "id" : "asset_value_RUP",
+          "kind" : "SPEC_VIOLATION",
+          "lorule" : "$150.00"
+        },
+        {
+          "app" : "hyrule",
+          "checkpoint" : "portfolio_fresh",
+          "expected" : "$421.25",
+          "hyrule" : "<absent>",
+          "id" : "asset_value_TRI",
+          "kind" : "SPEC_VIOLATION",
+          "lorule" : "$421.25"
+        },
+        {
+          "app" : "hyrule",
+          "checkpoint" : "portfolio_fresh",
+          "expected" : "Cash $2,500.00",
+          "hyrule" : "<absent>",
+          "id" : "portfolio_cash_text",
+          "kind" : "SPEC_VIOLATION",
+          "lorule" : "Cash $2,500.00"
+        },
+        {
+          "app" : "hyrule",
+          "checkpoint" : "portfolio_fresh",
+          "expected" : "$3,112.05",
+          "hyrule" : "<absent>",
+          "id" : "portfolio_total_text",
+          "kind" : "SPEC_VIOLATION",
+          "lorule" : "$3,112.05"
+        },
+        {
+          "app" : "hyrule",
+          "checkpoint" : "portfolio_fresh",
+          "expected" : "<absent>",
+          "hyrule" : "Enter your email and password.",
+          "id" : "login_error_text",
+          "kind" : "SPEC_VIOLATION",
+          "lorule" : "<absent>"
+        },
+        {
+          "app" : "hyrule",
+          "checkpoint" : "portfolio_fresh",
+          "expected" : "<absent>",
+          "hyrule" : "Sign in",
+          "id" : "login_submit_button",
+          "kind" : "SPEC_VIOLATION",
+          "lorule" : "<absent>"
+        },
+        {
+          "checkpoint" : "portfolio_fresh",
+          "hyrule" : "<absent>",
+          "id" : "asset_buy_KOR",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "Buy Korok Seed"
+        },
+        {
+          "checkpoint" : "portfolio_fresh",
+          "hyrule" : "<absent>",
+          "id" : "asset_buy_RUP",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "Buy Rupee"
+        },
+        {
+          "checkpoint" : "portfolio_fresh",
+          "hyrule" : "<absent>",
+          "id" : "asset_buy_TRI",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "Buy Triforce Shard"
+        },
+        {
+          "checkpoint" : "portfolio_fresh",
+          "hyrule" : "<absent>",
+          "id" : "asset_qty_KOR",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "12 KOR"
+        },
+        {
+          "checkpoint" : "portfolio_fresh",
+          "hyrule" : "<absent>",
+          "id" : "asset_qty_RUP",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "120 RUP"
+        },
+        {
+          "checkpoint" : "portfolio_fresh",
+          "hyrule" : "<absent>",
+          "id" : "asset_qty_TRI",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "0.5 TRI"
+        },
+        {
+          "checkpoint" : "portfolio_fresh",
+          "hyrule" : "<absent>",
+          "id" : "asset_row_KOR",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "<present>"
+        },
+        {
+          "checkpoint" : "portfolio_fresh",
+          "hyrule" : "<absent>",
+          "id" : "asset_row_RUP",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "<present>"
+        },
+        {
+          "checkpoint" : "portfolio_fresh",
+          "hyrule" : "<absent>",
+          "id" : "asset_row_TRI",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "<present>"
+        },
+        {
+          "checkpoint" : "portfolio_fresh",
+          "hyrule" : "<absent>",
+          "id" : "asset_value_KOR",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "$40.80"
+        },
+        {
+          "checkpoint" : "portfolio_fresh",
+          "hyrule" : "<absent>",
+          "id" : "asset_value_RUP",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "$150.00"
+        },
+        {
+          "checkpoint" : "portfolio_fresh",
+          "hyrule" : "<absent>",
+          "id" : "asset_value_TRI",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "$421.25"
+        },
+        {
+          "checkpoint" : "portfolio_fresh",
+          "hyrule" : "Demo: link@hyrule.test \/ triforce",
+          "id" : "login_demo_hint",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "<absent>"
+        },
+        {
+          "checkpoint" : "portfolio_fresh",
+          "hyrule" : "<input>",
+          "id" : "login_email_input",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "<absent>"
+        },
+        {
+          "checkpoint" : "portfolio_fresh",
+          "hyrule" : "Enter your email and password.",
+          "id" : "login_error_text",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "<absent>"
+        },
+        {
+          "checkpoint" : "portfolio_fresh",
+          "hyrule" : "<input>",
+          "id" : "login_password_input",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "<absent>"
+        },
+        {
+          "checkpoint" : "portfolio_fresh",
+          "hyrule" : "Sign in",
+          "id" : "login_submit_button",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "<absent>"
+        },
+        {
+          "checkpoint" : "portfolio_fresh",
+          "hyrule" : "<absent>",
+          "id" : "portfolio_cash_text",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "Cash $2,500.00"
+        },
+        {
+          "checkpoint" : "portfolio_fresh",
+          "hyrule" : "<absent>",
+          "id" : "portfolio_total_text",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "$3,112.05"
+        },
+        {
+          "checkpoint" : "portfolio_fresh",
+          "hyrule" : "<absent>",
+          "id" : "sign_out_button",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "Sign out"
+        }
+      ],
+      "hyrule" : {
+        "app_title" : "Hyrule Wallet",
+        "login_demo_hint" : "Demo: link@hyrule.test \/ triforce",
+        "login_email_input" : "<input>",
+        "login_error_text" : "Enter your email and password.",
+        "login_password_input" : "<input>",
+        "login_submit_button" : "Sign in"
+      },
+      "lorule" : {
+        "asset_buy_KOR" : "Buy Korok Seed",
+        "asset_buy_RUP" : "Buy Rupee",
+        "asset_buy_TRI" : "Buy Triforce Shard",
+        "asset_qty_KOR" : "12 KOR",
+        "asset_qty_RUP" : "120 RUP",
+        "asset_qty_TRI" : "0.5 TRI",
+        "asset_row_KOR" : "<present>",
+        "asset_row_RUP" : "<present>",
+        "asset_row_TRI" : "<present>",
+        "asset_value_KOR" : "$40.80",
+        "asset_value_RUP" : "$150.00",
+        "asset_value_TRI" : "$421.25",
+        "portfolio_cash_text" : "Cash $2,500.00",
+        "portfolio_total_text" : "$3,112.05",
+        "sign_out_button" : "Sign out"
+      },
+      "name" : "portfolio_fresh"
+    },
+    {
+      "a11y" : {
+        "hyrule" : {
+          "audit" : [
+            {
+              "auditType" : "sufficientElementDescription",
+              "detail" : "This TUIPredictionViewCell is missing useful accessibility information.",
+              "elementIdentifier" : "",
+              "elementLabel" : "",
+              "elementType" : "other",
+              "summary" : "Element has no description"
+            },
+            {
+              "auditType" : "sufficientElementDescription",
+              "detail" : "This TUIPredictionViewCell is missing useful accessibility information.",
+              "elementIdentifier" : "",
+              "elementLabel" : "",
+              "elementType" : "other",
+              "summary" : "Element has no description"
+            },
+            {
+              "auditType" : "sufficientElementDescription",
+              "detail" : "This TUIPredictionViewCell is missing useful accessibility information.",
+              "elementIdentifier" : "",
+              "elementLabel" : "",
+              "elementType" : "other",
+              "summary" : "Element has no description"
+            }
+          ],
+          "elements" : [
+            {
+              "enabled" : true,
+              "frame" : [
+                140,
+                -372,
+                120,
+                187
+              ],
+              "identifier" : "",
+              "label" : "▲",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                140,
+                -372,
+                120,
+                187
+              ],
+              "identifier" : "",
+              "label" : "▲",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                -178,
+                362,
+                435
+              ],
+              "identifier" : "app_title",
+              "label" : "Hyrule Wallet",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                -178,
+                362,
+                435
+              ],
+              "identifier" : "",
+              "label" : "Hyrule Wallet",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                262,
+                362,
+                192
+              ],
+              "identifier" : "login_demo_hint",
+              "label" : "Demo: link@hyrule.test \/ triforce",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                262,
+                362,
+                192
+              ],
+              "identifier" : "",
+              "label" : "Demo: link@hyrule.test \/ triforce",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                21,
+                495,
+                360,
+                96
+              ],
+              "identifier" : "login_email_input",
+              "label" : "",
+              "type" : "textField",
+              "value" : "link@hyrule.test"
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                0,
+                539,
+                402,
+                335
+              ],
+              "identifier" : "inputView",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                0,
+                539,
+                402,
+                44
+              ],
+              "identifier" : "SystemInputAssistantView",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                0,
+                539,
+                402,
+                44
+              ],
+              "identifier" : "CenterPageView",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                21,
+                610,
+                360,
+                96
+              ],
+              "identifier" : "login_password_input",
+              "label" : "",
+              "type" : "secureTextField",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                723,
+                362,
+                128
+              ],
+              "identifier" : "login_error_text",
+              "label" : "Enter your email and password.",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                723,
+                362,
+                128
+              ],
+              "identifier" : "",
+              "label" : "Enter your email and password.",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                8,
+                805,
+                68,
+                68
+              ],
+              "identifier" : "",
+              "label" : "Emoji",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                8,
+                805,
+                0,
+                0
+              ],
+              "identifier" : "",
+              "label" : "",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                325,
+                805,
+                68,
+                68
+              ],
+              "identifier" : "dictation",
+              "label" : "Dictate",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                325,
+                805,
+                0,
+                0
+              ],
+              "identifier" : "",
+              "label" : "",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                325,
+                805,
+                68,
+                68
+              ],
+              "identifier" : "dictation",
+              "label" : "Dictate",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                325,
+                805,
+                0,
+                0
+              ],
+              "identifier" : "",
+              "label" : "",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                867,
+                362,
+                96
+              ],
+              "identifier" : "login_submit_button",
+              "label" : "Sign in",
+              "type" : "button",
+              "value" : ""
+            }
+          ]
+        },
+        "lorule" : {
+          "audit" : [
+            {
+              "auditType" : "contrast",
+              "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "buy_review_button",
+              "elementLabel" : "Review order",
+              "elementType" : "button",
+              "summary" : "Contrast failed"
+            }
+          ],
+          "elements" : [
+            {
+              "enabled" : true,
+              "frame" : [
+                16,
+                62,
+                44,
+                44
+              ],
+              "identifier" : "BackButton",
+              "label" : "Portfolio",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                149,
+                71,
+                103,
+                25
+              ],
+              "identifier" : "",
+              "label" : "Buy Rupee",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                152,
+                271,
+                54
+              ],
+              "identifier" : "buy_price_text",
+              "label" : "1 RUP = $1.25",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                214,
+                198,
+                101
+              ],
+              "identifier" : "buy_cash_text",
+              "label" : "Available $2,500.00",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                347,
+                268,
+                44
+              ],
+              "identifier" : "",
+              "label" : "AMOUNT (USD)",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                19,
+                406,
+                363,
+                120
+              ],
+              "identifier" : "buy_amount_input",
+              "label" : "",
+              "type" : "textField",
+              "value" : ""
+            },
+            {
+              "enabled" : false,
+              "frame" : [
+                20,
+                543,
+                362,
+                82
+              ],
+              "identifier" : "buy_review_button",
+              "label" : "Review order",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                0,
+                566,
+                402,
+                308
+              ],
+              "identifier" : "inputView",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : false,
+              "frame" : [
+                325,
+                805,
+                68,
+                68
+              ],
+              "identifier" : "dictation",
+              "label" : "Dictate",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                325,
+                805,
+                0,
+                0
+              ],
+              "identifier" : "",
+              "label" : "",
+              "type" : "staticText",
+              "value" : ""
+            }
+          ]
+        }
+      },
+      "findings" : [
+        {
+          "app" : "hyrule",
+          "checkpoint" : "buy_rup_opened",
+          "expected" : "Available $2,500.00",
+          "hyrule" : "<absent>",
+          "id" : "buy_cash_text",
+          "kind" : "SPEC_VIOLATION",
+          "lorule" : "Available $2,500.00"
+        },
+        {
+          "app" : "hyrule",
+          "checkpoint" : "buy_rup_opened",
+          "expected" : "1 RUP = $1.25",
+          "hyrule" : "<absent>",
+          "id" : "buy_price_text",
+          "kind" : "SPEC_VIOLATION",
+          "lorule" : "1 RUP = $1.25"
+        },
+        {
+          "app" : "hyrule",
+          "checkpoint" : "buy_rup_opened",
+          "expected" : "Review order [disabled]",
+          "hyrule" : "<absent>",
+          "id" : "buy_review_button",
+          "kind" : "SPEC_VIOLATION",
+          "lorule" : "Review order [disabled]"
+        },
+        {
+          "checkpoint" : "buy_rup_opened",
+          "hyrule" : "<absent>",
+          "id" : "buy_amount_input",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "<input>"
+        },
+        {
+          "checkpoint" : "buy_rup_opened",
+          "hyrule" : "<absent>",
+          "id" : "buy_cash_text",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "Available $2,500.00"
+        },
+        {
+          "checkpoint" : "buy_rup_opened",
+          "hyrule" : "<absent>",
+          "id" : "buy_price_text",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "1 RUP = $1.25"
+        },
+        {
+          "checkpoint" : "buy_rup_opened",
+          "hyrule" : "<absent>",
+          "id" : "buy_review_button",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "Review order [disabled]"
+        },
+        {
+          "checkpoint" : "buy_rup_opened",
+          "hyrule" : "Demo: link@hyrule.test \/ triforce",
+          "id" : "login_demo_hint",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "<absent>"
+        },
+        {
+          "checkpoint" : "buy_rup_opened",
+          "hyrule" : "<input>",
+          "id" : "login_email_input",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "<absent>"
+        },
+        {
+          "checkpoint" : "buy_rup_opened",
+          "hyrule" : "Enter your email and password.",
+          "id" : "login_error_text",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "<absent>"
+        },
+        {
+          "checkpoint" : "buy_rup_opened",
+          "hyrule" : "<input>",
+          "id" : "login_password_input",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "<absent>"
+        },
+        {
+          "checkpoint" : "buy_rup_opened",
+          "hyrule" : "Sign in",
+          "id" : "login_submit_button",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "<absent>"
+        }
+      ],
+      "hyrule" : {
+        "app_title" : "Hyrule Wallet",
+        "login_demo_hint" : "Demo: link@hyrule.test \/ triforce",
+        "login_email_input" : "<input>",
+        "login_error_text" : "Enter your email and password.",
+        "login_password_input" : "<input>",
+        "login_submit_button" : "Sign in"
+      },
+      "lorule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order [disabled]"
+      },
+      "name" : "buy_rup_opened"
+    },
+    {
+      "a11y" : {
+        "hyrule" : {
+          "audit" : [
+            {
+              "auditType" : "sufficientElementDescription",
+              "detail" : "This TUIPredictionViewCell is missing useful accessibility information.",
+              "elementIdentifier" : "",
+              "elementLabel" : "",
+              "elementType" : "other",
+              "summary" : "Element has no description"
+            },
+            {
+              "auditType" : "sufficientElementDescription",
+              "detail" : "This TUIPredictionViewCell is missing useful accessibility information.",
+              "elementIdentifier" : "",
+              "elementLabel" : "",
+              "elementType" : "other",
+              "summary" : "Element has no description"
+            },
+            {
+              "auditType" : "sufficientElementDescription",
+              "detail" : "This TUIPredictionViewCell is missing useful accessibility information.",
+              "elementIdentifier" : "",
+              "elementLabel" : "",
+              "elementType" : "other",
+              "summary" : "Element has no description"
+            }
+          ],
+          "elements" : [
+            {
+              "enabled" : true,
+              "frame" : [
+                140,
+                -372,
+                120,
+                187
+              ],
+              "identifier" : "",
+              "label" : "▲",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                140,
+                -372,
+                120,
+                187
+              ],
+              "identifier" : "",
+              "label" : "▲",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                -178,
+                362,
+                435
+              ],
+              "identifier" : "app_title",
+              "label" : "Hyrule Wallet",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                -178,
+                362,
+                435
+              ],
+              "identifier" : "",
+              "label" : "Hyrule Wallet",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                262,
+                362,
+                192
+              ],
+              "identifier" : "login_demo_hint",
+              "label" : "Demo: link@hyrule.test \/ triforce",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                262,
+                362,
+                192
+              ],
+              "identifier" : "",
+              "label" : "Demo: link@hyrule.test \/ triforce",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                21,
+                495,
+                360,
+                96
+              ],
+              "identifier" : "login_email_input",
+              "label" : "",
+              "type" : "textField",
+              "value" : "link@hyrule.test"
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                0,
+                539,
+                402,
+                335
+              ],
+              "identifier" : "inputView",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                0,
+                539,
+                402,
+                44
+              ],
+              "identifier" : "SystemInputAssistantView",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                0,
+                539,
+                402,
+                44
+              ],
+              "identifier" : "CenterPageView",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                21,
+                610,
+                360,
+                96
+              ],
+              "identifier" : "login_password_input",
+              "label" : "",
+              "type" : "secureTextField",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                723,
+                362,
+                128
+              ],
+              "identifier" : "login_error_text",
+              "label" : "Enter your email and password.",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                723,
+                362,
+                128
+              ],
+              "identifier" : "",
+              "label" : "Enter your email and password.",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                8,
+                805,
+                68,
+                68
+              ],
+              "identifier" : "",
+              "label" : "Emoji",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                8,
+                805,
+                0,
+                0
+              ],
+              "identifier" : "",
+              "label" : "",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                325,
+                805,
+                68,
+                68
+              ],
+              "identifier" : "dictation",
+              "label" : "Dictate",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                325,
+                805,
+                0,
+                0
+              ],
+              "identifier" : "",
+              "label" : "",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                325,
+                805,
+                68,
+                68
+              ],
+              "identifier" : "dictation",
+              "label" : "Dictate",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                325,
+                805,
+                0,
+                0
+              ],
+              "identifier" : "",
+              "label" : "",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                867,
+                362,
+                96
+              ],
+              "identifier" : "login_submit_button",
+              "label" : "Sign in",
+              "type" : "button",
+              "value" : ""
+            }
+          ]
+        },
+        "lorule" : {
+          "audit" : [
+            {
+              "auditType" : "contrast",
+              "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "buy_error_text",
+              "elementLabel" : "Minimum buy is $1.00.",
+              "elementType" : "staticText",
+              "summary" : "Contrast failed"
+            },
+            {
+              "auditType" : "contrast",
+              "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "buy_review_button",
+              "elementLabel" : "Review order",
+              "elementType" : "button",
+              "summary" : "Contrast failed"
+            }
+          ],
+          "elements" : [
+            {
+              "enabled" : true,
+              "frame" : [
+                16,
+                62,
+                44,
+                44
+              ],
+              "identifier" : "BackButton",
+              "label" : "Portfolio",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                149,
+                71,
+                103,
+                25
+              ],
+              "identifier" : "",
+              "label" : "Buy Rupee",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                152,
+                271,
+                54
+              ],
+              "identifier" : "buy_price_text",
+              "label" : "1 RUP = $1.25",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                214,
+                198,
+                101
+              ],
+              "identifier" : "buy_cash_text",
+              "label" : "Available $2,500.00",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                347,
+                268,
+                44
+              ],
+              "identifier" : "",
+              "label" : "AMOUNT (USD)",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                19,
+                406,
+                363,
+                120
+              ],
+              "identifier" : "buy_amount_input",
+              "label" : "",
+              "type" : "textField",
+              "value" : "0.50"
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                543,
+                291,
+                101
+              ],
+              "identifier" : "buy_error_text",
+              "label" : "Minimum buy is $1.00.",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                0,
+                566,
+                402,
+                308
+              ],
+              "identifier" : "inputView",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : false,
+              "frame" : [
+                20,
+                660,
+                362,
+                82
+              ],
+              "identifier" : "buy_review_button",
+              "label" : "Review order",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : false,
+              "frame" : [
+                325,
+                805,
+                68,
+                68
+              ],
+              "identifier" : "dictation",
+              "label" : "Dictate",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                325,
+                805,
+                0,
+                0
+              ],
+              "identifier" : "",
+              "label" : "",
+              "type" : "staticText",
+              "value" : ""
+            }
+          ]
+        }
+      },
+      "findings" : [
+        {
+          "app" : "hyrule",
+          "checkpoint" : "buy_rup_below_minimum",
+          "expected" : "Minimum buy is $1.00.",
+          "hyrule" : "<absent>",
+          "id" : "buy_error_text",
+          "kind" : "SPEC_VIOLATION",
+          "lorule" : "Minimum buy is $1.00."
+        },
+        {
+          "app" : "hyrule",
+          "checkpoint" : "buy_rup_below_minimum",
+          "expected" : "Review order [disabled]",
+          "hyrule" : "<absent>",
+          "id" : "buy_review_button",
+          "kind" : "SPEC_VIOLATION",
+          "lorule" : "Review order [disabled]"
+        },
+        {
+          "checkpoint" : "buy_rup_below_minimum",
+          "hyrule" : "<absent>",
+          "id" : "buy_amount_input",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "<input>"
+        },
+        {
+          "checkpoint" : "buy_rup_below_minimum",
+          "hyrule" : "<absent>",
+          "id" : "buy_cash_text",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "Available $2,500.00"
+        },
+        {
+          "checkpoint" : "buy_rup_below_minimum",
+          "hyrule" : "<absent>",
+          "id" : "buy_error_text",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "Minimum buy is $1.00."
+        },
+        {
+          "checkpoint" : "buy_rup_below_minimum",
+          "hyrule" : "<absent>",
+          "id" : "buy_price_text",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "1 RUP = $1.25"
+        },
+        {
+          "checkpoint" : "buy_rup_below_minimum",
+          "hyrule" : "<absent>",
+          "id" : "buy_review_button",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "Review order [disabled]"
+        },
+        {
+          "checkpoint" : "buy_rup_below_minimum",
+          "hyrule" : "Demo: link@hyrule.test \/ triforce",
+          "id" : "login_demo_hint",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "<absent>"
+        },
+        {
+          "checkpoint" : "buy_rup_below_minimum",
+          "hyrule" : "<input>",
+          "id" : "login_email_input",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "<absent>"
+        },
+        {
+          "checkpoint" : "buy_rup_below_minimum",
+          "hyrule" : "Enter your email and password.",
+          "id" : "login_error_text",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "<absent>"
+        },
+        {
+          "checkpoint" : "buy_rup_below_minimum",
+          "hyrule" : "<input>",
+          "id" : "login_password_input",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "<absent>"
+        },
+        {
+          "checkpoint" : "buy_rup_below_minimum",
+          "hyrule" : "Sign in",
+          "id" : "login_submit_button",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "<absent>"
+        }
+      ],
+      "hyrule" : {
+        "app_title" : "Hyrule Wallet",
+        "login_demo_hint" : "Demo: link@hyrule.test \/ triforce",
+        "login_email_input" : "<input>",
+        "login_error_text" : "Enter your email and password.",
+        "login_password_input" : "<input>",
+        "login_submit_button" : "Sign in"
+      },
+      "lorule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_error_text" : "Minimum buy is $1.00.",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order [disabled]"
+      },
+      "name" : "buy_rup_below_minimum"
+    },
+    {
+      "a11y" : {
+        "hyrule" : {
+          "audit" : [
+            {
+              "auditType" : "sufficientElementDescription",
+              "detail" : "This TUIPredictionViewCell is missing useful accessibility information.",
+              "elementIdentifier" : "",
+              "elementLabel" : "",
+              "elementType" : "other",
+              "summary" : "Element has no description"
+            },
+            {
+              "auditType" : "sufficientElementDescription",
+              "detail" : "This TUIPredictionViewCell is missing useful accessibility information.",
+              "elementIdentifier" : "",
+              "elementLabel" : "",
+              "elementType" : "other",
+              "summary" : "Element has no description"
+            },
+            {
+              "auditType" : "sufficientElementDescription",
+              "detail" : "This TUIPredictionViewCell is missing useful accessibility information.",
+              "elementIdentifier" : "",
+              "elementLabel" : "",
+              "elementType" : "other",
+              "summary" : "Element has no description"
+            }
+          ],
+          "elements" : [
+            {
+              "enabled" : true,
+              "frame" : [
+                140,
+                -372,
+                120,
+                187
+              ],
+              "identifier" : "",
+              "label" : "▲",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                140,
+                -372,
+                120,
+                187
+              ],
+              "identifier" : "",
+              "label" : "▲",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                -178,
+                362,
+                435
+              ],
+              "identifier" : "app_title",
+              "label" : "Hyrule Wallet",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                -178,
+                362,
+                435
+              ],
+              "identifier" : "",
+              "label" : "Hyrule Wallet",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                262,
+                362,
+                192
+              ],
+              "identifier" : "login_demo_hint",
+              "label" : "Demo: link@hyrule.test \/ triforce",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                262,
+                362,
+                192
+              ],
+              "identifier" : "",
+              "label" : "Demo: link@hyrule.test \/ triforce",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                21,
+                495,
+                360,
+                96
+              ],
+              "identifier" : "login_email_input",
+              "label" : "",
+              "type" : "textField",
+              "value" : "link@hyrule.test"
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                0,
+                539,
+                402,
+                335
+              ],
+              "identifier" : "inputView",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                0,
+                539,
+                402,
+                44
+              ],
+              "identifier" : "SystemInputAssistantView",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                0,
+                539,
+                402,
+                44
+              ],
+              "identifier" : "CenterPageView",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                21,
+                610,
+                360,
+                96
+              ],
+              "identifier" : "login_password_input",
+              "label" : "",
+              "type" : "secureTextField",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                723,
+                362,
+                128
+              ],
+              "identifier" : "login_error_text",
+              "label" : "Enter your email and password.",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                723,
+                362,
+                128
+              ],
+              "identifier" : "",
+              "label" : "Enter your email and password.",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                8,
+                805,
+                68,
+                68
+              ],
+              "identifier" : "",
+              "label" : "Emoji",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                8,
+                805,
+                0,
+                0
+              ],
+              "identifier" : "",
+              "label" : "",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                325,
+                805,
+                68,
+                68
+              ],
+              "identifier" : "dictation",
+              "label" : "Dictate",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                325,
+                805,
+                0,
+                0
+              ],
+              "identifier" : "",
+              "label" : "",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                325,
+                805,
+                68,
+                68
+              ],
+              "identifier" : "dictation",
+              "label" : "Dictate",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                325,
+                805,
+                0,
+                0
+              ],
+              "identifier" : "",
+              "label" : "",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                867,
+                362,
+                96
+              ],
+              "identifier" : "login_submit_button",
+              "label" : "Sign in",
+              "type" : "button",
+              "value" : ""
+            }
+          ]
+        },
+        "lorule" : {
+          "audit" : [
+            {
+              "auditType" : "contrast",
+              "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "buy_error_text",
+              "elementLabel" : "Not enough cash. Available $2,500.00.",
+              "elementType" : "staticText",
+              "summary" : "Contrast failed"
+            },
+            {
+              "auditType" : "contrast",
+              "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "buy_review_button",
+              "elementLabel" : "Review order",
+              "elementType" : "button",
+              "summary" : "Contrast failed"
+            }
+          ],
+          "elements" : [
+            {
+              "enabled" : true,
+              "frame" : [
+                16,
+                62,
+                44,
+                44
+              ],
+              "identifier" : "BackButton",
+              "label" : "Portfolio",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                149,
+                71,
+                103,
+                25
+              ],
+              "identifier" : "",
+              "label" : "Buy Rupee",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                152,
+                271,
+                54
+              ],
+              "identifier" : "buy_price_text",
+              "label" : "1 RUP = $1.25",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                214,
+                198,
+                101
+              ],
+              "identifier" : "buy_cash_text",
+              "label" : "Available $2,500.00",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                347,
+                268,
+                44
+              ],
+              "identifier" : "",
+              "label" : "AMOUNT (USD)",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                19,
+                406,
+                363,
+                120
+              ],
+              "identifier" : "buy_amount_input",
+              "label" : "",
+              "type" : "textField",
+              "value" : "3000"
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                543,
+                323,
+                151
+              ],
+              "identifier" : "buy_error_text",
+              "label" : "Not enough cash. Available $2,500.00.",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                0,
+                566,
+                402,
+                308
+              ],
+              "identifier" : "inputView",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : false,
+              "frame" : [
+                20,
+                711,
+                362,
+                82
+              ],
+              "identifier" : "buy_review_button",
+              "label" : "Review order",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : false,
+              "frame" : [
+                325,
+                805,
+                68,
+                68
+              ],
+              "identifier" : "dictation",
+              "label" : "Dictate",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                325,
+                805,
+                0,
+                0
+              ],
+              "identifier" : "",
+              "label" : "",
+              "type" : "staticText",
+              "value" : ""
+            }
+          ]
+        }
+      },
+      "findings" : [
+        {
+          "app" : "hyrule",
+          "checkpoint" : "buy_rup_over_cash",
+          "expected" : "Not enough cash. Available $2,500.00.",
+          "hyrule" : "<absent>",
+          "id" : "buy_error_text",
+          "kind" : "SPEC_VIOLATION",
+          "lorule" : "Not enough cash. Available $2,500.00."
+        },
+        {
+          "app" : "hyrule",
+          "checkpoint" : "buy_rup_over_cash",
+          "expected" : "Review order [disabled]",
+          "hyrule" : "<absent>",
+          "id" : "buy_review_button",
+          "kind" : "SPEC_VIOLATION",
+          "lorule" : "Review order [disabled]"
+        },
+        {
+          "checkpoint" : "buy_rup_over_cash",
+          "hyrule" : "<absent>",
+          "id" : "buy_amount_input",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "<input>"
+        },
+        {
+          "checkpoint" : "buy_rup_over_cash",
+          "hyrule" : "<absent>",
+          "id" : "buy_cash_text",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "Available $2,500.00"
+        },
+        {
+          "checkpoint" : "buy_rup_over_cash",
+          "hyrule" : "<absent>",
+          "id" : "buy_error_text",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "Not enough cash. Available $2,500.00."
+        },
+        {
+          "checkpoint" : "buy_rup_over_cash",
+          "hyrule" : "<absent>",
+          "id" : "buy_price_text",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "1 RUP = $1.25"
+        },
+        {
+          "checkpoint" : "buy_rup_over_cash",
+          "hyrule" : "<absent>",
+          "id" : "buy_review_button",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "Review order [disabled]"
+        },
+        {
+          "checkpoint" : "buy_rup_over_cash",
+          "hyrule" : "Demo: link@hyrule.test \/ triforce",
+          "id" : "login_demo_hint",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "<absent>"
+        },
+        {
+          "checkpoint" : "buy_rup_over_cash",
+          "hyrule" : "<input>",
+          "id" : "login_email_input",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "<absent>"
+        },
+        {
+          "checkpoint" : "buy_rup_over_cash",
+          "hyrule" : "Enter your email and password.",
+          "id" : "login_error_text",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "<absent>"
+        },
+        {
+          "checkpoint" : "buy_rup_over_cash",
+          "hyrule" : "<input>",
+          "id" : "login_password_input",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "<absent>"
+        },
+        {
+          "checkpoint" : "buy_rup_over_cash",
+          "hyrule" : "Sign in",
+          "id" : "login_submit_button",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "<absent>"
+        }
+      ],
+      "hyrule" : {
+        "app_title" : "Hyrule Wallet",
+        "login_demo_hint" : "Demo: link@hyrule.test \/ triforce",
+        "login_email_input" : "<input>",
+        "login_error_text" : "Enter your email and password.",
+        "login_password_input" : "<input>",
+        "login_submit_button" : "Sign in"
+      },
+      "lorule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_error_text" : "Not enough cash. Available $2,500.00.",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order [disabled]"
+      },
+      "name" : "buy_rup_over_cash"
+    },
+    {
+      "a11y" : {
+        "hyrule" : {
+          "audit" : [
+            {
+              "auditType" : "sufficientElementDescription",
+              "detail" : "This TUIPredictionViewCell is missing useful accessibility information.",
+              "elementIdentifier" : "",
+              "elementLabel" : "",
+              "elementType" : "other",
+              "summary" : "Element has no description"
+            },
+            {
+              "auditType" : "sufficientElementDescription",
+              "detail" : "This TUIPredictionViewCell is missing useful accessibility information.",
+              "elementIdentifier" : "",
+              "elementLabel" : "",
+              "elementType" : "other",
+              "summary" : "Element has no description"
+            },
+            {
+              "auditType" : "sufficientElementDescription",
+              "detail" : "This TUIPredictionViewCell is missing useful accessibility information.",
+              "elementIdentifier" : "",
+              "elementLabel" : "",
+              "elementType" : "other",
+              "summary" : "Element has no description"
+            }
+          ],
+          "elements" : [
+            {
+              "enabled" : true,
+              "frame" : [
+                140,
+                -372,
+                120,
+                187
+              ],
+              "identifier" : "",
+              "label" : "▲",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                140,
+                -372,
+                120,
+                187
+              ],
+              "identifier" : "",
+              "label" : "▲",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                -178,
+                362,
+                435
+              ],
+              "identifier" : "app_title",
+              "label" : "Hyrule Wallet",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                -178,
+                362,
+                435
+              ],
+              "identifier" : "",
+              "label" : "Hyrule Wallet",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                262,
+                362,
+                192
+              ],
+              "identifier" : "login_demo_hint",
+              "label" : "Demo: link@hyrule.test \/ triforce",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                262,
+                362,
+                192
+              ],
+              "identifier" : "",
+              "label" : "Demo: link@hyrule.test \/ triforce",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                21,
+                495,
+                360,
+                96
+              ],
+              "identifier" : "login_email_input",
+              "label" : "",
+              "type" : "textField",
+              "value" : "link@hyrule.test"
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                0,
+                539,
+                402,
+                335
+              ],
+              "identifier" : "inputView",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                0,
+                539,
+                402,
+                44
+              ],
+              "identifier" : "SystemInputAssistantView",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                0,
+                539,
+                402,
+                44
+              ],
+              "identifier" : "CenterPageView",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                21,
+                610,
+                360,
+                96
+              ],
+              "identifier" : "login_password_input",
+              "label" : "",
+              "type" : "secureTextField",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                723,
+                362,
+                128
+              ],
+              "identifier" : "login_error_text",
+              "label" : "Enter your email and password.",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                723,
+                362,
+                128
+              ],
+              "identifier" : "",
+              "label" : "Enter your email and password.",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                8,
+                805,
+                68,
+                68
+              ],
+              "identifier" : "",
+              "label" : "Emoji",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                8,
+                805,
+                0,
+                0
+              ],
+              "identifier" : "",
+              "label" : "",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                325,
+                805,
+                68,
+                68
+              ],
+              "identifier" : "dictation",
+              "label" : "Dictate",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                325,
+                805,
+                0,
+                0
+              ],
+              "identifier" : "",
+              "label" : "",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                325,
+                805,
+                68,
+                68
+              ],
+              "identifier" : "dictation",
+              "label" : "Dictate",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                325,
+                805,
+                0,
+                0
+              ],
+              "identifier" : "",
+              "label" : "",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                867,
+                362,
+                96
+              ],
+              "identifier" : "login_submit_button",
+              "label" : "Sign in",
+              "type" : "button",
+              "value" : ""
+            }
+          ]
+        },
+        "lorule" : {
+          "audit" : [
+            {
+              "auditType" : "contrast",
+              "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "buy_error_text",
+              "elementLabel" : "Enter a valid amount.",
+              "elementType" : "staticText",
+              "summary" : "Contrast failed"
+            },
+            {
+              "auditType" : "contrast",
+              "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "buy_review_button",
+              "elementLabel" : "Review order",
+              "elementType" : "button",
+              "summary" : "Contrast failed"
+            }
+          ],
+          "elements" : [
+            {
+              "enabled" : true,
+              "frame" : [
+                16,
+                62,
+                44,
+                44
+              ],
+              "identifier" : "BackButton",
+              "label" : "Portfolio",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                149,
+                71,
+                103,
+                25
+              ],
+              "identifier" : "",
+              "label" : "Buy Rupee",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                152,
+                271,
+                54
+              ],
+              "identifier" : "buy_price_text",
+              "label" : "1 RUP = $1.25",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                214,
+                198,
+                101
+              ],
+              "identifier" : "buy_cash_text",
+              "label" : "Available $2,500.00",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                347,
+                268,
+                44
+              ],
+              "identifier" : "",
+              "label" : "AMOUNT (USD)",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                19,
+                406,
+                363,
+                120
+              ],
+              "identifier" : "buy_amount_input",
+              "label" : "",
+              "type" : "textField",
+              "value" : "1.234"
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                543,
+                227,
+                101
+              ],
+              "identifier" : "buy_error_text",
+              "label" : "Enter a valid amount.",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                0,
+                566,
+                402,
+                308
+              ],
+              "identifier" : "inputView",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : false,
+              "frame" : [
+                20,
+                660,
+                362,
+                82
+              ],
+              "identifier" : "buy_review_button",
+              "label" : "Review order",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : false,
+              "frame" : [
+                325,
+                805,
+                68,
+                68
+              ],
+              "identifier" : "dictation",
+              "label" : "Dictate",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                325,
+                805,
+                0,
+                0
+              ],
+              "identifier" : "",
+              "label" : "",
+              "type" : "staticText",
+              "value" : ""
+            }
+          ]
+        }
+      },
+      "findings" : [
+        {
+          "app" : "hyrule",
+          "checkpoint" : "buy_rup_bad_format",
+          "expected" : "Enter a valid amount.",
+          "hyrule" : "<absent>",
+          "id" : "buy_error_text",
+          "kind" : "SPEC_VIOLATION",
+          "lorule" : "Enter a valid amount."
+        },
+        {
+          "app" : "hyrule",
+          "checkpoint" : "buy_rup_bad_format",
+          "expected" : "Review order [disabled]",
+          "hyrule" : "<absent>",
+          "id" : "buy_review_button",
+          "kind" : "SPEC_VIOLATION",
+          "lorule" : "Review order [disabled]"
+        },
+        {
+          "checkpoint" : "buy_rup_bad_format",
+          "hyrule" : "<absent>",
+          "id" : "buy_amount_input",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "<input>"
+        },
+        {
+          "checkpoint" : "buy_rup_bad_format",
+          "hyrule" : "<absent>",
+          "id" : "buy_cash_text",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "Available $2,500.00"
+        },
+        {
+          "checkpoint" : "buy_rup_bad_format",
+          "hyrule" : "<absent>",
+          "id" : "buy_error_text",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "Enter a valid amount."
+        },
+        {
+          "checkpoint" : "buy_rup_bad_format",
+          "hyrule" : "<absent>",
+          "id" : "buy_price_text",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "1 RUP = $1.25"
+        },
+        {
+          "checkpoint" : "buy_rup_bad_format",
+          "hyrule" : "<absent>",
+          "id" : "buy_review_button",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "Review order [disabled]"
+        },
+        {
+          "checkpoint" : "buy_rup_bad_format",
+          "hyrule" : "Demo: link@hyrule.test \/ triforce",
+          "id" : "login_demo_hint",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "<absent>"
+        },
+        {
+          "checkpoint" : "buy_rup_bad_format",
+          "hyrule" : "<input>",
+          "id" : "login_email_input",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "<absent>"
+        },
+        {
+          "checkpoint" : "buy_rup_bad_format",
+          "hyrule" : "Enter your email and password.",
+          "id" : "login_error_text",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "<absent>"
+        },
+        {
+          "checkpoint" : "buy_rup_bad_format",
+          "hyrule" : "<input>",
+          "id" : "login_password_input",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "<absent>"
+        },
+        {
+          "checkpoint" : "buy_rup_bad_format",
+          "hyrule" : "Sign in",
+          "id" : "login_submit_button",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "<absent>"
+        }
+      ],
+      "hyrule" : {
+        "app_title" : "Hyrule Wallet",
+        "login_demo_hint" : "Demo: link@hyrule.test \/ triforce",
+        "login_email_input" : "<input>",
+        "login_error_text" : "Enter your email and password.",
+        "login_password_input" : "<input>",
+        "login_submit_button" : "Sign in"
+      },
+      "lorule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_error_text" : "Enter a valid amount.",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order [disabled]"
+      },
+      "name" : "buy_rup_bad_format"
+    },
+    {
+      "a11y" : {
+        "hyrule" : {
+          "audit" : [
+            {
+              "auditType" : "sufficientElementDescription",
+              "detail" : "This TUIPredictionViewCell is missing useful accessibility information.",
+              "elementIdentifier" : "",
+              "elementLabel" : "",
+              "elementType" : "other",
+              "summary" : "Element has no description"
+            },
+            {
+              "auditType" : "sufficientElementDescription",
+              "detail" : "This TUIPredictionViewCell is missing useful accessibility information.",
+              "elementIdentifier" : "",
+              "elementLabel" : "",
+              "elementType" : "other",
+              "summary" : "Element has no description"
+            },
+            {
+              "auditType" : "sufficientElementDescription",
+              "detail" : "This TUIPredictionViewCell is missing useful accessibility information.",
+              "elementIdentifier" : "",
+              "elementLabel" : "",
+              "elementType" : "other",
+              "summary" : "Element has no description"
+            }
+          ],
+          "elements" : [
+            {
+              "enabled" : true,
+              "frame" : [
+                140,
+                -372,
+                120,
+                187
+              ],
+              "identifier" : "",
+              "label" : "▲",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                140,
+                -372,
+                120,
+                187
+              ],
+              "identifier" : "",
+              "label" : "▲",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                -178,
+                362,
+                435
+              ],
+              "identifier" : "app_title",
+              "label" : "Hyrule Wallet",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                -178,
+                362,
+                435
+              ],
+              "identifier" : "",
+              "label" : "Hyrule Wallet",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                262,
+                362,
+                192
+              ],
+              "identifier" : "login_demo_hint",
+              "label" : "Demo: link@hyrule.test \/ triforce",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                262,
+                362,
+                192
+              ],
+              "identifier" : "",
+              "label" : "Demo: link@hyrule.test \/ triforce",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                21,
+                495,
+                360,
+                96
+              ],
+              "identifier" : "login_email_input",
+              "label" : "",
+              "type" : "textField",
+              "value" : "link@hyrule.test"
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                0,
+                539,
+                402,
+                335
+              ],
+              "identifier" : "inputView",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                0,
+                539,
+                402,
+                44
+              ],
+              "identifier" : "SystemInputAssistantView",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                0,
+                539,
+                402,
+                44
+              ],
+              "identifier" : "CenterPageView",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                21,
+                610,
+                360,
+                96
+              ],
+              "identifier" : "login_password_input",
+              "label" : "",
+              "type" : "secureTextField",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                723,
+                362,
+                128
+              ],
+              "identifier" : "login_error_text",
+              "label" : "Enter your email and password.",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                723,
+                362,
+                128
+              ],
+              "identifier" : "",
+              "label" : "Enter your email and password.",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                8,
+                805,
+                68,
+                68
+              ],
+              "identifier" : "",
+              "label" : "Emoji",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                8,
+                805,
+                0,
+                0
+              ],
+              "identifier" : "",
+              "label" : "",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                325,
+                805,
+                68,
+                68
+              ],
+              "identifier" : "dictation",
+              "label" : "Dictate",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                325,
+                805,
+                0,
+                0
+              ],
+              "identifier" : "",
+              "label" : "",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                325,
+                805,
+                68,
+                68
+              ],
+              "identifier" : "dictation",
+              "label" : "Dictate",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                325,
+                805,
+                0,
+                0
+              ],
+              "identifier" : "",
+              "label" : "",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                867,
+                362,
+                96
+              ],
+              "identifier" : "login_submit_button",
+              "label" : "Sign in",
+              "type" : "button",
+              "value" : ""
+            }
+          ]
+        },
+        "lorule" : {
+          "audit" : [
+            {
+              "auditType" : "contrast",
+              "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "buy_estimate_text",
+              "elementLabel" : "You get 40 RUP",
+              "elementType" : "staticText",
+              "summary" : "Contrast failed"
+            },
+            {
+              "auditType" : "contrast",
+              "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "buy_fee_text",
+              "elementLabel" : "Fee $0.99",
+              "elementType" : "staticText",
+              "summary" : "Contrast failed"
+            },
+            {
+              "auditType" : "contrast",
+              "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "buy_review_button",
+              "elementLabel" : "Review order",
+              "elementType" : "button",
+              "summary" : "Contrast failed"
+            }
+          ],
+          "elements" : [
+            {
+              "enabled" : true,
+              "frame" : [
+                16,
+                62,
+                44,
+                44
+              ],
+              "identifier" : "BackButton",
+              "label" : "Portfolio",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                149,
+                71,
+                103,
+                25
+              ],
+              "identifier" : "",
+              "label" : "Buy Rupee",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                152,
+                271,
+                54
+              ],
+              "identifier" : "buy_price_text",
+              "label" : "1 RUP = $1.25",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                214,
+                198,
+                101
+              ],
+              "identifier" : "buy_cash_text",
+              "label" : "Available $2,500.00",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                347,
+                268,
+                44
+              ],
+              "identifier" : "",
+              "label" : "AMOUNT (USD)",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                19,
+                406,
+                363,
+                120
+              ],
+              "identifier" : "buy_amount_input",
+              "label" : "",
+              "type" : "textField",
+              "value" : "50"
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                559,
+                303,
+                54
+              ],
+              "identifier" : "buy_estimate_text",
+              "label" : "You get 40 RUP",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                0,
+                566,
+                402,
+                308
+              ],
+              "identifier" : "inputView",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                621,
+                189,
+                50
+              ],
+              "identifier" : "buy_fee_text",
+              "label" : "Fee $0.99",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                704,
+                362,
+                82
+              ],
+              "identifier" : "buy_review_button",
+              "label" : "Review order",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : false,
+              "frame" : [
+                325,
+                805,
+                68,
+                68
+              ],
+              "identifier" : "dictation",
+              "label" : "Dictate",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                325,
+                805,
+                0,
+                0
+              ],
+              "identifier" : "",
+              "label" : "",
+              "type" : "staticText",
+              "value" : ""
+            }
+          ]
+        }
+      },
+      "findings" : [
+        {
+          "app" : "hyrule",
+          "checkpoint" : "buy_rup_valid_50",
+          "expected" : "You get 40 RUP",
+          "hyrule" : "<absent>",
+          "id" : "buy_estimate_text",
+          "kind" : "SPEC_VIOLATION",
+          "lorule" : "You get 40 RUP"
+        },
+        {
+          "app" : "hyrule",
+          "checkpoint" : "buy_rup_valid_50",
+          "expected" : "Fee $0.99",
+          "hyrule" : "<absent>",
+          "id" : "buy_fee_text",
+          "kind" : "SPEC_VIOLATION",
+          "lorule" : "Fee $0.99"
+        },
+        {
+          "app" : "hyrule",
+          "checkpoint" : "buy_rup_valid_50",
+          "expected" : "Review order",
+          "hyrule" : "<absent>",
+          "id" : "buy_review_button",
+          "kind" : "SPEC_VIOLATION",
+          "lorule" : "Review order"
+        },
+        {
+          "checkpoint" : "buy_rup_valid_50",
+          "hyrule" : "<absent>",
+          "id" : "buy_amount_input",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "<input>"
+        },
+        {
+          "checkpoint" : "buy_rup_valid_50",
+          "hyrule" : "<absent>",
+          "id" : "buy_cash_text",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "Available $2,500.00"
+        },
+        {
+          "checkpoint" : "buy_rup_valid_50",
+          "hyrule" : "<absent>",
+          "id" : "buy_estimate_text",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "You get 40 RUP"
+        },
+        {
+          "checkpoint" : "buy_rup_valid_50",
+          "hyrule" : "<absent>",
+          "id" : "buy_fee_text",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "Fee $0.99"
+        },
+        {
+          "checkpoint" : "buy_rup_valid_50",
+          "hyrule" : "<absent>",
+          "id" : "buy_price_text",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "1 RUP = $1.25"
+        },
+        {
+          "checkpoint" : "buy_rup_valid_50",
+          "hyrule" : "<absent>",
+          "id" : "buy_review_button",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "Review order"
+        },
+        {
+          "checkpoint" : "buy_rup_valid_50",
+          "hyrule" : "Demo: link@hyrule.test \/ triforce",
+          "id" : "login_demo_hint",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "<absent>"
+        },
+        {
+          "checkpoint" : "buy_rup_valid_50",
+          "hyrule" : "<input>",
+          "id" : "login_email_input",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "<absent>"
+        },
+        {
+          "checkpoint" : "buy_rup_valid_50",
+          "hyrule" : "Enter your email and password.",
+          "id" : "login_error_text",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "<absent>"
+        },
+        {
+          "checkpoint" : "buy_rup_valid_50",
+          "hyrule" : "<input>",
+          "id" : "login_password_input",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "<absent>"
+        },
+        {
+          "checkpoint" : "buy_rup_valid_50",
+          "hyrule" : "Sign in",
+          "id" : "login_submit_button",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "<absent>"
+        }
+      ],
+      "hyrule" : {
+        "app_title" : "Hyrule Wallet",
+        "login_demo_hint" : "Demo: link@hyrule.test \/ triforce",
+        "login_email_input" : "<input>",
+        "login_error_text" : "Enter your email and password.",
+        "login_password_input" : "<input>",
+        "login_submit_button" : "Sign in"
+      },
+      "lorule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_estimate_text" : "You get 40 RUP",
+        "buy_fee_text" : "Fee $0.99",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order"
+      },
+      "name" : "buy_rup_valid_50"
+    },
+    {
+      "a11y" : {
+        "hyrule" : {
+          "audit" : [
+            {
+              "auditType" : "sufficientElementDescription",
+              "detail" : "This TUIPredictionViewCell is missing useful accessibility information.",
+              "elementIdentifier" : "",
+              "elementLabel" : "",
+              "elementType" : "other",
+              "summary" : "Element has no description"
+            },
+            {
+              "auditType" : "sufficientElementDescription",
+              "detail" : "This TUIPredictionViewCell is missing useful accessibility information.",
+              "elementIdentifier" : "",
+              "elementLabel" : "",
+              "elementType" : "other",
+              "summary" : "Element has no description"
+            },
+            {
+              "auditType" : "sufficientElementDescription",
+              "detail" : "This TUIPredictionViewCell is missing useful accessibility information.",
+              "elementIdentifier" : "",
+              "elementLabel" : "",
+              "elementType" : "other",
+              "summary" : "Element has no description"
+            }
+          ],
+          "elements" : [
+            {
+              "enabled" : true,
+              "frame" : [
+                140,
+                -372,
+                120,
+                187
+              ],
+              "identifier" : "",
+              "label" : "▲",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                140,
+                -372,
+                120,
+                187
+              ],
+              "identifier" : "",
+              "label" : "▲",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                -178,
+                362,
+                435
+              ],
+              "identifier" : "app_title",
+              "label" : "Hyrule Wallet",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                -178,
+                362,
+                435
+              ],
+              "identifier" : "",
+              "label" : "Hyrule Wallet",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                262,
+                362,
+                192
+              ],
+              "identifier" : "login_demo_hint",
+              "label" : "Demo: link@hyrule.test \/ triforce",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                262,
+                362,
+                192
+              ],
+              "identifier" : "",
+              "label" : "Demo: link@hyrule.test \/ triforce",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                21,
+                495,
+                360,
+                96
+              ],
+              "identifier" : "login_email_input",
+              "label" : "",
+              "type" : "textField",
+              "value" : "link@hyrule.test"
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                0,
+                539,
+                402,
+                335
+              ],
+              "identifier" : "inputView",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                0,
+                539,
+                402,
+                44
+              ],
+              "identifier" : "SystemInputAssistantView",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                0,
+                539,
+                402,
+                44
+              ],
+              "identifier" : "CenterPageView",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                21,
+                610,
+                360,
+                96
+              ],
+              "identifier" : "login_password_input",
+              "label" : "",
+              "type" : "secureTextField",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                723,
+                362,
+                128
+              ],
+              "identifier" : "login_error_text",
+              "label" : "Enter your email and password.",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                723,
+                362,
+                128
+              ],
+              "identifier" : "",
+              "label" : "Enter your email and password.",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                8,
+                805,
+                68,
+                68
+              ],
+              "identifier" : "",
+              "label" : "Emoji",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                8,
+                805,
+                0,
+                0
+              ],
+              "identifier" : "",
+              "label" : "",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                325,
+                805,
+                68,
+                68
+              ],
+              "identifier" : "dictation",
+              "label" : "Dictate",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                325,
+                805,
+                0,
+                0
+              ],
+              "identifier" : "",
+              "label" : "",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                325,
+                805,
+                68,
+                68
+              ],
+              "identifier" : "dictation",
+              "label" : "Dictate",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                325,
+                805,
+                0,
+                0
+              ],
+              "identifier" : "",
+              "label" : "",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                867,
+                362,
+                96
+              ],
+              "identifier" : "login_submit_button",
+              "label" : "Sign in",
+              "type" : "button",
+              "value" : ""
+            }
+          ]
+        },
+        "lorule" : {
+          "audit" : [
+            {
+              "auditType" : "sufficientElementDescription",
+              "detail" : "The accessibilityLabel of this SwiftUI.AccessibilityNode is not human-readable.",
+              "elementIdentifier" : "review_amount_text",
+              "elementLabel" : "$50.00",
+              "elementType" : "staticText",
+              "summary" : "Label not human-readable"
+            },
+            {
+              "auditType" : "sufficientElementDescription",
+              "detail" : "The accessibilityLabel of this SwiftUI.AccessibilityNode is not human-readable.",
+              "elementIdentifier" : "review_fee_text",
+              "elementLabel" : "$0.99",
+              "elementType" : "staticText",
+              "summary" : "Label not human-readable"
+            },
+            {
+              "auditType" : "sufficientElementDescription",
+              "detail" : "The accessibilityLabel of this SwiftUI.AccessibilityNode is not human-readable.",
+              "elementIdentifier" : "review_total_text",
+              "elementLabel" : "$50.99",
+              "elementType" : "staticText",
+              "summary" : "Label not human-readable"
+            }
+          ],
+          "elements" : [
+            {
+              "enabled" : true,
+              "frame" : [
+                16,
+                62,
+                44,
+                44
+              ],
+              "identifier" : "BackButton",
+              "label" : "Buy Rupee",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                138,
+                71,
+                125,
+                25
+              ],
+              "identifier" : "",
+              "label" : "Review order",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                227,
+                152,
+                139,
+                107
+              ],
+              "identifier" : "review_asset_text",
+              "label" : "Rupee (RUP)",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                180,
+                102,
+                50
+              ],
+              "identifier" : "",
+              "label" : "Asset",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                212,
+                307,
+                153,
+                54
+              ],
+              "identifier" : "review_amount_text",
+              "label" : "$50.00",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                309,
+                143,
+                50
+              ],
+              "identifier" : "",
+              "label" : "Amount",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                240,
+                409,
+                126,
+                54
+              ],
+              "identifier" : "review_fee_text",
+              "label" : "$0.99",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                411,
+                66,
+                50
+              ],
+              "identifier" : "",
+              "label" : "Fee",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                212,
+                511,
+                153,
+                54
+              ],
+              "identifier" : "review_total_text",
+              "label" : "$50.99",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                513,
+                85,
+                50
+              ],
+              "identifier" : "",
+              "label" : "Total",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                210,
+                613,
+                155,
+                54
+              ],
+              "identifier" : "review_qty_text",
+              "label" : "40 RUP",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                615,
+                135,
+                50
+              ],
+              "identifier" : "",
+              "label" : "You get",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                699,
+                362,
+                135
+              ],
+              "identifier" : "review_confirm_button",
+              "label" : "Confirm purchase",
+              "type" : "button",
+              "value" : ""
+            }
+          ]
+        }
+      },
+      "findings" : [
+        {
+          "app" : "hyrule",
+          "checkpoint" : "review_rup_50",
+          "expected" : "$50.00",
+          "hyrule" : "<absent>",
+          "id" : "review_amount_text",
+          "kind" : "SPEC_VIOLATION",
+          "lorule" : "$50.00"
+        },
+        {
+          "app" : "hyrule",
+          "checkpoint" : "review_rup_50",
+          "expected" : "Rupee (RUP)",
+          "hyrule" : "<absent>",
+          "id" : "review_asset_text",
+          "kind" : "SPEC_VIOLATION",
+          "lorule" : "Rupee (RUP)"
+        },
+        {
+          "app" : "hyrule",
+          "checkpoint" : "review_rup_50",
+          "expected" : "Confirm purchase",
+          "hyrule" : "<absent>",
+          "id" : "review_confirm_button",
+          "kind" : "SPEC_VIOLATION",
+          "lorule" : "Confirm purchase"
+        },
+        {
+          "app" : "hyrule",
+          "checkpoint" : "review_rup_50",
+          "expected" : "$0.99",
+          "hyrule" : "<absent>",
+          "id" : "review_fee_text",
+          "kind" : "SPEC_VIOLATION",
+          "lorule" : "$0.99"
+        },
+        {
+          "app" : "hyrule",
+          "checkpoint" : "review_rup_50",
+          "expected" : "40 RUP",
+          "hyrule" : "<absent>",
+          "id" : "review_qty_text",
+          "kind" : "SPEC_VIOLATION",
+          "lorule" : "40 RUP"
+        },
+        {
+          "app" : "hyrule",
+          "checkpoint" : "review_rup_50",
+          "expected" : "$50.99",
+          "hyrule" : "<absent>",
+          "id" : "review_total_text",
+          "kind" : "SPEC_VIOLATION",
+          "lorule" : "$50.99"
+        },
+        {
+          "checkpoint" : "review_rup_50",
+          "hyrule" : "Demo: link@hyrule.test \/ triforce",
+          "id" : "login_demo_hint",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "<absent>"
+        },
+        {
+          "checkpoint" : "review_rup_50",
+          "hyrule" : "<input>",
+          "id" : "login_email_input",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "<absent>"
+        },
+        {
+          "checkpoint" : "review_rup_50",
+          "hyrule" : "Enter your email and password.",
+          "id" : "login_error_text",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "<absent>"
+        },
+        {
+          "checkpoint" : "review_rup_50",
+          "hyrule" : "<input>",
+          "id" : "login_password_input",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "<absent>"
+        },
+        {
+          "checkpoint" : "review_rup_50",
+          "hyrule" : "Sign in",
+          "id" : "login_submit_button",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "<absent>"
+        },
+        {
+          "checkpoint" : "review_rup_50",
+          "hyrule" : "<absent>",
+          "id" : "review_amount_text",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "$50.00"
+        },
+        {
+          "checkpoint" : "review_rup_50",
+          "hyrule" : "<absent>",
+          "id" : "review_asset_text",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "Rupee (RUP)"
+        },
+        {
+          "checkpoint" : "review_rup_50",
+          "hyrule" : "<absent>",
+          "id" : "review_confirm_button",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "Confirm purchase"
+        },
+        {
+          "checkpoint" : "review_rup_50",
+          "hyrule" : "<absent>",
+          "id" : "review_fee_text",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "$0.99"
+        },
+        {
+          "checkpoint" : "review_rup_50",
+          "hyrule" : "<absent>",
+          "id" : "review_qty_text",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "40 RUP"
+        },
+        {
+          "checkpoint" : "review_rup_50",
+          "hyrule" : "<absent>",
+          "id" : "review_total_text",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "$50.99"
+        }
+      ],
+      "hyrule" : {
+        "app_title" : "Hyrule Wallet",
+        "login_demo_hint" : "Demo: link@hyrule.test \/ triforce",
+        "login_email_input" : "<input>",
+        "login_error_text" : "Enter your email and password.",
+        "login_password_input" : "<input>",
+        "login_submit_button" : "Sign in"
+      },
+      "lorule" : {
+        "review_amount_text" : "$50.00",
+        "review_asset_text" : "Rupee (RUP)",
+        "review_confirm_button" : "Confirm purchase",
+        "review_fee_text" : "$0.99",
+        "review_qty_text" : "40 RUP",
+        "review_total_text" : "$50.99"
+      },
+      "name" : "review_rup_50"
+    },
+    {
+      "a11y" : {
+        "hyrule" : {
+          "audit" : [
+            {
+              "auditType" : "sufficientElementDescription",
+              "detail" : "This TUIPredictionViewCell is missing useful accessibility information.",
+              "elementIdentifier" : "",
+              "elementLabel" : "",
+              "elementType" : "other",
+              "summary" : "Element has no description"
+            },
+            {
+              "auditType" : "sufficientElementDescription",
+              "detail" : "This TUIPredictionViewCell is missing useful accessibility information.",
+              "elementIdentifier" : "",
+              "elementLabel" : "",
+              "elementType" : "other",
+              "summary" : "Element has no description"
+            },
+            {
+              "auditType" : "sufficientElementDescription",
+              "detail" : "This TUIPredictionViewCell is missing useful accessibility information.",
+              "elementIdentifier" : "",
+              "elementLabel" : "",
+              "elementType" : "other",
+              "summary" : "Element has no description"
+            }
+          ],
+          "elements" : [
+            {
+              "enabled" : true,
+              "frame" : [
+                140,
+                -372,
+                120,
+                187
+              ],
+              "identifier" : "",
+              "label" : "▲",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                140,
+                -372,
+                120,
+                187
+              ],
+              "identifier" : "",
+              "label" : "▲",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                -178,
+                362,
+                435
+              ],
+              "identifier" : "app_title",
+              "label" : "Hyrule Wallet",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                -178,
+                362,
+                435
+              ],
+              "identifier" : "",
+              "label" : "Hyrule Wallet",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                262,
+                362,
+                192
+              ],
+              "identifier" : "login_demo_hint",
+              "label" : "Demo: link@hyrule.test \/ triforce",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                262,
+                362,
+                192
+              ],
+              "identifier" : "",
+              "label" : "Demo: link@hyrule.test \/ triforce",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                21,
+                495,
+                360,
+                96
+              ],
+              "identifier" : "login_email_input",
+              "label" : "",
+              "type" : "textField",
+              "value" : "link@hyrule.test"
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                0,
+                539,
+                402,
+                335
+              ],
+              "identifier" : "inputView",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                0,
+                539,
+                402,
+                44
+              ],
+              "identifier" : "SystemInputAssistantView",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                0,
+                539,
+                402,
+                44
+              ],
+              "identifier" : "CenterPageView",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                21,
+                610,
+                360,
+                96
+              ],
+              "identifier" : "login_password_input",
+              "label" : "",
+              "type" : "secureTextField",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                723,
+                362,
+                128
+              ],
+              "identifier" : "login_error_text",
+              "label" : "Enter your email and password.",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                723,
+                362,
+                128
+              ],
+              "identifier" : "",
+              "label" : "Enter your email and password.",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                8,
+                805,
+                68,
+                68
+              ],
+              "identifier" : "",
+              "label" : "Emoji",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                8,
+                805,
+                0,
+                0
+              ],
+              "identifier" : "",
+              "label" : "",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                325,
+                805,
+                68,
+                68
+              ],
+              "identifier" : "dictation",
+              "label" : "Dictate",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                325,
+                805,
+                0,
+                0
+              ],
+              "identifier" : "",
+              "label" : "",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                325,
+                805,
+                68,
+                68
+              ],
+              "identifier" : "dictation",
+              "label" : "Dictate",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                325,
+                805,
+                0,
+                0
+              ],
+              "identifier" : "",
+              "label" : "",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                867,
+                362,
+                96
+              ],
+              "identifier" : "login_submit_button",
+              "label" : "Sign in",
+              "type" : "button",
+              "value" : ""
+            }
+          ]
+        },
+        "lorule" : {
+          "audit" : [
+            {
+              "auditType" : "contrast",
+              "detail" : "Contrast failed for SwiftUI.AccessibilityNode",
+              "elementIdentifier" : "",
+              "elementLabel" : "✦",
+              "elementType" : "staticText",
+              "summary" : "Contrast failed"
+            }
+          ],
+          "elements" : [
+            {
+              "enabled" : true,
+              "frame" : [
+                138,
+                71,
+                125,
+                25
+              ],
+              "identifier" : "",
+              "label" : "Review order",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                151,
+                168,
+                98,
+                148
+              ],
+              "identifier" : "",
+              "label" : "✦",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                324,
+                329,
+                175
+              ],
+              "identifier" : "order_success_text",
+              "label" : "Purchase complete",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                100,
+                507,
+                201,
+                50
+              ],
+              "identifier" : "order_id_text",
+              "label" : "ORD-0001",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                606,
+                362,
+                82
+              ],
+              "identifier" : "order_done_button",
+              "label" : "Done",
+              "type" : "button",
+              "value" : ""
+            }
+          ]
+        }
+      },
+      "findings" : [
+        {
+          "app" : "hyrule",
+          "checkpoint" : "order_complete",
+          "expected" : "Done",
+          "hyrule" : "<absent>",
+          "id" : "order_done_button",
+          "kind" : "SPEC_VIOLATION",
+          "lorule" : "Done"
+        },
+        {
+          "app" : "hyrule",
+          "checkpoint" : "order_complete",
+          "expected" : "ORD-0001",
+          "hyrule" : "<absent>",
+          "id" : "order_id_text",
+          "kind" : "SPEC_VIOLATION",
+          "lorule" : "ORD-0001"
+        },
+        {
+          "app" : "hyrule",
+          "checkpoint" : "order_complete",
+          "expected" : "Purchase complete",
+          "hyrule" : "<absent>",
+          "id" : "order_success_text",
+          "kind" : "SPEC_VIOLATION",
+          "lorule" : "Purchase complete"
+        },
+        {
+          "checkpoint" : "order_complete",
+          "hyrule" : "Demo: link@hyrule.test \/ triforce",
+          "id" : "login_demo_hint",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "<absent>"
+        },
+        {
+          "checkpoint" : "order_complete",
+          "hyrule" : "<input>",
+          "id" : "login_email_input",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "<absent>"
+        },
+        {
+          "checkpoint" : "order_complete",
+          "hyrule" : "Enter your email and password.",
+          "id" : "login_error_text",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "<absent>"
+        },
+        {
+          "checkpoint" : "order_complete",
+          "hyrule" : "<input>",
+          "id" : "login_password_input",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "<absent>"
+        },
+        {
+          "checkpoint" : "order_complete",
+          "hyrule" : "Sign in",
+          "id" : "login_submit_button",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "<absent>"
+        },
+        {
+          "checkpoint" : "order_complete",
+          "hyrule" : "<absent>",
+          "id" : "order_done_button",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "Done"
+        },
+        {
+          "checkpoint" : "order_complete",
+          "hyrule" : "<absent>",
+          "id" : "order_id_text",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "ORD-0001"
+        },
+        {
+          "checkpoint" : "order_complete",
+          "hyrule" : "<absent>",
+          "id" : "order_success_text",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "Purchase complete"
+        }
+      ],
+      "hyrule" : {
+        "app_title" : "Hyrule Wallet",
+        "login_demo_hint" : "Demo: link@hyrule.test \/ triforce",
+        "login_email_input" : "<input>",
+        "login_error_text" : "Enter your email and password.",
+        "login_password_input" : "<input>",
+        "login_submit_button" : "Sign in"
+      },
+      "lorule" : {
+        "order_done_button" : "Done",
+        "order_id_text" : "ORD-0001",
+        "order_success_text" : "Purchase complete"
+      },
+      "name" : "order_complete"
+    },
+    {
+      "a11y" : {
+        "hyrule" : {
+          "audit" : [
+            {
+              "auditType" : "sufficientElementDescription",
+              "detail" : "This TUIPredictionViewCell is missing useful accessibility information.",
+              "elementIdentifier" : "",
+              "elementLabel" : "",
+              "elementType" : "other",
+              "summary" : "Element has no description"
+            },
+            {
+              "auditType" : "sufficientElementDescription",
+              "detail" : "This TUIPredictionViewCell is missing useful accessibility information.",
+              "elementIdentifier" : "",
+              "elementLabel" : "",
+              "elementType" : "other",
+              "summary" : "Element has no description"
+            },
+            {
+              "auditType" : "sufficientElementDescription",
+              "detail" : "This TUIPredictionViewCell is missing useful accessibility information.",
+              "elementIdentifier" : "",
+              "elementLabel" : "",
+              "elementType" : "other",
+              "summary" : "Element has no description"
+            }
+          ],
+          "elements" : [
+            {
+              "enabled" : true,
+              "frame" : [
+                140,
+                -372,
+                120,
+                187
+              ],
+              "identifier" : "",
+              "label" : "▲",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                140,
+                -372,
+                120,
+                187
+              ],
+              "identifier" : "",
+              "label" : "▲",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                -178,
+                362,
+                435
+              ],
+              "identifier" : "app_title",
+              "label" : "Hyrule Wallet",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                -178,
+                362,
+                435
+              ],
+              "identifier" : "",
+              "label" : "Hyrule Wallet",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                262,
+                362,
+                192
+              ],
+              "identifier" : "login_demo_hint",
+              "label" : "Demo: link@hyrule.test \/ triforce",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                262,
+                362,
+                192
+              ],
+              "identifier" : "",
+              "label" : "Demo: link@hyrule.test \/ triforce",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                21,
+                495,
+                360,
+                96
+              ],
+              "identifier" : "login_email_input",
+              "label" : "",
+              "type" : "textField",
+              "value" : "link@hyrule.test"
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                0,
+                539,
+                402,
+                335
+              ],
+              "identifier" : "inputView",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                0,
+                539,
+                402,
+                44
+              ],
+              "identifier" : "SystemInputAssistantView",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                0,
+                539,
+                402,
+                44
+              ],
+              "identifier" : "CenterPageView",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                21,
+                610,
+                360,
+                96
+              ],
+              "identifier" : "login_password_input",
+              "label" : "",
+              "type" : "secureTextField",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                723,
+                362,
+                128
+              ],
+              "identifier" : "login_error_text",
+              "label" : "Enter your email and password.",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                723,
+                362,
+                128
+              ],
+              "identifier" : "",
+              "label" : "Enter your email and password.",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                8,
+                805,
+                68,
+                68
+              ],
+              "identifier" : "",
+              "label" : "Emoji",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                8,
+                805,
+                0,
+                0
+              ],
+              "identifier" : "",
+              "label" : "",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                325,
+                805,
+                68,
+                68
+              ],
+              "identifier" : "dictation",
+              "label" : "Dictate",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                325,
+                805,
+                0,
+                0
+              ],
+              "identifier" : "",
+              "label" : "",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                325,
+                805,
+                68,
+                68
+              ],
+              "identifier" : "dictation",
+              "label" : "Dictate",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                325,
+                805,
+                0,
+                0
+              ],
+              "identifier" : "",
+              "label" : "",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                867,
+                362,
+                96
+              ],
+              "identifier" : "login_submit_button",
+              "label" : "Sign in",
+              "type" : "button",
+              "value" : ""
+            }
+          ]
+        },
+        "lorule" : {
+          "audit" : [
+            {
+              "auditType" : "sufficientElementDescription",
+              "detail" : "The accessibilityLabel of this SwiftUI.AccessibilityNode is not human-readable.",
+              "elementIdentifier" : "portfolio_total_text",
+              "elementLabel" : "$3,111.06",
+              "elementType" : "staticText",
+              "summary" : "Label not human-readable"
+            },
+            {
+              "auditType" : "sufficientElementDescription",
+              "detail" : "The accessibilityLabel of this SwiftUI.AccessibilityNode is not human-readable.",
+              "elementIdentifier" : "asset_value_RUP",
+              "elementLabel" : "$200.00",
+              "elementType" : "staticText",
+              "summary" : "Label not human-readable"
+            }
+          ],
+          "elements" : [
+            {
+              "enabled" : true,
+              "frame" : [
+                160,
+                71,
+                81,
+                25
+              ],
+              "identifier" : "",
+              "label" : "Portfolio",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                152,
+                285,
+                44
+              ],
+              "identifier" : "",
+              "label" : "TOTAL BALANCE",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                204,
+                299,
+                228
+              ],
+              "identifier" : "portfolio_total_text",
+              "label" : "$3,111.06",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                440,
+                294,
+                50
+              ],
+              "identifier" : "portfolio_cash_text",
+              "label" : "Cash $2,449.01",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                20,
+                523,
+                137,
+                44
+              ],
+              "identifier" : "",
+              "label" : "ASSETS",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                19,
+                582,
+                362,
+                243
+              ],
+              "identifier" : "asset_row_RUP",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                599,
+                80,
+                107
+              ],
+              "identifier" : "",
+              "label" : "Rupee",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                283,
+                642,
+                82,
+                123
+              ],
+              "identifier" : "asset_buy_RUP",
+              "label" : "Buy Rupee",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                153,
+                650,
+                118,
+                107
+              ],
+              "identifier" : "asset_value_RUP",
+              "label" : "$200.00",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                708,
+                80,
+                101
+              ],
+              "identifier" : "asset_qty_RUP",
+              "label" : "160 RUP",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                19,
+                841,
+                362,
+                297
+              ],
+              "identifier" : "asset_row_KOR",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                858,
+                104,
+                161
+              ],
+              "identifier" : "",
+              "label" : "Korok Seed",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                283,
+                928,
+                82,
+                123
+              ],
+              "identifier" : "asset_buy_KOR",
+              "label" : "Buy Korok Seed",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                179,
+                936,
+                92,
+                107
+              ],
+              "identifier" : "asset_value_KOR",
+              "label" : "$40.80",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                1021,
+                81,
+                101
+              ],
+              "identifier" : "asset_qty_KOR",
+              "label" : "12 KOR",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                19,
+                1154,
+                362,
+                350
+              ],
+              "identifier" : "asset_row_TRI",
+              "label" : "",
+              "type" : "other",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                1170,
+                93,
+                215
+              ],
+              "identifier" : "",
+              "label" : "Triforce Shard",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                283,
+                1268,
+                82,
+                123
+              ],
+              "identifier" : "asset_buy_TRI",
+              "label" : "Buy Triforce Shard",
+              "type" : "button",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                171,
+                1275,
+                100,
+                107
+              ],
+              "identifier" : "asset_value_TRI",
+              "label" : "$421.25",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                36,
+                1387,
+                69,
+                101
+              ],
+              "identifier" : "asset_qty_TRI",
+              "label" : "0.5 TRI",
+              "type" : "staticText",
+              "value" : ""
+            },
+            {
+              "enabled" : true,
+              "frame" : [
+                19,
+                1520,
+                363,
+                83
+              ],
+              "identifier" : "sign_out_button",
+              "label" : "Sign out",
+              "type" : "button",
+              "value" : ""
+            }
+          ]
+        }
+      },
+      "findings" : [
+        {
+          "app" : "hyrule",
+          "checkpoint" : "portfolio_after_buy",
+          "expected" : "Buy Korok Seed",
+          "hyrule" : "<absent>",
+          "id" : "asset_buy_KOR",
+          "kind" : "SPEC_VIOLATION",
+          "lorule" : "Buy Korok Seed"
+        },
+        {
+          "app" : "hyrule",
+          "checkpoint" : "portfolio_after_buy",
+          "expected" : "Buy Rupee",
+          "hyrule" : "<absent>",
+          "id" : "asset_buy_RUP",
+          "kind" : "SPEC_VIOLATION",
+          "lorule" : "Buy Rupee"
+        },
+        {
+          "app" : "hyrule",
+          "checkpoint" : "portfolio_after_buy",
+          "expected" : "Buy Triforce Shard",
+          "hyrule" : "<absent>",
+          "id" : "asset_buy_TRI",
+          "kind" : "SPEC_VIOLATION",
+          "lorule" : "Buy Triforce Shard"
+        },
+        {
+          "app" : "hyrule",
+          "checkpoint" : "portfolio_after_buy",
+          "expected" : "12 KOR",
+          "hyrule" : "<absent>",
+          "id" : "asset_qty_KOR",
+          "kind" : "SPEC_VIOLATION",
+          "lorule" : "12 KOR"
+        },
+        {
+          "app" : "hyrule",
+          "checkpoint" : "portfolio_after_buy",
+          "expected" : "160 RUP",
+          "hyrule" : "<absent>",
+          "id" : "asset_qty_RUP",
+          "kind" : "SPEC_VIOLATION",
+          "lorule" : "160 RUP"
+        },
+        {
+          "app" : "hyrule",
+          "checkpoint" : "portfolio_after_buy",
+          "expected" : "0.5 TRI",
+          "hyrule" : "<absent>",
+          "id" : "asset_qty_TRI",
+          "kind" : "SPEC_VIOLATION",
+          "lorule" : "0.5 TRI"
+        },
+        {
+          "app" : "hyrule",
+          "checkpoint" : "portfolio_after_buy",
+          "expected" : "$200.00",
+          "hyrule" : "<absent>",
+          "id" : "asset_value_RUP",
+          "kind" : "SPEC_VIOLATION",
+          "lorule" : "$200.00"
+        },
+        {
+          "app" : "hyrule",
+          "checkpoint" : "portfolio_after_buy",
+          "expected" : "Cash $2,449.01",
+          "hyrule" : "<absent>",
+          "id" : "portfolio_cash_text",
+          "kind" : "SPEC_VIOLATION",
+          "lorule" : "Cash $2,449.01"
+        },
+        {
+          "app" : "hyrule",
+          "checkpoint" : "portfolio_after_buy",
+          "expected" : "$3,111.06",
+          "hyrule" : "<absent>",
+          "id" : "portfolio_total_text",
+          "kind" : "SPEC_VIOLATION",
+          "lorule" : "$3,111.06"
+        },
+        {
+          "checkpoint" : "portfolio_after_buy",
+          "hyrule" : "<absent>",
+          "id" : "asset_buy_KOR",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "Buy Korok Seed"
+        },
+        {
+          "checkpoint" : "portfolio_after_buy",
+          "hyrule" : "<absent>",
+          "id" : "asset_buy_RUP",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "Buy Rupee"
+        },
+        {
+          "checkpoint" : "portfolio_after_buy",
+          "hyrule" : "<absent>",
+          "id" : "asset_buy_TRI",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "Buy Triforce Shard"
+        },
+        {
+          "checkpoint" : "portfolio_after_buy",
+          "hyrule" : "<absent>",
+          "id" : "asset_qty_KOR",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "12 KOR"
+        },
+        {
+          "checkpoint" : "portfolio_after_buy",
+          "hyrule" : "<absent>",
+          "id" : "asset_qty_RUP",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "160 RUP"
+        },
+        {
+          "checkpoint" : "portfolio_after_buy",
+          "hyrule" : "<absent>",
+          "id" : "asset_qty_TRI",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "0.5 TRI"
+        },
+        {
+          "checkpoint" : "portfolio_after_buy",
+          "hyrule" : "<absent>",
+          "id" : "asset_row_KOR",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "<present>"
+        },
+        {
+          "checkpoint" : "portfolio_after_buy",
+          "hyrule" : "<absent>",
+          "id" : "asset_row_RUP",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "<present>"
+        },
+        {
+          "checkpoint" : "portfolio_after_buy",
+          "hyrule" : "<absent>",
+          "id" : "asset_row_TRI",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "<present>"
+        },
+        {
+          "checkpoint" : "portfolio_after_buy",
+          "hyrule" : "<absent>",
+          "id" : "asset_value_KOR",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "$40.80"
+        },
+        {
+          "checkpoint" : "portfolio_after_buy",
+          "hyrule" : "<absent>",
+          "id" : "asset_value_RUP",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "$200.00"
+        },
+        {
+          "checkpoint" : "portfolio_after_buy",
+          "hyrule" : "<absent>",
+          "id" : "asset_value_TRI",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "$421.25"
+        },
+        {
+          "checkpoint" : "portfolio_after_buy",
+          "hyrule" : "Demo: link@hyrule.test \/ triforce",
+          "id" : "login_demo_hint",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "<absent>"
+        },
+        {
+          "checkpoint" : "portfolio_after_buy",
+          "hyrule" : "<input>",
+          "id" : "login_email_input",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "<absent>"
+        },
+        {
+          "checkpoint" : "portfolio_after_buy",
+          "hyrule" : "Enter your email and password.",
+          "id" : "login_error_text",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "<absent>"
+        },
+        {
+          "checkpoint" : "portfolio_after_buy",
+          "hyrule" : "<input>",
+          "id" : "login_password_input",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "<absent>"
+        },
+        {
+          "checkpoint" : "portfolio_after_buy",
+          "hyrule" : "Sign in",
+          "id" : "login_submit_button",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "<absent>"
+        },
+        {
+          "checkpoint" : "portfolio_after_buy",
+          "hyrule" : "<absent>",
+          "id" : "portfolio_cash_text",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "Cash $2,449.01"
+        },
+        {
+          "checkpoint" : "portfolio_after_buy",
+          "hyrule" : "<absent>",
+          "id" : "portfolio_total_text",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "$3,111.06"
+        },
+        {
+          "checkpoint" : "portfolio_after_buy",
+          "hyrule" : "<absent>",
+          "id" : "sign_out_button",
+          "kind" : "PARITY_DIFF",
+          "lorule" : "Sign out"
+        }
+      ],
+      "hyrule" : {
+        "app_title" : "Hyrule Wallet",
+        "login_demo_hint" : "Demo: link@hyrule.test \/ triforce",
+        "login_email_input" : "<input>",
+        "login_error_text" : "Enter your email and password.",
+        "login_password_input" : "<input>",
+        "login_submit_button" : "Sign in"
+      },
+      "lorule" : {
+        "asset_buy_KOR" : "Buy Korok Seed",
+        "asset_buy_RUP" : "Buy Rupee",
+        "asset_buy_TRI" : "Buy Triforce Shard",
+        "asset_qty_KOR" : "12 KOR",
+        "asset_qty_RUP" : "160 RUP",
+        "asset_qty_TRI" : "0.5 TRI",
+        "asset_row_KOR" : "<present>",
+        "asset_row_RUP" : "<present>",
+        "asset_row_TRI" : "<present>",
+        "asset_value_KOR" : "$40.80",
+        "asset_value_RUP" : "$200.00",
+        "asset_value_TRI" : "$421.25",
+        "portfolio_cash_text" : "Cash $2,449.01",
+        "portfolio_total_text" : "$3,111.06",
+        "sign_out_button" : "Sign out"
+      },
+      "name" : "portfolio_after_buy"
+    }
+  ],
+  "device" : "iPhone 17 Pro \/ iOS 26.5",
+  "generatedAt" : "2026-12-05T17:22:38Z",
+  "interruptions" : {
+    "hyrule" : [
+      "Scrolled down to reach login_submit_button",
+      "Scrolled down to reach login_password_input",
+      "Scrolled down to reach login_password_input",
+      "Scrolled down to reach login_password_input",
+      "Scrolled down to reach login_password_input",
+      "Scrolled down to reach login_password_input",
+      "Scrolled down to reach login_password_input",
+      "Scrolled down to reach login_password_input",
+      "Scrolled down to reach login_password_input",
+      "Unreachable: login_password_input stayed covered after 8 scroll attempt(s) with the keyboard open",
+      "Scrolled down to reach login_password_input",
+      "Scrolled down to reach login_password_input",
+      "Scrolled down to reach login_password_input",
+      "Scrolled down to reach login_password_input",
+      "Scrolled down to reach login_password_input",
+      "Scrolled down to reach login_password_input",
+      "Scrolled down to reach login_password_input",
+      "Scrolled down to reach login_password_input",
+      "Unreachable: login_password_input stayed covered after 8 scroll attempt(s) with the keyboard open",
+      "Unreachable: asset_buy_RUP not found",
+      "Unreachable: buy_amount_input not found",
+      "Unreachable: buy_amount_input not found",
+      "Unreachable: buy_amount_input not found",
+      "Unreachable: buy_amount_input not found",
+      "Unreachable: buy_review_button not found",
+      "Unreachable: review_confirm_button not found",
+      "Unreachable: order_done_button not found"
+    ],
+    "lorule" : [
+      "Scrolled down to reach login_submit_button",
+      "Scrolled down to reach login_password_input",
+      "Scrolled down to reach login_password_input",
+      "Dismissed \"Save Password?\" via \"Not Now\"",
+      "Scrolled down to reach buy_review_button"
+    ]
+  },
+  "launchArguments" : [
+    "-UIPreferredContentSizeCategoryName",
+    "UICTContentSizeCategoryAccessibilityXXXL"
+  ],
+  "suite" : "Mirror of Twilight",
+  "summary" : {
+    "checkpoints" : 11,
+    "parityDiffs" : 110,
+    "specViolations" : 44
+  },
+  "variant" : "largest-text"
+}

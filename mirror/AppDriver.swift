@@ -56,7 +56,7 @@ struct AppDriver {
     }
 
     @discardableResult
-    func tap(_ id: String, file: StaticString = #filePath, line: UInt = #line) -> Bool {
+    func tap(_ id: String, at point: CGVector? = nil, file: StaticString = #filePath, line: UInt = #line) -> Bool {
         let el = element(id)
         guard el.waitForExistence(timeout: 10) else {
             interruptions.record("Unreachable: \(id) not found")
@@ -81,7 +81,7 @@ struct AppDriver {
             if strict { XCTFail("[\(name)] \(id) exists but stays covered", file: file, line: line) }
             return false
         }
-        el.tap()
+        if let point { el.coordinate(withNormalizedOffset: point).tap() } else { el.tap() }
         return true
     }
 
@@ -106,14 +106,27 @@ struct AppDriver {
         return false
     }
 
-    /// Replaces a field's contents. Deletes as many characters as the field holds (secure fields report
-    /// one bullet per character; empty fields report their placeholder, which is harmless to over-delete).
+    /// Replaces a field's contents, then checks the field holds exactly `text`, retrying up to 3 times.
+    /// Deletes as many characters as the field holds (secure fields report one bullet per character; empty
+    /// fields report their placeholder, which is harmless to over-delete). Taps the trailing edge so the
+    /// caret lands after the text: a center tap can land mid-text when it overflows the field, and the
+    /// deletes then miss (H-08). Retries also cover keystrokes XCUITest occasionally drops (H-09).
     func type(_ id: String, _ text: String, file: StaticString = #filePath, line: UInt = #line) {
-        guard tap(id, file: file, line: line) else { return }
         let el = element(id)
-        let current = (el.value as? String) ?? ""
-        let delete = String(repeating: XCUIKeyboardKey.delete.rawValue, count: current.count + 2)
-        el.typeText(delete + text)
+        for attempt in 1...3 {
+            guard tap(id, at: CGVector(dx: 0.92, dy: 0.5), file: file, line: line) else { return }
+            let current = (el.value as? String) ?? ""
+            let delete = String(repeating: XCUIKeyboardKey.delete.rawValue, count: current.count + 2)
+            el.typeText(delete + text)
+            let secure = el.elementType == .secureTextField
+            let held = (el.value as? String) ?? ""
+            if secure ? held == String(repeating: "•", count: text.count) : held == text { return }
+            // Secure fields are logged by length only.
+            interruptions.record("Retyped \(id) (attempt \(attempt)): field held "
+                                 + (secure ? "\(held.count) characters, expected \(text.count)" : "\"\(held)\""))
+        }
+        interruptions.record("Unreachable: \(id) never held the typed text after 3 attempts")
+        if strict { XCTFail("[\(name)] \(id) never held the typed text", file: file, line: line) }
     }
 
     /// One accessibility-tree fetch, then a walk: much faster than querying each ID separately.
