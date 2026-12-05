@@ -1,41 +1,60 @@
 # Bug ledger
 
-Every defect Guardian has found: what caught it, where the evidence is, and where it stands. Update this file in the same commit that finds, fixes or re-classifies a bug.
+Every defect Guardian has found: **which agent found it**, where the evidence is, its Jira issue, and where it stands. Update this file in the same commit that finds, fixes or re-classifies a bug.
 
 **Status:** 🔴 open · ✅ fixed · 🔍 needs verification · ⚪ not a bug / accepted
-**Found by:** *Mirror* = Mirror of Twilight parity suite · *Saria* = accessibility Sage · *Audit* = Apple `performAccessibilityAudit()` · *Manual* = human review
+
+## Agents
+
+| Agent | What it is |
+|---|---|
+| **Mirror of Twilight** | The deterministic parity suite. It drives both apps, checks the spec, and records what it couldn't reach |
+| **Saria · baseline** | The accessibility Sage's deterministic layer: Apple's `performAccessibilityAudit()` plus rule checks |
+| **Saria · AI** | The accessibility Sage's judgment layer: Claude with read-only tools. Its findings need verification before promotion |
+| **Claude Code** | The development assistant building Guardian, reviewing screenshots and evidence by hand during sessions. Not part of Guardian's pipeline |
+| **Owner** | The project owner (human): approves promotions and makes triage calls |
+
+**First found by** = the agent that surfaced it first. **Confirmed by** = agents that independently found or verified it.
+
+### Scoreboard (app bugs, by first finder)
+| Agent | Found | Of which real bugs (✅/🔴) |
+|---|---|---|
+| Saria · baseline | 4 | 2 (B-03, B-08). The other 2 were false positives, triaged ⚪ |
+| Saria · AI | 3 | 1 (B-07). 2 unverified 🔍 |
+| Mirror of Twilight | 2 | 1 (B-05). 1 under investigation 🔍 |
+| Claude Code | 4 | 4 (B-01, B-02, B-04, B-06) |
 
 ## App bugs (Hyrule = React Native, Lorule = SwiftUI)
 
-| ID | Bug | App(s) | Severity | Found by | Status | Evidence / fix |
-|---|---|---|---|---|---|---|
-| B-01 | ▲ logo renders **black**; design is gold | Hyrule | low | Manual (LRL-3) | 🔴 open | [screenshot](evidence/LRL-story-1/hyrule-login-ios26.5.png) |
-| B-02 | Input placeholder gray differs between apps | Both (parity) | low | Manual (LRL-3) | 🔴 open | [Hyrule](evidence/LRL-story-1/hyrule-login-ios26.5.png) vs [Lorule](evidence/LRL-story-1/lorule-login-ios26.5.png) |
-| B-03 | Three buttons all labeled "Buy"; VoiceOver users can't tell which asset they're buying | Both | medium | Saria (LRL-11) | ✅ fixed `549ec01` | Promoted to contract rule `uniqueButtonLabels`; [red](evidence/LRL-11/promotion-red/mirror-report.md) → [green](evidence/LRL-11/promotion-green/mirror-report.md) |
-| B-04 | **Ignores the user's text-size setting** (Dynamic Type): SwiftUI fixed font sizes | Lorule only (**parity regression**) | high | Saria + Audit (LRL-11) | 🔴 open | [LRL-11 write-up](evidence/LRL-11/README.md), [largest-text report](evidence/LRL-11/mirror-report-largest-text.md) |
-| B-05 | At the largest text size, the password field and Sign in are stuck **behind the keyboard**; login is blocked | Hyrule | critical | Mirror driver + Saria (LRL-11) | 🔴 open | [screenshot](evidence/LRL-11/screenshots/largest-text-hyrule-login_wrong_password.png); scroll view doesn't make room for the keyboard |
-| B-06 | At the largest text size, the title breaks mid-word ("Hyrul / e") and pushes the form off-screen | Hyrule | medium | Manual review of Saria evidence (LRL-11) | 🔴 open | [screenshot](evidence/LRL-11/screenshots/largest-text-hyrule-login_empty_submit.png) |
-| B-07 | Decorative ▲ / ✦ are read aloud by VoiceOver ("up-pointing triangle") | Both | medium | Saria AI (LRL-11) | 🔴 open | [Saria queue](evidence/LRL-11/saria/queue.md) |
-| B-08 | Gold ▲ / ✦ fail color contrast | Lorule (Hyrule's will too once B-01 is fixed) | medium | Audit (LRL-11) | 🔴 open | [Saria baseline queue](evidence/LRL-11/saria-baseline/queue.md) |
-| B-09 | iOS shows "Save Password?" **twice** for Hyrule, once for Lorule | Parity (environment-level) | low | Mirror (LRL-5) | 🔍 investigate | `interruptions` in [mirror report](evidence/LRL-epic2/mirror-report.md) |
-| B-10 | Hyrule may expose every text element twice to VoiceOver | Hyrule | medium | Saria AI (LRL-11) | 🔍 unverified (AI claim; XCUITest tree ≠ what VoiceOver reads) | [LRL-11 write-up](evidence/LRL-11/README.md) |
-| B-11 | Review and asset rows may be read in the wrong order | Both | medium | Saria AI (LRL-11) | 🔍 unverified (evidence is position-sorted, can't show real VoiceOver order) | [LRL-11 write-up](evidence/LRL-11/README.md) |
-| B-12 | Apple audit: money values "label not human-readable" | Both | — | Audit (LRL-11) | ⚪ likely false positive: VoiceOver reads `$3,112.05` correctly | [Saria baseline queue](evidence/LRL-11/saria-baseline/queue.md) |
-| B-13 | Apple audit: disabled "Review order" button fails contrast | Lorule | — | Audit (LRL-11) | ⚪ not a bug: WCAG exempts disabled controls | [Saria baseline queue](evidence/LRL-11/saria-baseline/queue.md) |
+| ID | Bug | App(s) | Severity | First found by | Confirmed by | Status | Jira | Evidence / fix |
+|---|---|---|---|---|---|---|---|---|
+| B-01 | ▲ logo renders **black**; design is gold | Hyrule | low | Claude Code (screenshot review, LRL-3) | — | 🔴 open | [LRL-19](https://kevindevops0920-1794359562414.atlassian.net/browse/LRL-19) | [screenshot](evidence/LRL-story-1/hyrule-login-ios26.5.png) |
+| B-02 | Input placeholder gray differs between apps | Both (parity) | low | Claude Code (screenshot review, LRL-3) | — | 🔴 open | [LRL-20](https://kevindevops0920-1794359562414.atlassian.net/browse/LRL-20) | [Hyrule](evidence/LRL-story-1/hyrule-login-ios26.5.png) vs [Lorule](evidence/LRL-story-1/lorule-login-ios26.5.png) |
+| B-03 | Three buttons all labeled "Buy"; VoiceOver users can't tell which asset they're buying | Both | medium | Saria · baseline (LRL-11) | Saria · AI; promotion approved by Owner | ✅ fixed `549ec01` | [LRL-24](https://kevindevops0920-1794359562414.atlassian.net/browse/LRL-24) | Contract rule `uniqueButtonLabels`; [red](evidence/LRL-11/promotion-red/mirror-report.md) → [green](evidence/LRL-11/promotion-green/mirror-report.md) |
+| B-04 | **Ignores the user's text-size setting** (Dynamic Type): SwiftUI fixed font sizes | Lorule only (**parity regression**) | high | Claude Code (largest-text screenshot, LRL-11) | Saria · baseline (Apple audit: "Dynamic Type font sizes are unsupported"); Saria · AI | 🔴 open | [LRL-15](https://kevindevops0920-1794359562414.atlassian.net/browse/LRL-15) | [LRL-11 write-up](evidence/LRL-11/README.md), [largest-text report](evidence/LRL-11/mirror-report-largest-text.md) |
+| B-05 | At the largest text size, the password field and Sign in are stuck **behind the keyboard**; login is blocked | Hyrule | critical | Mirror of Twilight (driver: 8 scroll attempts, LRL-11) | Saria · baseline (filed it); Saria · AI (rated critical) | 🔴 open | [LRL-14](https://kevindevops0920-1794359562414.atlassian.net/browse/LRL-14) | [screenshot](evidence/LRL-11/screenshots/largest-text-hyrule-login_wrong_password.png) |
+| B-06 | At the largest text size, the title breaks mid-word ("Hyrul / e") and pushes the form off-screen | Hyrule | medium | Claude Code (largest-text screenshot, LRL-11) | Saria · AI (in its B-05 finding) | 🔴 open | [LRL-16](https://kevindevops0920-1794359562414.atlassian.net/browse/LRL-16) | [screenshot](evidence/LRL-11/screenshots/largest-text-hyrule-login_empty_submit.png) |
+| B-07 | Decorative ▲ / ✦ are read aloud by VoiceOver ("up-pointing triangle") | Both | medium | Saria · AI (LRL-11) | Claude Code (checked the element list) | 🔴 open | [LRL-17](https://kevindevops0920-1794359562414.atlassian.net/browse/LRL-17) | [Saria queue](evidence/LRL-11/saria/queue.md) |
+| B-08 | Gold ▲ / ✦ fail color contrast | Lorule (Hyrule's will too once B-01 is fixed) | medium | Saria · baseline (Apple audit, LRL-11) | — | 🔴 open | [LRL-18](https://kevindevops0920-1794359562414.atlassian.net/browse/LRL-18) | [Saria baseline queue](evidence/LRL-11/saria-baseline/queue.md) |
+| B-09 | iOS shows "Save Password?" **twice** for Hyrule, once for Lorule | Parity (environment-level) | low | Mirror of Twilight (interruptions log, LRL-5) | — | 🔍 investigate | [LRL-21](https://kevindevops0920-1794359562414.atlassian.net/browse/LRL-21) | `interruptions` in [mirror report](evidence/LRL-epic2/mirror-report.md) |
+| B-10 | Hyrule may expose every text element twice to VoiceOver | Hyrule | medium | Saria · AI (LRL-11) | — (XCUITest tree ≠ what VoiceOver reads) | 🔍 unverified | [LRL-22](https://kevindevops0920-1794359562414.atlassian.net/browse/LRL-22) | [LRL-11 write-up](evidence/LRL-11/README.md) |
+| B-11 | Review and asset rows may be read in the wrong order | Both | medium | Saria · AI (LRL-11) | — (evidence is position-sorted; can't show real VoiceOver order) | 🔍 unverified | [LRL-23](https://kevindevops0920-1794359562414.atlassian.net/browse/LRL-23) | [LRL-11 write-up](evidence/LRL-11/README.md) |
+| B-12 | Apple audit: money values "label not human-readable" | Both | — | Saria · baseline (Apple audit, LRL-11) | Triaged by Claude Code: VoiceOver reads `$3,112.05` correctly | ⚪ likely false positive | — | [Saria baseline queue](evidence/LRL-11/saria-baseline/queue.md) |
+| B-13 | Apple audit: disabled "Review order" button fails contrast | Lorule | — | Saria · baseline (Apple audit, LRL-11) | Triaged by Claude Code: WCAG exempts disabled controls | ⚪ not a bug | — | [Saria baseline queue](evidence/LRL-11/saria-baseline/queue.md) |
 
 ## Test-harness and build bugs
 
-Defects in Guardian itself. They matter because a broken harness gives false passes or false failures.
+Defects in Guardian itself. They matter because a broken harness gives false passes or false failures. Each was **surfaced** by a failing or suspicious run and **diagnosed** by Claude Code.
 
-| ID | Bug | Found | Status | Fix |
-|---|---|---|---|---|
-| H-01 | Field clearing deleted a fixed 12 characters; "wrong-password" (14) left `wrtriforce`, so login failed | LRL-5 first run | ✅ fixed `7f8125b` | Clear by the field's actual length |
-| H-02 | iOS "Save Password?" sheet covered the app; taps failed | LRL-5 | ✅ fixed `7f8125b` | Dismiss known system prompts and log them in the report |
-| H-03 | Prompt appeared mid-snapshot, and a failed snapshot was silently read as an empty screen (flaky failure) | LRL-8 rollback run | ✅ fixed `d06889a` | Dismiss prompts while settling; log failed snapshots |
-| H-04 | Hyrule crashed on launch after the repo rename (stale generated `ios/` project) | LRL-8 | ✅ fixed `d06889a` | Always `expo prebuild --clean` + `xcodebuild`; documented in README |
-| H-05 | `expo run:ios` never exits (streams logs) and opens Release builds with a dev-server link | LRL-8 | ✅ worked around `d06889a` | Use `xcodebuild` + `simctl install` for test builds |
-| H-06 | Driver waited for off-screen elements instead of scrolling; ignored the keyboard covering the screen | LRL-11 | ✅ fixed `549ec01` | Scroll toward elements; keyboard top = visible edge; record unreachable elements |
-| H-07 | Saria noise: keyboard QuickType bar flagged as an app element; 8 knock-on "not found" entries filed separately; a group affecting both apps labeled as a parity difference | LRL-11 | ✅ fixed `549ec01` | Filter keyboard UI by class; report root cause only; fix group parity |
+| ID | Bug | Surfaced by | Diagnosed by | Status | Fix |
+|---|---|---|---|---|---|
+| H-01 | Field clearing deleted a fixed 12 characters; "wrong-password" (14) left `wrtriforce`, so login failed | Mirror of Twilight (first run, LRL-5) | Claude Code | ✅ fixed `7f8125b` | Clear by the field's actual length |
+| H-02 | iOS "Save Password?" sheet covered the app; taps failed | Mirror of Twilight (LRL-5) | Claude Code (UI hierarchy dump) | ✅ fixed `7f8125b` | Dismiss known system prompts and log them in the report |
+| H-03 | Prompt appeared mid-snapshot, and a failed snapshot was silently read as an empty screen (flaky failure) | Mirror of Twilight (LRL-8 rollback run) | Claude Code | ✅ fixed `d06889a` | Dismiss prompts while settling; log failed snapshots |
+| H-04 | Hyrule crashed on launch after the repo rename (stale generated `ios/` project) | App launch (LRL-8) | Claude Code (old vs new build, bundle diff) | ✅ fixed `d06889a` | Always `expo prebuild --clean` + `xcodebuild`; documented in README |
+| H-05 | `expo run:ios` never exits (streams logs) and opens Release builds with a dev-server link | Build (LRL-8) | Claude Code | ✅ worked around `d06889a` | Use `xcodebuild` + `simctl install` for test builds |
+| H-06 | Driver waited for off-screen elements instead of scrolling; ignored the keyboard covering the screen | Mirror of Twilight (largest-text run, LRL-11) | Claude Code | ✅ fixed `549ec01` | Scroll toward elements; keyboard top = visible edge; record unreachable elements |
+| H-07 | Saria noise: keyboard QuickType bar flagged as an app element; 8 knock-on "not found" entries filed separately; a group affecting both apps labeled as a parity difference | Saria · baseline output (LRL-11) | Claude Code | ✅ fixed `549ec01` | Filter keyboard UI by class; report root cause only; fix group parity |
 
 ## Not in this ledger
 - **LRL-8 planted bugs** were deliberate, on a throwaway branch, to prove the suite catches bugs. See [evidence/LRL-8](evidence/LRL-8/README.md).
