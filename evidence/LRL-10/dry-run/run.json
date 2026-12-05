@@ -1,0 +1,17 @@
+{
+  "sage": "dry-run",
+  "domain": "framework-test",
+  "brain": "python3 sages/brains/dry_run.py",
+  "evidence_source": "evidence/LRL-7",
+  "started": "2026-12-05T14:01:08+00:00",
+  "brain_exit": 0,
+  "brain_stderr_tail": "",
+  "breaches": [],
+  "tampered": [],
+  "verdict": "VALID",
+  "counts": {
+    "submitted": 2,
+    "accepted": 2,
+    "rejected": 0
+  }
+}

@@ -1,0 +1,56 @@
+[
+  {
+    "domain": "framework-test",
+    "checkpoint": "portfolio_fresh",
+    "oracle_rule": "DRY-CHECKPOINT-SEEN",
+    "title": "Dry run: read both apps' checkpoint snapshots",
+    "severity": "info",
+    "apps": [
+      "hyrule",
+      "lorule"
+    ],
+    "sages": [
+      "dry-run"
+    ],
+    "parity": false,
+    "reports": 1,
+    "evidence": [
+      {
+        "type": "snapshot",
+        "path": "mirror-report.json",
+        "note": "checkpoints[portfolio_fresh]"
+      }
+    ],
+    "repro": [
+      "Run the Mirror of Twilight",
+      "Inspect portfolio_fresh in mirror-report.json"
+    ],
+    "status": "awaiting human review"
+  },
+  {
+    "domain": "framework-test",
+    "checkpoint": "portfolio_fresh",
+    "oracle_rule": "DRY-EVIDENCE-SEEN",
+    "title": "Dry run: read a screenshot from the bundle",
+    "severity": "info",
+    "apps": [
+      "hyrule"
+    ],
+    "sages": [
+      "dry-run"
+    ],
+    "parity": false,
+    "reports": 1,
+    "evidence": [
+      {
+        "type": "screenshot",
+        "path": "screenshots/hyrule-portfolio_fresh.png"
+      }
+    ],
+    "repro": [
+      "Run the Mirror of Twilight",
+      "Open evidence screenshot screenshots/hyrule-portfolio_fresh.png"
+    ],
+    "status": "awaiting human review"
+  }
+]

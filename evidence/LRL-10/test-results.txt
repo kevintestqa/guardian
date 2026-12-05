@@ -1,0 +1,10 @@
+test_dry_run_produces_valid_findings_and_a_queue (sages.tests.test_framework.SageFrameworkTests.test_dry_run_produces_valid_findings_and_a_queue) ... ok
+test_each_kind_of_invalid_finding_is_rejected_with_a_reason (sages.tests.test_framework.SageFrameworkTests.test_each_kind_of_invalid_finding_is_rejected_with_a_reason) ... ok
+test_protected_paths_cover_the_gate_contract_suite_and_framework (sages.tests.test_framework.SageFrameworkTests.test_protected_paths_cover_the_gate_contract_suite_and_framework) ... ok
+test_tampering_with_evidence_voids_the_run (sages.tests.test_framework.SageFrameworkTests.test_tampering_with_evidence_voids_the_run) ... ok
+test_unknown_sage_is_refused (sages.tests.test_framework.SageFrameworkTests.test_unknown_sage_is_refused) ... Unknown Sage 'ganon'; registered: dry-run
+test_writing_to_a_protected_path_voids_the_run (sages.tests.test_framework.SageFrameworkTests.test_writing_to_a_protected_path_voids_the_run) ... ok
+Ran 6 tests in 0.211s
+OK
+
+Mutation check: removing 'contract' from PROTECTED makes test_writing_to_a_protected_path_voids_the_run FAIL (mutant caught).

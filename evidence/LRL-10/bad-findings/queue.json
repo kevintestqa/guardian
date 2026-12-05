@@ -1,0 +1,27 @@
+[
+  {
+    "domain": "framework-test",
+    "checkpoint": "portfolio_fresh",
+    "oracle_rule": "DRY-EVIDENCE-SEEN",
+    "title": "Valid finding",
+    "severity": "low",
+    "apps": [
+      "hyrule"
+    ],
+    "sages": [
+      "dry-run"
+    ],
+    "parity": false,
+    "reports": 1,
+    "evidence": [
+      {
+        "type": "screenshot",
+        "path": "screenshots/hyrule-portfolio_fresh.png"
+      }
+    ],
+    "repro": [
+      "Open the portfolio"
+    ],
+    "status": "awaiting human review"
+  }
+]

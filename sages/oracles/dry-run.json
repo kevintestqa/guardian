@@ -1,0 +1,9 @@
+{
+  "sage": "dry-run",
+  "domain": "framework-test",
+  "description": "Rules used only to prove the Sage framework works end to end. Real Sages (Saria, Nabooru, Impa) get their own oracle files.",
+  "rules": [
+    { "id": "DRY-EVIDENCE-SEEN", "title": "Sage could read a screenshot from the evidence bundle", "source": "LRL-10 gate 6" },
+    { "id": "DRY-CHECKPOINT-SEEN", "title": "Sage could read a checkpoint snapshot from the evidence bundle", "source": "LRL-10 gate 6" }
+  ]
+}

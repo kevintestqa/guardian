@@ -78,6 +78,10 @@ The export writes `mirror-report.json`, a readable **`mirror-report.md`** (verdi
 
 The suite lives in `mirror/` so it belongs to neither app. System prompts such as Password AutoFill's "Save Password?" are dismissed automatically and listed in the report under `interruptions`.
 
+## The Sages (specialist AI test agents)
+
+Advisory agents for accessibility, localization and security that read a Mirror of Twilight evidence bundle and file findings for **human triage**. They can never affect the gate; a run that touches protected repo paths or its own evidence is voided. See [`sages/README.md`](sages/README.md).
+
 ## Checks
 
 ```bash
