@@ -74,6 +74,8 @@ xcodebuild test -project Lorule.xcodeproj -scheme MirrorOfTwilight \
 cd ../.. && scripts/mirror-export.sh apps/lorule/build/Mirror.xcresult evidence/<story>
 ```
 
+The export writes `mirror-report.json`, a readable **`mirror-report.md`** (verdict first, then only the findings, then every checkpoint folded away), and checkpoint screenshots. Example: [a passing run](evidence/LRL-7/mirror-report.md) and [the planted-bug run](evidence/LRL-8/mirror-report.md). Any saved JSON can be re-rendered with `scripts/mirror-report.py`.
+
 The suite lives in `mirror/` so it belongs to neither app. System prompts such as Password AutoFill's "Save Password?" are dismissed automatically and listed in the report under `interruptions`.
 
 ## Checks

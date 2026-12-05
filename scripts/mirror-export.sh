@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Export the Mirror of Twilight report (and checkpoint screenshots) from an .xcresult into evidence/.
+# Export the Mirror of Twilight report (JSON + readable Markdown + checkpoint screenshots) from an
+# .xcresult into evidence/.
 # Usage: scripts/mirror-export.sh <path/to/Mirror.xcresult> <evidence/dir>
 set -euo pipefail
 
@@ -27,3 +28,18 @@ if not found:
 r = json.load(open(out / "mirror-report.json"))
 print(f'{r["device"]}: {r["summary"]}')
 PY
+
+# App versions as installed on the booted simulator, and the repo state at export time.
+version() {
+  xcrun simctl appinfo booted "$1" 2>/dev/null | awk -F'"' '/CFBundleShortVersionString/ {print $2; exit}'
+}
+root="$(cd "$(dirname "$0")/.." && pwd)"
+commit="$(git -C "$root" rev-parse --short HEAD)$(git -C "$root" diff --quiet || echo ' (uncommitted changes)')"
+
+python3 "$root/scripts/mirror-report.py" "$out/mirror-report.json" \
+  --checkpoints "$root/contract/checkpoints.json" \
+  --meta "Hyrule (RN) version=$(version com.lorule.hyrule || true)" \
+  --meta "Lorule (SwiftUI) version=$(version com.lorule.native || true)" \
+  --meta "Repo commit at export=$commit" \
+  > "$out/mirror-report.md"
+echo "Wrote $out/mirror-report.md"
