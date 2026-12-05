@@ -10,6 +10,7 @@ struct PortfolioView: View {
                 SectionLabel(text: "Total balance")
                 Text(verbatim: Money.usd(app.totalCents))
                     .scaledFont(34, weight: .bold)
+                    .moneyFits()
                     .foregroundStyle(Theme.text)
                     .accessibilityIdentifier(ids.portfolioTotalText)
                 Text(verbatim: "Cash \(Money.usd(app.cashCents))")
@@ -42,9 +43,14 @@ private struct AssetRow: View {
     let micros: Int
     let onBuy: () -> Void
     private let ids = Contract.ids
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        HStack(spacing: 12) {
+        // At accessibility text sizes there's no room for one line: stack instead of breaking words (B-14).
+        let stacked = typeSize.isAccessibilitySize
+        let layout = stacked ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
+                             : AnyLayout(HStackLayout(spacing: 12))
+        layout {
             VStack(alignment: .leading, spacing: 2) {
                 Text(verbatim: asset.name)
                     .scaledFont(16, weight: .semibold)
@@ -54,9 +60,10 @@ private struct AssetRow: View {
                     .foregroundStyle(Theme.muted)
                     .accessibilityIdentifier(ids.assetQtyPrefix + asset.symbol)
             }
-            Spacer()
+            if !stacked { Spacer() }
             Text(verbatim: Money.usd(Money.holdingValue(micros, priceCents: asset.priceCents)))
                 .scaledFont(16)
+                .moneyFits()
                 .foregroundStyle(Theme.text)
                 .accessibilityIdentifier(ids.assetValuePrefix + asset.symbol)
             Button("Buy", action: onBuy)

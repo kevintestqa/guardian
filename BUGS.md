@@ -19,10 +19,10 @@ Every defect Guardian has found: **which agent found it**, where the evidence is
 ### Scoreboard (app bugs, by first finder)
 | Agent | Found | Of which real bugs (✅/🔴) |
 |---|---|---|
-| Saria · baseline | 4 | 2 (B-03, B-08). The other 2 were false positives, triaged ⚪ |
+| Saria · baseline | 5 | 2 (B-03, B-08). 2 false positives, triaged ⚪. 1 under investigation 🔍 (B-16) |
 | Saria · AI | 3 | 1 (B-07). 2 unverified 🔍 |
 | Mirror of Twilight | 2 | 1 (B-05). 1 under investigation 🔍 |
-| Claude Code | 5 | 5 (B-01, B-02, B-04, B-06, B-14) |
+| Claude Code | 6 | 5 (B-01, B-02, B-04, B-06, B-14). 1 under investigation 🔍 (B-15) |
 
 ## App bugs (Hyrule = React Native, Lorule = SwiftUI)
 
@@ -41,7 +41,9 @@ Every defect Guardian has found: **which agent found it**, where the evidence is
 | B-11 | Review and asset rows may be read in the wrong order | Both | medium | Saria · AI (LRL-11) | — (evidence is position-sorted; can't show real VoiceOver order) | 🔍 unverified | [LRL-23](https://kevindevops0920-1794359562414.atlassian.net/browse/LRL-23) | [LRL-11 write-up](evidence/LRL-11/README.md) |
 | B-12 | Apple audit: money values "label not human-readable" | Both | — | Saria · baseline (Apple audit, LRL-11) | Triaged by Claude Code: VoiceOver reads `$3,112.05` correctly | ⚪ likely false positive | — | [Saria baseline queue](evidence/LRL-11/saria-baseline/queue.md) |
 | B-13 | Apple audit: disabled "Review order" button fails contrast | Lorule | — | Saria · baseline (Apple audit, LRL-11) | Triaged by Claude Code: WCAG exempts disabled controls | ⚪ not a bug | — | [Saria baseline queue](evidence/LRL-11/saria-baseline/queue.md) |
-| B-14 | At the largest text size, layouts don't adapt: asset rows stay horizontal. Lorule breaks words mid-word ("Rup / ee", "Bu / y", "$3,112. / 05") and its password field's text clips; **Hyrule squeezes the asset name and quantity to zero width (hidden) and the Buy button overflows the card** (found once B-05 was fixed, LRL-14) | Both | medium | Claude Code (largest-text screenshot, LRL-15) | Saria · baseline (Apple audit: "Text clipped" on the password field) | 🔴 open | [LRL-25](https://kevindevops0920-1794359562414.atlassian.net/browse/LRL-25) | [Lorule](evidence/LRL-15/screenshots/largest-text-lorule-portfolio_fresh.png), [Hyrule](evidence/LRL-14/screenshots/largest-text-hyrule-portfolio_fresh.png), [LRL-15 write-up](evidence/LRL-15/README.md) |
+| B-14 | At the largest text size, layouts don't adapt: asset rows stay horizontal. Lorule breaks words mid-word ("Rup / ee", "Bu / y", "$3,112. / 05"); **Hyrule squeezes the asset name and quantity to zero width (hidden) and the Buy button overflows the card** (found once B-05 was fixed, LRL-14) | Both | medium | Claude Code (largest-text screenshot, LRL-15) | Mirror of Twilight (Hyrule's `asset_qty_*` absent, LRL-14) | ✅ fixed (LRL-25) | [LRL-25](https://kevindevops0920-1794359562414.atlassian.net/browse/LRL-25) | Rows stack at accessibility sizes (SwiftUI `isAccessibilitySize`; RN `fontScale > 1.5`, the same cutoff); money values stay on one line and shrink to fit. **Largest-text run 0 · 0 for the first time.** [LRL-25 write-up](evidence/LRL-25/README.md) |
+| B-15 | At the largest text size, Lorule's grey page background stops about 530 pt down the portfolio; the rest is white | Lorule | low | Claude Code (screenshot review, LRL-25) | — | 🔍 investigate | [LRL-27](https://kevindevops0920-1794359562414.atlassian.net/browse/LRL-27) | [screenshot](evidence/LRL-25/screenshots/largest-text-lorule-portfolio_fresh.png); also in [LRL-15's](evidence/LRL-15/screenshots/largest-text-lorule-portfolio_fresh.png) |
+| B-16 | Apple audit: "Text clipped" on the password field at the **standard** text size (was misfiled under B-14 in LRL-15) | Lorule | medium | Saria · baseline (Apple audit, LRL-11) | — | 🔍 investigate | [LRL-28](https://kevindevops0920-1794359562414.atlassian.net/browse/LRL-28) | [Saria baseline queue](evidence/LRL-25/saria-baseline/queue.md) |
 
 ## Test-harness and build bugs
 

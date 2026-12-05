@@ -73,6 +73,11 @@ extension View {
             .overlay(RoundedRectangle(cornerRadius: 16).stroke(Theme.border, lineWidth: 0.5))
     }
 
+    /// Money stays on one line and shrinks to fit rather than breaking mid-number ("$3,11 / 2.05", B-14).
+    func moneyFits() -> some View {
+        lineLimit(1).minimumScaleFactor(0.5)
+    }
+
     func inputField(fontSize: CGFloat = 17, weight: Font.Weight = .regular) -> some View {
         scaledFont(fontSize, weight: weight)
             .foregroundStyle(Theme.text)

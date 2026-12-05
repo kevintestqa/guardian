@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View, type ViewStyle } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View, type ViewStyle } from 'react-native';
 
 export const colors = {
   bg: '#F4F6F2',
@@ -11,6 +11,17 @@ export const colors = {
   error: '#B3261E',
   border: '#E1E6E0',
 };
+
+/**
+ * True at the accessibility text sizes (like SwiftUI's `isAccessibilitySize`). React Native maps the largest
+ * standard size (XXXL) to a font scale of 1.353 and the smallest accessibility size to 1.786.
+ */
+export function useAccessibilityTextSize() {
+  return useWindowDimensions().fontScale > 1.5;
+}
+
+/** Money stays on one line and shrinks to fit rather than breaking mid-number ("$3,11 / 2.05", B-14). */
+export const moneyFits = { numberOfLines: 1, adjustsFontSizeToFit: true, minimumFontScale: 0.5 } as const;
 
 /**
  * Scrollable screen body. Automatic insets keep content clear of the (iOS 26 glass) header and of the keyboard,
@@ -105,6 +116,7 @@ export const styles = StyleSheet.create({
     color: colors.text,
   },
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
+  stack: { alignItems: 'flex-start' },
   button: { borderRadius: 12, paddingVertical: 14, paddingHorizontal: 18, alignItems: 'center' },
   buttonCompact: { paddingVertical: 8, paddingHorizontal: 14 },
   buttonPrimary: { backgroundColor: colors.primary },
