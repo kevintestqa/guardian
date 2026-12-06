@@ -77,7 +77,7 @@ A gate that has never failed proves nothing. Each gate was shown to go red on a 
 ## What's next
 
 1. CI (Epic 3): run the gate on every change, with parallel tests
-2. Device farm: my own iPhones first, cloud device farms later
+2. Device farm: physical iPhones first, cloud device farms later
 3. More Sages: localization (comma decimal separators), security (user data cleared on sign-out, D10), network faults
 
 Shorter versions: [recruiter](README-recruiter.md) · [leadership](README-leadership.md)
