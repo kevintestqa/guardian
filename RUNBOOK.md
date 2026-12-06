@@ -140,7 +140,13 @@ The same commit records the evidence, the ledger and Jira.
    - Update the scoreboard.
    - New bugs start 🔴 open or 🔍 investigate.
 3. **Jira:** a new bug gets an LRL issue. On completion, add a comment with the results table, then move the issue to Done (transition **31**).
-4. **Commit and push** to `main`. Name the Jira key in the subject.
+4. **Audience docs:** if a headline number changed, update `docs/README-*.md` (LRL-40). They quote these facts:
+   - app bug counts by status, and the critical/high examples (from `BUGS.md`)
+   - harness bug count (`H-nn`)
+   - planted-bug proofs (LRL-8, LRL-29, LRL-31) and the boundary check count (27)
+   - the decision range (D1–D11) and the blocking gate runs (3)
+   - gate duration (~8.5 min) and the roadmap order
+5. **Commit and push** to `main`. Name the Jira key in the subject.
 
 **Sage triage:** a human decides each queue item:
 - confirm it, and file it as a bug;
