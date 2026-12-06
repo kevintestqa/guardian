@@ -46,7 +46,7 @@ Largest-text accessibility is a **release-blocking** check, not a nice-to-have (
 ## Roadmap
 
 1. **Automatic checks on every code change** (CI), with parallel runs to cut the 8.5 minutes
-2. **Real devices:** own iPhones first, then cloud device farms
+2. **Real devices:** physical iPhones first, then cloud device farms
 3. **Staged rollout dashboard** (Sheikah Slate): metrics that decide when to widen a release
 4. **More specialist agents:** localization, security (user data cleared on sign-out), network failures
 
