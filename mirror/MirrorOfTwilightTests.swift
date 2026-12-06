@@ -23,6 +23,8 @@ final class MirrorOfTwilightTests: XCTestCase {
         name: "largest-text",
         launchArguments: ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"],
         reportName: "mirror-report-largest-text.json", screenshotPrefix: "largest-text-")
+    private static let boundaries = Variant(name: "boundaries", launchArguments: [],
+                                            reportName: "mirror-report-boundaries.json", screenshotPrefix: "boundaries-")
 
     private var contract: MirrorContract!
     private var captureA11y: Bool { ProcessInfo.processInfo.environment["MIRROR_A11Y"] == "1" }
@@ -46,10 +48,30 @@ final class MirrorOfTwilightTests: XCTestCase {
         let loruleDriver = AppDriver(name: "Lorule", bundleID: "com.lorule.native", contract: contract)
         let hyrule = run(hyruleDriver, variant)
         let lorule = run(loruleDriver, variant)
+        evaluate(contract.checkpointOrder.map { contract.checkpoints[$0]! }, hyrule: hyrule, lorule: lorule,
+                 variant: variant, drivers: (hyruleDriver, loruleDriver))
+    }
 
+    /// Boundary values (LRL-31): every row of contract/boundaries.json typed into both apps' Buy screens, then one
+    /// purchase that spends exactly all the cash. Findings fail the suite, like the journeys.
+    func testBoundaries() throws {
+        let table = try BoundaryTable.load()
+        let hyruleDriver = AppDriver(name: "Hyrule", bundleID: "com.lorule.hyrule", contract: contract)
+        let loruleDriver = AppDriver(name: "Lorule", bundleID: "com.lorule.native", contract: contract)
+        let hyrule = runBoundaries(hyruleDriver, table)
+        let lorule = runBoundaries(loruleDriver, table)
+        evaluate(table.checkpoints, hyrule: (hyrule, [:]), lorule: (lorule, [:]),
+                 variant: Self.boundaries, drivers: (hyruleDriver, loruleDriver))
+    }
+
+    /// Applies the D6 oracle to each checkpoint, attaches the report, and fails on any finding.
+    private func evaluate(_ checkpoints: [MirrorContract.Checkpoint],
+                          hyrule: (snaps: [String: Snapshot], a11y: [String: A11yCapture]),
+                          lorule: (snaps: [String: Snapshot], a11y: [String: A11yCapture]),
+                          variant: Variant, drivers: (hyrule: AppDriver, lorule: AppDriver)) {
         var results: [CheckpointResult] = []
-        for name in contract.checkpointOrder {
-            let cp = contract.checkpoints[name]!
+        for cp in checkpoints {
+            let name = cp.name
             let h = hyrule.snaps[name] ?? [:]
             let l = lorule.snaps[name] ?? [:]
             var findings = Mirror.compare(cp, hyrule: h, lorule: l, allowedParityDiffs: contract.allowedParityDiffs)
@@ -67,8 +89,8 @@ final class MirrorOfTwilightTests: XCTestCase {
         }
 
         attachReport(results, variant: variant, interruptions: [
-            "hyrule": hyruleDriver.interruptions.events,
-            "lorule": loruleDriver.interruptions.events,
+            "hyrule": drivers.hyrule.interruptions.events,
+            "lorule": drivers.lorule.interruptions.events,
         ])
 
         for f in results.flatMap(\.findings) {
@@ -129,6 +151,58 @@ final class MirrorOfTwilightTests: XCTestCase {
 
         d.app.terminate()
         return (snaps, a11y)
+    }
+
+    /// Types each boundary row on a fresh Buy screen per asset, then makes the cash-edge purchase. Each asset
+    /// starts from a fresh launch: that returns to Portfolio without a contract ID for the back button, and the
+    /// purchase needs launch state (full cash, order counter at 1).
+    private func runBoundaries(_ d: AppDriver, _ table: BoundaryTable) -> [String: Snapshot] {
+        var snaps: [String: Snapshot] = [:]
+        let c = contract!
+        let amount = c.id("buyAmountInput")
+
+        func checkpoint(_ cp: MirrorContract.Checkpoint) {
+            snaps[cp.name] = d.settle(cp)
+            let shot = XCTAttachment(screenshot: d.app.screenshot())
+            shot.name = "\(Self.boundaries.screenshotPrefix)\(d.name.lowercased())-\(cp.name)"
+            shot.lifetime = .keepAlways
+            add(shot)
+        }
+        func signInAndBuy(_ symbol: String) {
+            d.launch()
+            d.type(c.id("loginEmailInput"), c.user.email)
+            d.type(c.id("loginPasswordInput"), c.user.password)
+            d.tap(c.id("loginSubmitButton"), expecting: c.id("portfolioCashText"))
+            d.tap(c.id("assetBuyButtonPrefix", symbol), expecting: amount)
+        }
+
+        var assets: [String] = []
+        for row in table.rows where !assets.contains(row.asset) { assets.append(row.asset) }
+        for symbol in assets {
+            signInAndBuy(symbol)
+            for row in table.rows where row.asset == symbol {
+                d.type(amount, row.input)
+                checkpoint(row.checkpoint)
+            }
+        }
+
+        let edge = table.cashEdgePurchase
+        signInAndBuy(edge.asset)
+        d.type(amount, edge.input)
+        // Wait for Review to enable: tapping it while still disabled would silently do nothing.
+        _ = d.settle(.init(name: "edge_ready", expect: ["buy_review_button": "Review order"], absent: nil))
+        d.tap(c.id("buyReviewButton"), expecting: c.id("reviewConfirmButton"))
+        checkpoint(edge.checkpoint("edge_review"))
+        d.tap(c.id("reviewConfirmButton"), expecting: c.id("orderSuccessText"))
+        checkpoint(edge.checkpoint("edge_order_complete"))
+        d.tap(c.id("orderDoneButton"), expecting: c.id("portfolioCashText"))
+        checkpoint(edge.checkpoint("edge_portfolio_zero_cash"))
+        d.tap(c.id("assetBuyButtonPrefix", edge.asset), expecting: amount)
+        d.type(amount, edge.followUpInput)
+        checkpoint(edge.checkpoint("edge_buy_with_zero_cash"))
+
+        d.app.terminate()
+        return snaps
     }
 
     private func attachReport(_ results: [CheckpointResult], variant: Variant, interruptions: [String: [String]]) {

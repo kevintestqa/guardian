@@ -57,6 +57,8 @@ targets:
         buildPhase: resources
       - path: ../../contract/checkpoints.json
         buildPhase: resources
+      - path: ../../contract/boundaries.json
+        buildPhase: resources
     dependencies:
       - target: Lorule
     settings:

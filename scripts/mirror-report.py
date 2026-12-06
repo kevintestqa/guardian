@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render a Mirror of Twilight mirror-report.json as a readable Markdown report.
 
-Usage: scripts/mirror-report.py <mirror-report.json> [--checkpoints contract/checkpoints.json]
+Usage: scripts/mirror-report.py <mirror-report.json> [--checkpoints contract/checkpoints.json ...]
                                 [--meta key=value ...] > mirror-report.md
 
 Layout (readable in ~30 seconds): verdict and counts first, then only the findings,
@@ -107,9 +107,13 @@ def main(argv):
             key, _, value = args.pop(0).partition("=")
             meta[key] = value
         elif flag == "--checkpoints" and args:
+            # checkpoints.json or boundaries.json (rows + cashEdgePurchase); repeat the flag to merge several.
             contract = json.load(open(args.pop(0)))
-            report["_expect"] = {c["name"]: c["expect"] for c in contract["checkpoints"]}
-            report["allowedParityDiffs"] = contract.get("allowedParityDiffs", ["app_title"])
+            cps = contract.get("checkpoints", []) + contract.get("rows", []) \
+                + contract.get("cashEdgePurchase", {}).get("checkpoints", [])
+            report.setdefault("_expect", {}).update({c["name"]: c["expect"] for c in cps})
+            if "allowedParityDiffs" in contract:
+                report["allowedParityDiffs"] = contract["allowedParityDiffs"]
         else:
             sys.exit(f"Unknown argument: {flag}")
     sys.stdout.write(render(report, meta))

@@ -35,14 +35,15 @@ struct MirrorContract {
     /// Every concrete ID that can appear on screen (prefix IDs expanded with each asset symbol).
     let allScreenIDs: [String]
 
-    static func load() throws -> MirrorContract {
-        let bundle = Bundle(for: MirrorBundleToken.self)
-        func decode<T: Decodable>(_ name: String, as: T.Type) throws -> T {
-            guard let url = bundle.url(forResource: name, withExtension: "json") else {
-                throw NSError(domain: "Mirror", code: 1, userInfo: [NSLocalizedDescriptionKey: "\(name).json not bundled"])
-            }
-            return try JSONDecoder().decode(T.self, from: Data(contentsOf: url))
+    /// Decodes a contract JSON file bundled into the test target.
+    static func decode<T: Decodable>(_ name: String, as: T.Type) throws -> T {
+        guard let url = Bundle(for: MirrorBundleToken.self).url(forResource: name, withExtension: "json") else {
+            throw NSError(domain: "Mirror", code: 1, userInfo: [NSLocalizedDescriptionKey: "\(name).json not bundled"])
         }
+        return try JSONDecoder().decode(T.self, from: Data(contentsOf: url))
+    }
+
+    static func load() throws -> MirrorContract {
         let ids = try decode("accessibility-ids", as: IDsFile.self).ids
         let fixtures = try decode("fixtures", as: FixturesFile.self)
         let cps = try decode("checkpoints", as: CheckpointsFile.self)
@@ -83,6 +84,37 @@ struct MirrorContract {
         guard let value = ids[key] else { fatalError("Unknown contract key \(key)") }
         return value + (symbol ?? "")
     }
+}
+
+/// contract/boundaries.json (LRL-31): amounts typed on the Buy screen, plus one purchase that spends all cash.
+/// Checked against the spec by scripts/boundaries-check.py before the Mirror ever runs it.
+struct BoundaryTable: Decodable {
+    struct Row: Decodable {
+        let name: String
+        let asset: String
+        let input: String
+        let expect: [String: String]
+        let absent: [String]?
+        var checkpoint: MirrorContract.Checkpoint { .init(name: name, expect: expect, absent: absent) }
+    }
+    struct CashEdgePurchase: Decodable {
+        let asset: String
+        let input: String
+        let followUpInput: String
+        let checkpoints: [MirrorContract.Checkpoint]
+        /// Expected checkpoint by name. Crashes on unknown names so a typo fails fast.
+        func checkpoint(_ name: String) -> MirrorContract.Checkpoint {
+            guard let cp = checkpoints.first(where: { $0.name == name }) else { fatalError("No edge checkpoint \(name)") }
+            return cp
+        }
+    }
+    let rows: [Row]
+    let cashEdgePurchase: CashEdgePurchase
+
+    /// Every checkpoint in run order: the rows, then the purchase.
+    var checkpoints: [MirrorContract.Checkpoint] { rows.map(\.checkpoint) + cashEdgePurchase.checkpoints }
+
+    static func load() throws -> BoundaryTable { try MirrorContract.decode("boundaries", as: BoundaryTable.self) }
 }
 
 /// Anchor class for locating the test bundle.

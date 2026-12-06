@@ -1,0 +1,241 @@
+{
+  "version": 1,
+  "story": "LRL-31",
+  "description": "Boundary-value table for the Buy screen, derived from SPEC.md (Amount validation, Math, Formatting) and fixtures.json. Each row is typed into buy_amount_input on a freshly opened Buy screen for its asset (the field is cleared between rows; nothing is purchased). 'expect' and 'absent' use the same format as checkpoints.json. scripts/boundaries-check.py recomputes every expected value from the spec, so a wrong row fails before any app runs. Inputs use only characters the decimal keypad can type (digits and '.').",
+  "rows": [
+    {
+      "name": "cleared",
+      "asset": "RUP",
+      "input": "",
+      "why": "Empty input shows no error, no estimate, and a disabled button",
+      "expect": { "buy_review_button": "Review order [disabled]" },
+      "absent": ["buy_error_text", "buy_estimate_text", "buy_fee_text"]
+    },
+    {
+      "name": "zero",
+      "asset": "RUP",
+      "input": "0",
+      "why": "Well-formed but below the minimum",
+      "expect": { "buy_error_text": "Minimum buy is $1.00.", "buy_review_button": "Review order [disabled]" },
+      "absent": ["buy_estimate_text", "buy_fee_text"]
+    },
+    {
+      "name": "zero_cents",
+      "asset": "RUP",
+      "input": "0.00",
+      "why": "Two-decimal zero is still below the minimum",
+      "expect": { "buy_error_text": "Minimum buy is $1.00.", "buy_review_button": "Review order [disabled]" },
+      "absent": ["buy_estimate_text", "buy_fee_text"]
+    },
+    {
+      "name": "min_minus_one_cent",
+      "asset": "RUP",
+      "input": "0.99",
+      "why": "One cent below minBuyCents",
+      "expect": { "buy_error_text": "Minimum buy is $1.00.", "buy_review_button": "Review order [disabled]" },
+      "absent": ["buy_estimate_text", "buy_fee_text"]
+    },
+    {
+      "name": "min_exact",
+      "asset": "RUP",
+      "input": "1",
+      "why": "Exactly minBuyCents is allowed (>=, not >)",
+      "expect": { "buy_estimate_text": "You get 0.8 RUP", "buy_fee_text": "Fee $0.99", "buy_review_button": "Review order" },
+      "absent": ["buy_error_text"]
+    },
+    {
+      "name": "min_one_decimal",
+      "asset": "RUP",
+      "input": "1.0",
+      "why": "One fractional digit is valid and pads to cents",
+      "expect": { "buy_estimate_text": "You get 0.8 RUP", "buy_fee_text": "Fee $0.99", "buy_review_button": "Review order" },
+      "absent": ["buy_error_text"]
+    },
+    {
+      "name": "min_two_decimals",
+      "asset": "RUP",
+      "input": "1.00",
+      "why": "Two fractional digits, the maximum allowed",
+      "expect": { "buy_estimate_text": "You get 0.8 RUP", "buy_fee_text": "Fee $0.99", "buy_review_button": "Review order" },
+      "absent": ["buy_error_text"]
+    },
+    {
+      "name": "leading_zeros",
+      "asset": "RUP",
+      "input": "0001",
+      "why": "The regex allows leading zeros; JS Number() and Swift Int() must both read 1",
+      "expect": { "buy_estimate_text": "You get 0.8 RUP", "buy_fee_text": "Fee $0.99", "buy_review_button": "Review order" },
+      "absent": ["buy_error_text"]
+    },
+    {
+      "name": "trailing_dot",
+      "asset": "RUP",
+      "input": "1.",
+      "why": "A dot needs 1-2 digits after it",
+      "expect": { "buy_error_text": "Enter a valid amount.", "buy_review_button": "Review order [disabled]" },
+      "absent": ["buy_estimate_text", "buy_fee_text"]
+    },
+    {
+      "name": "leading_dot",
+      "asset": "RUP",
+      "input": ".5",
+      "why": "A whole part is required",
+      "expect": { "buy_error_text": "Enter a valid amount.", "buy_review_button": "Review order [disabled]" },
+      "absent": ["buy_estimate_text", "buy_fee_text"]
+    },
+    {
+      "name": "three_decimals",
+      "asset": "RUP",
+      "input": "1.234",
+      "why": "Sub-cent precision is rejected, not rounded",
+      "expect": { "buy_error_text": "Enter a valid amount.", "buy_review_button": "Review order [disabled]" },
+      "absent": ["buy_estimate_text", "buy_fee_text"]
+    },
+    {
+      "name": "double_dot",
+      "asset": "RUP",
+      "input": "1..5",
+      "why": "The keypad allows a second dot; validation must not",
+      "expect": { "buy_error_text": "Enter a valid amount.", "buy_review_button": "Review order [disabled]" },
+      "absent": ["buy_estimate_text", "buy_fee_text"]
+    },
+    {
+      "name": "fee_min_last",
+      "asset": "RUP",
+      "input": "99.49",
+      "why": "Last amount where the 1% fee rounds below minFeeCents",
+      "expect": { "buy_estimate_text": "You get 79.592 RUP", "buy_fee_text": "Fee $0.99", "buy_review_button": "Review order" },
+      "absent": ["buy_error_text"]
+    },
+    {
+      "name": "fee_flip",
+      "asset": "RUP",
+      "input": "99.50",
+      "why": "First amount where the 1% fee (half-up) reaches $1.00",
+      "expect": { "buy_estimate_text": "You get 79.6 RUP", "buy_fee_text": "Fee $1.00", "buy_review_button": "Review order" },
+      "absent": ["buy_error_text"]
+    },
+    {
+      "name": "half_up_below",
+      "asset": "RUP",
+      "input": "100.49",
+      "why": "1.0049 cents of fee rounds down",
+      "expect": { "buy_estimate_text": "You get 80.392 RUP", "buy_fee_text": "Fee $1.00", "buy_review_button": "Review order" },
+      "absent": ["buy_error_text"]
+    },
+    {
+      "name": "half_up_at",
+      "asset": "RUP",
+      "input": "100.50",
+      "why": "Exactly half a cent rounds up (half-up, not banker's rounding)",
+      "expect": { "buy_estimate_text": "You get 80.4 RUP", "buy_fee_text": "Fee $1.01", "buy_review_button": "Review order" },
+      "absent": ["buy_error_text"]
+    },
+    {
+      "name": "cash_exact",
+      "asset": "RUP",
+      "input": "2475.25",
+      "why": "amount + fee equals cash exactly ($2,500.00), which is allowed (<=)",
+      "expect": { "buy_estimate_text": "You get 1980.2 RUP", "buy_fee_text": "Fee $24.75", "buy_review_button": "Review order" },
+      "absent": ["buy_error_text"]
+    },
+    {
+      "name": "cash_over_by_one_cent",
+      "asset": "RUP",
+      "input": "2475.26",
+      "why": "amount + fee is $2,500.01, one cent over",
+      "expect": { "buy_error_text": "Not enough cash. Available $2,500.00.", "buy_review_button": "Review order [disabled]" },
+      "absent": ["buy_estimate_text", "buy_fee_text"]
+    },
+    {
+      "name": "int64_max",
+      "asset": "RUP",
+      "input": "9223372036854775807",
+      "why": "Int.max fits Swift Int, but cents would overflow; Lorule's guard must still answer 'Not enough cash'",
+      "expect": { "buy_error_text": "Not enough cash. Available $2,500.00.", "buy_review_button": "Review order [disabled]" },
+      "absent": ["buy_estimate_text", "buy_fee_text"]
+    },
+    {
+      "name": "twenty_digits",
+      "asset": "RUP",
+      "input": "99999999999999999999",
+      "why": "Overflows Swift Int and loses precision in JS Number; both must answer 'Not enough cash' without crashing",
+      "expect": { "buy_error_text": "Not enough cash. Available $2,500.00.", "buy_review_button": "Review order [disabled]" },
+      "absent": ["buy_estimate_text", "buy_fee_text"]
+    },
+    {
+      "name": "kor_qty_truncates",
+      "asset": "KOR",
+      "input": "1",
+      "why": "1,000,000 / 3.40 is 294117.647... micros; quantity floors, never rounds",
+      "expect": { "buy_estimate_text": "You get 0.294117 KOR", "buy_fee_text": "Fee $0.99", "buy_review_button": "Review order" },
+      "absent": ["buy_error_text"]
+    },
+    {
+      "name": "tri_min_qty",
+      "asset": "TRI",
+      "input": "1",
+      "why": "Smallest possible TRI quantity keeps leading fractional zeros",
+      "expect": { "buy_estimate_text": "You get 0.001186 TRI", "buy_fee_text": "Fee $0.99", "buy_review_button": "Review order" },
+      "absent": ["buy_error_text"]
+    },
+    {
+      "name": "tri_100",
+      "asset": "TRI",
+      "input": "100",
+      "why": "SPEC reference value",
+      "expect": { "buy_estimate_text": "You get 0.118694 TRI", "buy_fee_text": "Fee $1.00", "buy_review_button": "Review order" },
+      "absent": ["buy_error_text"]
+    }
+  ],
+  "cashEdgePurchase": {
+    "description": "On a fresh launch, buy the cash_exact row to the end, check that cash reaches exactly $0.00, then open Buy again and type followUpInput.",
+    "asset": "RUP",
+    "input": "2475.25",
+    "followUpInput": "1",
+    "checkpoints": [
+      {
+        "name": "edge_review",
+        "expect": {
+          "review_asset_text": "Rupee (RUP)",
+          "review_amount_text": "$2,475.25",
+          "review_fee_text": "$24.75",
+          "review_total_text": "$2,500.00",
+          "review_qty_text": "1980.2 RUP",
+          "review_confirm_button": "Confirm purchase"
+        }
+      },
+      {
+        "name": "edge_order_complete",
+        "expect": {
+          "order_success_text": "Purchase complete",
+          "order_id_text": "ORD-0001",
+          "order_done_button": "Done"
+        },
+        "absent": ["review_confirm_button"]
+      },
+      {
+        "name": "edge_portfolio_zero_cash",
+        "expect": {
+          "portfolio_total_text": "$3,087.30",
+          "portfolio_cash_text": "Cash $0.00",
+          "asset_qty_RUP": "2100.2 RUP",
+          "asset_value_RUP": "$2,625.25",
+          "asset_qty_KOR": "12 KOR",
+          "asset_value_KOR": "$40.80",
+          "asset_qty_TRI": "0.5 TRI",
+          "asset_value_TRI": "$421.25"
+        }
+      },
+      {
+        "name": "edge_buy_with_zero_cash",
+        "expect": {
+          "buy_cash_text": "Available $0.00",
+          "buy_error_text": "Not enough cash. Available $0.00.",
+          "buy_review_button": "Review order [disabled]"
+        },
+        "absent": ["buy_estimate_text", "buy_fee_text"]
+      }
+    ]
+  }
+}

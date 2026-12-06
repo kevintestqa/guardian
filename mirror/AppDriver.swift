@@ -65,17 +65,22 @@ struct AppDriver {
         }
         // Not tappable yet: a system prompt may cover it, or (e.g. at large text sizes) it may be scrolled
         // off-screen. Dismiss prompts first, then scroll toward the element like a user would.
+        // Evaluate reachability once per pass: checking it again after the loop can disagree with the loop's own
+        // check when a prompt slides in between the two, and the tap then gives up without ever waiting (H-11).
         let deadline = Date().addingTimeInterval(8)
         var swipes = 0
-        while !isReachable(el) && Date() < deadline {
-            if dismissSystemPrompts() { continue }
-            if swipes < 8, scrollToward(el) {
-                swipes += 1
-            } else {
-                Thread.sleep(forTimeInterval: 0.3)
+        var reachable = isReachable(el)
+        while !reachable && Date() < deadline {
+            if !dismissSystemPrompts() {
+                if swipes < 8, scrollToward(el) {
+                    swipes += 1
+                } else {
+                    Thread.sleep(forTimeInterval: 0.3)
+                }
             }
+            reachable = isReachable(el)
         }
-        guard isReachable(el) else {
+        guard reachable else {
             interruptions.record("Unreachable: \(id) stayed covered after \(swipes) scroll attempt(s)"
                                  + (app.keyboards.firstMatch.exists ? " with the keyboard open" : ""))
             if strict { XCTFail("[\(name)] \(id) exists but stays covered", file: file, line: line) }
@@ -83,6 +88,19 @@ struct AppDriver {
         }
         if let point { el.coordinate(withNormalizedOffset: point).tap() } else { el.tap() }
         return true
+    }
+
+    /// Taps `id`, then waits for `next` to appear, retrying up to 3 times. A system prompt that arrives just as
+    /// the tap lands (e.g. "Save Password?" right after sign-in) swallows the tap, and the screen never opens (H-11).
+    func tap(_ id: String, expecting next: String, file: StaticString = #filePath, line: UInt = #line) {
+        for attempt in 1...3 {
+            guard tap(id, file: file, line: line) else { return }
+            if element(next).waitForExistence(timeout: 4) { return }
+            dismissSystemPrompts()
+            interruptions.record("Retapped \(id) (attempt \(attempt)): \(next) did not appear")
+        }
+        interruptions.record("Unreachable: \(next) never appeared after tapping \(id)")
+        if strict { XCTFail("[\(name)] tapping \(id) never showed \(next)", file: file, line: line) }
     }
 
     /// Hittable and entirely above the keyboard. `isHittable` alone says yes for an element whose center is
@@ -140,7 +158,7 @@ struct AppDriver {
             .press(forDuration: 0.05, thenDragTo: origin.withOffset(CGVector(dx: 8, dy: endY)))
     }
 
-    /// Replaces a field's contents, then checks the field holds exactly `text`, retrying up to 3 times.
+    /// Replaces a field's contents (an empty `text` clears it), then checks the field holds exactly `text`, retrying up to 3 times.
     /// Deletes as many characters as the field holds (secure fields report one bullet per character; empty
     /// fields report their placeholder, which is harmless to over-delete). Taps the trailing edge so the
     /// caret lands after the text: a center tap can land mid-text when it overflows the field, and the
@@ -154,7 +172,9 @@ struct AppDriver {
             el.typeText(delete + text)
             let secure = el.elementType == .secureTextField
             let held = (el.value as? String) ?? ""
-            if secure ? held == String(repeating: "•", count: text.count) : held == text { return }
+            // A cleared field reports its placeholder as its value.
+            let cleared = text.isEmpty && (held.isEmpty || held == el.placeholderValue)
+            if cleared || (secure ? held == String(repeating: "•", count: text.count) : held == text) { return }
             // Secure fields are logged by length only.
             interruptions.record("Retyped \(id) (attempt \(attempt)): field held "
                                  + (secure ? "\(held.count) characters, expected \(text.count)" : "\"\(held)\""))
