@@ -57,7 +57,11 @@ cd apps/lorule && xcodegen generate && cd ../..   # after any project.yml change
 
 ## 3. Run the release gate
 
-The gate is the Mirror of Twilight journey at **two text sizes**, standard (D6) and largest accessibility size (D8). Both block a release.
+The gate is the Mirror of Twilight journey at **two text sizes**, standard (D6) and largest accessibility size (D8), plus the **boundary-value** test (D11). All three block a release. Check the boundary table first; it takes a second:
+
+```bash
+scripts/boundaries-check.py   # must print 27/27 rows match the spec
+```
 
 ```bash
 cd apps/lorule && xcodegen generate
@@ -69,16 +73,16 @@ cd ../..
 scripts/mirror-export.sh apps/lorule/build/Mirror.xcresult evidence/<JIRA-KEY>
 ```
 
-Takes about **3 minutes**. Hyrule must be installed first (step 2).
+Takes about **8.5 minutes** (the boundary test is about 5.5 of that). Hyrule must be installed first (step 2).
 
 ### Reading the verdict
 | Signal | Pass | Fail |
 |---|---|---|
 | `xcodebuild` exit code | `0` | `65` (test failures); anything else is a build or setup problem |
-| Test cases | `testFullJourney` **and** `testFullJourneyLargestText` passed | either failed |
-| Export summary line | `{'checkpoints': 11, 'parityDiffs': 0, 'specViolations': 0}` for **both** reports | any non-zero count |
+| Test cases | `testFullJourney`, `testFullJourneyLargestText` **and** `testBoundaries` passed | any failed |
+| Export summary lines | `{'checkpoints': 11, …: 0, …: 0}` for both journeys and `{'checkpoints': 27, …: 0, …: 0}` for boundaries | any non-zero count |
 
-Then open `evidence/<JIRA-KEY>/mirror-report.md` and `mirror-report-largest-text.md`: the verdict is first, then only the findings.
+Then open `evidence/<JIRA-KEY>/mirror-report.md`, `mirror-report-largest-text.md` and `mirror-report-boundaries.md`: the verdict is first, then only the findings.
 
 | Finding | Means |
 |---|---|

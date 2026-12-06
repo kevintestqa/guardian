@@ -26,6 +26,8 @@ contract/            Shared source of truth for both apps
   SPEC.md            Screens, flow, rules, math and reference values
   accessibility-ids.json
   fixtures.json      Fake user, cash, assets and fee rules
+  checkpoints.json   Expected values at each journey checkpoint
+  boundaries.json    Boundary-value rows for the Buy screen (LRL-31)
 apps/
   hyrule/            React Native (Expo)
   lorule/            SwiftUI (XcodeGen project.yml + LoruleUITests)
@@ -86,12 +88,19 @@ A release ships only if **every** blocking check passes. Fail-closed: a check th
 |---|---|---|
 | Mirror of Twilight, **standard text size**: 11 checkpoints, 0 spec violations, 0 parity diffs, every element reachable | **Yes** | D6 (Epic 2) |
 | Mirror of Twilight, **largest accessibility text size** (AX-XXXL): the same checks | **Yes** | **D8**, 2026-12-05 ([LRL-29](https://kevindevops0920-1794359562414.atlassian.net/browse/LRL-29)) |
+| Mirror of Twilight, **boundary values**: the 23 Buy-screen rows in `contract/boundaries.json` plus a purchase that spends all cash (27 checkpoints), 0 spec violations, 0 parity diffs | **Yes** | **D11**, 2026-12-06 ([LRL-31](https://kevindevops0920-1794359562414.atlassian.net/browse/LRL-31)) |
 | Accessibility capture (Apple's `performAccessibilityAudit`), the Sages (Saria, Rauru) | No: advisory, human triage | D7 |
 
 **D8: the largest-text journey is a release gate.** Approved by the project owner on 2026-12-05.
 - **Why:** users who set the largest text size must be able to sign in, see their holdings and buy. The run had never passed, so until B-05 ([LRL-14](https://kevindevops0920-1794359562414.atlassian.net/browse/LRL-14)) and B-14 ([LRL-25](https://kevindevops0920-1794359562414.atlassian.net/browse/LRL-25)) were fixed it was advisory only. It now passes with 0 findings in both apps.
 - **Proof it blocks:** with Hyrule's B-14 fix planted back out, the gate failed with 6 spec violations and 6 parity diffs ([planted run](evidence/LRL-29/planted/mirror-report-largest-text.md)). With the real apps it passes ([green run](evidence/LRL-29/green/mirror-report-largest-text.md)).
 - **Limits:** the gate checks values and that every element can be reached, **not how the screen looks**. Words broken mid-word, or text that doesn't scale at all (B-04), would still pass. Screenshot review and Saria cover those.
+
+**D11: boundary values are a release gate on every run.** Approved by the project owner on 2026-12-06.
+- **Why:** fees and cash limits are money. An off-by-one at the fee flip ($99.50), at half-up rounding ($100.50) or at the exact-cash edge ($2,475.25) is a release blocker, not a warning.
+- **Two layers:** `scripts/boundaries-check.py` recomputes every row from SPEC.md, so the table itself can't be wrong; `testBoundaries` then runs it through both apps.
+- **Proof it blocks:** with Lorule's fee planted to round half-down, exactly the two rows at those edges failed ([planted run](evidence/LRL-31/planted/mirror-report-boundaries.md)). With the real apps it passes ([green run](evidence/LRL-31/green/mirror-report-boundaries.md)).
+- **Cost:** about 5.5 extra minutes, so the full gate takes about 8.5. Revisit when CI (Epic 3) can run tests in parallel.
 
 ### Decision log
 | ID | Decision |
@@ -106,6 +115,7 @@ A release ships only if **every** blocking check passes. Fail-closed: a check th
 | D8 | The largest-text journey is a release gate (above) |
 | D9 | Rauru (performance) judges physical-device evidence only; simulator evidence is refused ([LRL-30](https://kevindevops0920-1794359562414.atlassian.net/browse/LRL-30)) |
 | D10 | Signing out clears everything about the user from the app; signing back in restores only that user's own data, as brokerage apps do. Decided 2026-12-05; implemented in [LRL-35](https://kevindevops0920-1794359562414.atlassian.net/browse/LRL-35) (epic [LRL-34](https://kevindevops0920-1794359562414.atlassian.net/browse/LRL-34)) |
+| D11 | Boundary values are a release gate on every run (above) |
 
 ## The Sages (specialist AI test agents)
 
