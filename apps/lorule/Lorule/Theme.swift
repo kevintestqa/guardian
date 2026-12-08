@@ -10,6 +10,11 @@ enum Theme {
     static let gold = Color(hex: 0xC9A227)
     static let error = Color(hex: 0xB3261E)
     static let border = Color(hex: 0xE1E6E0)
+
+    /// Input placeholder in `muted`, like Hyrule's placeholderTextColor; the system gray differs (B-02).
+    static func placeholder(_ text: String) -> Text {
+        Text(verbatim: text).foregroundStyle(muted)
+    }
 }
 
 extension Color {

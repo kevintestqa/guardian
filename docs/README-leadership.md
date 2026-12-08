@@ -22,7 +22,7 @@ Rewriting a mobile app (here, React Native → native iOS) is a large investment
 | A **regression introduced by the rewrite** caught: the new app ignored the phone's text-size setting | Fixed and verified ([B-04](../BUGS.md)) |
 | Money edge cases (fees, rounding, the exact balance) are now blocking checks | Both apps pass all 27 checks ([LRL-31](../evidence/LRL-31)) |
 | The gates are **proven to block**: bugs planted on purpose were caught every time | [LRL-8](../evidence/LRL-8/README.md), [LRL-29](../evidence/LRL-29), [LRL-31](../evidence/LRL-31) |
-| 17 issues logged, each with an owner, a status and evidence | [Bug ledger](../BUGS.md) |
+| 18 issues logged, each with an owner, a status and evidence | [Bug ledger](../BUGS.md) |
 
 ## How AI is governed
 

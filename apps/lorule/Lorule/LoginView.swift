@@ -15,6 +15,7 @@ struct LoginView: View {
                 Text(verbatim: "▲")
                     .scaledFont(44)
                     .foregroundStyle(Theme.gold)
+                    .accessibilityHidden(true) // decorative (B-07)
                 Text(verbatim: "Lorule Wallet")
                     .scaledFont(34, weight: .bold)
                     .titleFits()
@@ -30,7 +31,7 @@ struct LoginView: View {
             .padding(.top, 48)
             .padding(.bottom, 24)
 
-            TextField("Email", text: $email)
+            TextField("Email", text: $email, prompt: Theme.placeholder("Email"))
                 .keyboardType(.emailAddress)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
@@ -38,7 +39,7 @@ struct LoginView: View {
                 .inputField()
                 .accessibilityIdentifier(ids.loginEmailInput)
 
-            SecureField("Password", text: $password)
+            SecureField("Password", text: $password, prompt: Theme.placeholder("Password"))
                 .textContentType(.password)
                 .onSubmit(submit)
                 .inputField()

@@ -1,0 +1,691 @@
+{
+  "checkpoints" : [
+    {
+      "a11y" : {
+
+      },
+      "findings" : [
+
+      ],
+      "hyrule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order [disabled]"
+      },
+      "lorule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order [disabled]"
+      },
+      "name" : "cleared"
+    },
+    {
+      "a11y" : {
+
+      },
+      "findings" : [
+
+      ],
+      "hyrule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_error_text" : "Minimum buy is $1.00.",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order [disabled]"
+      },
+      "lorule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_error_text" : "Minimum buy is $1.00.",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order [disabled]"
+      },
+      "name" : "zero"
+    },
+    {
+      "a11y" : {
+
+      },
+      "findings" : [
+
+      ],
+      "hyrule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_error_text" : "Minimum buy is $1.00.",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order [disabled]"
+      },
+      "lorule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_error_text" : "Minimum buy is $1.00.",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order [disabled]"
+      },
+      "name" : "zero_cents"
+    },
+    {
+      "a11y" : {
+
+      },
+      "findings" : [
+
+      ],
+      "hyrule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_error_text" : "Minimum buy is $1.00.",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order [disabled]"
+      },
+      "lorule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_error_text" : "Minimum buy is $1.00.",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order [disabled]"
+      },
+      "name" : "min_minus_one_cent"
+    },
+    {
+      "a11y" : {
+
+      },
+      "findings" : [
+
+      ],
+      "hyrule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_estimate_text" : "You get 0.8 RUP",
+        "buy_fee_text" : "Fee $0.99",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order"
+      },
+      "lorule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_estimate_text" : "You get 0.8 RUP",
+        "buy_fee_text" : "Fee $0.99",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order"
+      },
+      "name" : "min_exact"
+    },
+    {
+      "a11y" : {
+
+      },
+      "findings" : [
+
+      ],
+      "hyrule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_estimate_text" : "You get 0.8 RUP",
+        "buy_fee_text" : "Fee $0.99",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order"
+      },
+      "lorule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_estimate_text" : "You get 0.8 RUP",
+        "buy_fee_text" : "Fee $0.99",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order"
+      },
+      "name" : "min_one_decimal"
+    },
+    {
+      "a11y" : {
+
+      },
+      "findings" : [
+
+      ],
+      "hyrule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_estimate_text" : "You get 0.8 RUP",
+        "buy_fee_text" : "Fee $0.99",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order"
+      },
+      "lorule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_estimate_text" : "You get 0.8 RUP",
+        "buy_fee_text" : "Fee $0.99",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order"
+      },
+      "name" : "min_two_decimals"
+    },
+    {
+      "a11y" : {
+
+      },
+      "findings" : [
+
+      ],
+      "hyrule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_estimate_text" : "You get 0.8 RUP",
+        "buy_fee_text" : "Fee $0.99",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order"
+      },
+      "lorule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_estimate_text" : "You get 0.8 RUP",
+        "buy_fee_text" : "Fee $0.99",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order"
+      },
+      "name" : "leading_zeros"
+    },
+    {
+      "a11y" : {
+
+      },
+      "findings" : [
+
+      ],
+      "hyrule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_error_text" : "Enter a valid amount.",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order [disabled]"
+      },
+      "lorule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_error_text" : "Enter a valid amount.",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order [disabled]"
+      },
+      "name" : "trailing_dot"
+    },
+    {
+      "a11y" : {
+
+      },
+      "findings" : [
+
+      ],
+      "hyrule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_error_text" : "Enter a valid amount.",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order [disabled]"
+      },
+      "lorule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_error_text" : "Enter a valid amount.",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order [disabled]"
+      },
+      "name" : "leading_dot"
+    },
+    {
+      "a11y" : {
+
+      },
+      "findings" : [
+
+      ],
+      "hyrule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_error_text" : "Enter a valid amount.",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order [disabled]"
+      },
+      "lorule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_error_text" : "Enter a valid amount.",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order [disabled]"
+      },
+      "name" : "three_decimals"
+    },
+    {
+      "a11y" : {
+
+      },
+      "findings" : [
+
+      ],
+      "hyrule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_error_text" : "Enter a valid amount.",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order [disabled]"
+      },
+      "lorule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_error_text" : "Enter a valid amount.",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order [disabled]"
+      },
+      "name" : "double_dot"
+    },
+    {
+      "a11y" : {
+
+      },
+      "findings" : [
+
+      ],
+      "hyrule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_estimate_text" : "You get 79.592 RUP",
+        "buy_fee_text" : "Fee $0.99",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order"
+      },
+      "lorule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_estimate_text" : "You get 79.592 RUP",
+        "buy_fee_text" : "Fee $0.99",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order"
+      },
+      "name" : "fee_min_last"
+    },
+    {
+      "a11y" : {
+
+      },
+      "findings" : [
+
+      ],
+      "hyrule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_estimate_text" : "You get 79.6 RUP",
+        "buy_fee_text" : "Fee $1.00",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order"
+      },
+      "lorule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_estimate_text" : "You get 79.6 RUP",
+        "buy_fee_text" : "Fee $1.00",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order"
+      },
+      "name" : "fee_flip"
+    },
+    {
+      "a11y" : {
+
+      },
+      "findings" : [
+
+      ],
+      "hyrule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_estimate_text" : "You get 80.392 RUP",
+        "buy_fee_text" : "Fee $1.00",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order"
+      },
+      "lorule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_estimate_text" : "You get 80.392 RUP",
+        "buy_fee_text" : "Fee $1.00",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order"
+      },
+      "name" : "half_up_below"
+    },
+    {
+      "a11y" : {
+
+      },
+      "findings" : [
+
+      ],
+      "hyrule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_estimate_text" : "You get 80.4 RUP",
+        "buy_fee_text" : "Fee $1.01",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order"
+      },
+      "lorule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_estimate_text" : "You get 80.4 RUP",
+        "buy_fee_text" : "Fee $1.01",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order"
+      },
+      "name" : "half_up_at"
+    },
+    {
+      "a11y" : {
+
+      },
+      "findings" : [
+
+      ],
+      "hyrule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_estimate_text" : "You get 1980.2 RUP",
+        "buy_fee_text" : "Fee $24.75",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order"
+      },
+      "lorule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_estimate_text" : "You get 1980.2 RUP",
+        "buy_fee_text" : "Fee $24.75",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order"
+      },
+      "name" : "cash_exact"
+    },
+    {
+      "a11y" : {
+
+      },
+      "findings" : [
+
+      ],
+      "hyrule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_error_text" : "Not enough cash. Available $2,500.00.",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order [disabled]"
+      },
+      "lorule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_error_text" : "Not enough cash. Available $2,500.00.",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order [disabled]"
+      },
+      "name" : "cash_over_by_one_cent"
+    },
+    {
+      "a11y" : {
+
+      },
+      "findings" : [
+
+      ],
+      "hyrule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_error_text" : "Not enough cash. Available $2,500.00.",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order [disabled]"
+      },
+      "lorule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_error_text" : "Not enough cash. Available $2,500.00.",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order [disabled]"
+      },
+      "name" : "int64_max"
+    },
+    {
+      "a11y" : {
+
+      },
+      "findings" : [
+
+      ],
+      "hyrule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_error_text" : "Not enough cash. Available $2,500.00.",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order [disabled]"
+      },
+      "lorule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_error_text" : "Not enough cash. Available $2,500.00.",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order [disabled]"
+      },
+      "name" : "twenty_digits"
+    },
+    {
+      "a11y" : {
+
+      },
+      "findings" : [
+
+      ],
+      "hyrule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_estimate_text" : "You get 0.294117 KOR",
+        "buy_fee_text" : "Fee $0.99",
+        "buy_price_text" : "1 KOR = $3.40",
+        "buy_review_button" : "Review order"
+      },
+      "lorule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_estimate_text" : "You get 0.294117 KOR",
+        "buy_fee_text" : "Fee $0.99",
+        "buy_price_text" : "1 KOR = $3.40",
+        "buy_review_button" : "Review order"
+      },
+      "name" : "kor_qty_truncates"
+    },
+    {
+      "a11y" : {
+
+      },
+      "findings" : [
+
+      ],
+      "hyrule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_estimate_text" : "You get 0.001186 TRI",
+        "buy_fee_text" : "Fee $0.99",
+        "buy_price_text" : "1 TRI = $842.50",
+        "buy_review_button" : "Review order"
+      },
+      "lorule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_estimate_text" : "You get 0.001186 TRI",
+        "buy_fee_text" : "Fee $0.99",
+        "buy_price_text" : "1 TRI = $842.50",
+        "buy_review_button" : "Review order"
+      },
+      "name" : "tri_min_qty"
+    },
+    {
+      "a11y" : {
+
+      },
+      "findings" : [
+
+      ],
+      "hyrule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_estimate_text" : "You get 0.118694 TRI",
+        "buy_fee_text" : "Fee $1.00",
+        "buy_price_text" : "1 TRI = $842.50",
+        "buy_review_button" : "Review order"
+      },
+      "lorule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $2,500.00",
+        "buy_estimate_text" : "You get 0.118694 TRI",
+        "buy_fee_text" : "Fee $1.00",
+        "buy_price_text" : "1 TRI = $842.50",
+        "buy_review_button" : "Review order"
+      },
+      "name" : "tri_100"
+    },
+    {
+      "a11y" : {
+
+      },
+      "findings" : [
+
+      ],
+      "hyrule" : {
+        "review_amount_text" : "$2,475.25",
+        "review_asset_text" : "Rupee (RUP)",
+        "review_confirm_button" : "Confirm purchase",
+        "review_fee_text" : "$24.75",
+        "review_qty_text" : "1980.2 RUP",
+        "review_total_text" : "$2,500.00"
+      },
+      "lorule" : {
+        "review_amount_text" : "$2,475.25",
+        "review_asset_text" : "Rupee (RUP)",
+        "review_confirm_button" : "Confirm purchase",
+        "review_fee_text" : "$24.75",
+        "review_qty_text" : "1980.2 RUP",
+        "review_total_text" : "$2,500.00"
+      },
+      "name" : "edge_review"
+    },
+    {
+      "a11y" : {
+
+      },
+      "findings" : [
+
+      ],
+      "hyrule" : {
+        "order_done_button" : "Done",
+        "order_id_text" : "ORD-0001",
+        "order_success_text" : "Purchase complete"
+      },
+      "lorule" : {
+        "order_done_button" : "Done",
+        "order_id_text" : "ORD-0001",
+        "order_success_text" : "Purchase complete"
+      },
+      "name" : "edge_order_complete"
+    },
+    {
+      "a11y" : {
+
+      },
+      "findings" : [
+
+      ],
+      "hyrule" : {
+        "asset_buy_KOR" : "Buy Korok Seed",
+        "asset_buy_RUP" : "Buy Rupee",
+        "asset_buy_TRI" : "Buy Triforce Shard",
+        "asset_qty_KOR" : "12 KOR",
+        "asset_qty_RUP" : "2100.2 RUP",
+        "asset_qty_TRI" : "0.5 TRI",
+        "asset_row_KOR" : "<present>",
+        "asset_row_RUP" : "<present>",
+        "asset_row_TRI" : "<present>",
+        "asset_value_KOR" : "$40.80",
+        "asset_value_RUP" : "$2,625.25",
+        "asset_value_TRI" : "$421.25",
+        "portfolio_cash_text" : "Cash $0.00",
+        "portfolio_total_text" : "$3,087.30",
+        "sign_out_button" : "Sign out"
+      },
+      "lorule" : {
+        "asset_buy_KOR" : "Buy Korok Seed",
+        "asset_buy_RUP" : "Buy Rupee",
+        "asset_buy_TRI" : "Buy Triforce Shard",
+        "asset_qty_KOR" : "12 KOR",
+        "asset_qty_RUP" : "2100.2 RUP",
+        "asset_qty_TRI" : "0.5 TRI",
+        "asset_row_KOR" : "<present>",
+        "asset_row_RUP" : "<present>",
+        "asset_row_TRI" : "<present>",
+        "asset_value_KOR" : "$40.80",
+        "asset_value_RUP" : "$2,625.25",
+        "asset_value_TRI" : "$421.25",
+        "portfolio_cash_text" : "Cash $0.00",
+        "portfolio_total_text" : "$3,087.30",
+        "sign_out_button" : "Sign out"
+      },
+      "name" : "edge_portfolio_zero_cash"
+    },
+    {
+      "a11y" : {
+
+      },
+      "findings" : [
+
+      ],
+      "hyrule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $0.00",
+        "buy_error_text" : "Not enough cash. Available $0.00.",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order [disabled]"
+      },
+      "lorule" : {
+        "buy_amount_input" : "<input>",
+        "buy_cash_text" : "Available $0.00",
+        "buy_error_text" : "Not enough cash. Available $0.00.",
+        "buy_price_text" : "1 RUP = $1.25",
+        "buy_review_button" : "Review order [disabled]"
+      },
+      "name" : "edge_buy_with_zero_cash"
+    }
+  ],
+  "device" : "iPhone 17 Pro \/ iOS 26.5",
+  "generatedAt" : "2026-12-08T01:02:39Z",
+  "interruptions" : {
+    "hyrule" : [
+      "Dismissed \"Save Password?\" via \"Not Now\"",
+      "Dismissed \"Save Password?\" via \"Not Now\"",
+      "Dismissed \"Save Password?\" via \"Not Now\"",
+      "Dismissed \"Save Password?\" via \"Not Now\""
+    ],
+    "lorule" : [
+      "Dismissed \"Save Password?\" via \"Not Now\"",
+      "Dismissed \"Save Password?\" via \"Not Now\"",
+      "Dismissed \"Save Password?\" via \"Not Now\"",
+      "Dismissed \"Save Password?\" via \"Not Now\""
+    ]
+  },
+  "launchArguments" : [
+
+  ],
+  "suite" : "Mirror of Twilight",
+  "summary" : {
+    "checkpoints" : 27,
+    "parityDiffs" : 0,
+    "specViolations" : 0
+  },
+  "variant" : "boundaries"
+}

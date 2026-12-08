@@ -51,7 +51,9 @@ export default function Review() {
 
       {done ? (
         <Card style={{ alignItems: 'center', paddingVertical: 32 }}>
-          <Text style={{ fontSize: 44, color: colors.gold }}>✦</Text>
+          <Text style={{ fontSize: 44, color: colors.gold }} accessible={false} aria-hidden>
+            ✦
+          </Text>
           <Text testID={ids.orderSuccessText} style={[styles.big, { fontSize: 26 }]} accessibilityRole="header">
             Purchase complete
           </Text>

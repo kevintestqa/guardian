@@ -185,6 +185,11 @@ struct AppDriver {
 
     /// One accessibility-tree fetch, then a walk: much faster than querying each ID separately.
     func snapshot() -> Snapshot {
+        contractNodes().mapValues(describe)
+    }
+
+    /// The first on-screen node for each contract ID, from a single tree fetch.
+    private func contractNodes() -> [String: XCUIElementSnapshot] {
         let root: XCUIElementSnapshot
         do {
             root = try app.snapshot()
@@ -194,12 +199,12 @@ struct AppDriver {
             return [:]
         }
         let wanted = Set(contract.allScreenIDs)
-        var result: Snapshot = [:]
+        var result: [String: XCUIElementSnapshot] = [:]
 
         func walk(_ node: XCUIElementSnapshot) {
             let id = node.identifier
             if wanted.contains(id), result[id] == nil {
-                result[id] = describe(node)
+                result[id] = node
             }
             node.children.forEach(walk)
         }
@@ -232,6 +237,23 @@ struct AppDriver {
             if !dismissSystemPrompts() { Thread.sleep(forTimeInterval: 0.3) }
             snap = snapshot()
         }
-        return snap
+        // Values can match while the layout is still animating; a screenshot then shows elements mid-move,
+        // e.g. Sign in drawn over a just-inserted error (B-17, H-12). Wait for it to stop, then re-read.
+        return waitForStillLayout() ? snapshot() : snap
+    }
+
+    /// Polls contract element frames until two reads 0.1 s apart match. Returns false if nothing was read.
+    private func waitForStillLayout(timeout: TimeInterval = 2) -> Bool {
+        let deadline = Date().addingTimeInterval(timeout)
+        var previous = contractNodes().mapValues(\.frame)
+        guard !previous.isEmpty else { return false }
+        while Date() < deadline {
+            Thread.sleep(forTimeInterval: 0.1)
+            let current = contractNodes().mapValues(\.frame)
+            if current == previous { return true }
+            previous = current
+        }
+        interruptions.record("Layout still moving after \(timeout)s")
+        return true
     }
 }

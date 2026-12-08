@@ -17,6 +17,7 @@ struct ReviewView: View {
                     Text(verbatim: "✦")
                         .scaledFont(44)
                         .foregroundStyle(Theme.gold)
+                        .accessibilityHidden(true) // decorative (B-07)
                     Text(verbatim: "Purchase complete")
                         .scaledFont(26, weight: .bold)
                         .foregroundStyle(Theme.text)

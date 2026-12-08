@@ -26,7 +26,7 @@ struct BuyView: View {
             .card()
 
             SectionLabel(text: "Amount (USD)")
-            TextField("0.00", text: $input)
+            TextField("0.00", text: $input, prompt: Theme.placeholder("0.00"))
                 .keyboardType(.decimalPad)
                 .focused($amountFocused)
                 .inputField(fontSize: 28, weight: .semibold)

@@ -32,7 +32,10 @@ export default function Login() {
   return (
     <Screen>
       <View style={{ alignItems: 'center', gap: 6, marginTop: 48, marginBottom: 24 }}>
-        <Text style={{ fontSize: 44 }}>▲</Text>
+        {/* Decorative: gold like Lorule's (B-01), hidden from VoiceOver (B-07) */}
+        <Text style={{ fontSize: 44, color: colors.gold }} accessible={false} aria-hidden>
+          ▲
+        </Text>
         <Text
           testID={ids.appTitle}
           style={[styles.big, { color: colors.primary, textAlign: 'center' }]}

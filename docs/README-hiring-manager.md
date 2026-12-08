@@ -51,12 +51,12 @@ From the [bug ledger](../BUGS.md), which credits whichever agent found each bug:
 
 | | Count | Examples |
 |---|---|---|
-| App bugs logged | 17 | |
-| Fixed and verified | 5 | **B-05 (critical):** login hidden behind the keyboard at the largest text size, Hyrule. **B-04 (high):** Lorule ignored Dynamic Type, a regression in the rewrite |
-| Open | 4 | Decorative glyphs read aloud by VoiceOver; contrast |
-| Under investigation / unverified | 6 | Mostly AI suggestions not yet reproduced. They are **not** counted as bugs until they are |
-| Triaged as not a bug | 2 | Apple audit false positives, with the reasoning recorded |
-| Test-harness bugs | 11 | Each diagnosed and fixed, e.g. a `tap()` race with the iOS "Save Password?" prompt (H-11) |
+| App bugs logged | 18 | |
+| Fixed and verified | 8 | **B-05 (critical):** login hidden behind the keyboard at the largest text size, Hyrule. **B-04 (high):** Lorule ignored Dynamic Type, a regression in the rewrite |
+| Open | 1 | A truncated email field at the largest text size (B-18) |
+| Under investigation / unverified | 3 | Mostly AI suggestions not yet reproduced. They are **not** counted as bugs until they are |
+| Triaged as not a bug | 6 | Apple audit false positives, a screenshot artifact, decorative glyphs exempt from contrast rules, and an "overlap" that was the harness screenshotting mid-animation (H-12). Reasoning recorded for each |
+| Test-harness bugs | 12 | Each diagnosed and fixed, e.g. a `tap()` race with the iOS "Save Password?" prompt (H-11) |
 
 ## How I know the gates work
 
