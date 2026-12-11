@@ -30,6 +30,7 @@ contract/            Shared source of truth for both apps
   fixtures.json      Fake user, cash, assets and fee rules
   checkpoints.json   Expected values at each journey checkpoint
   boundaries.json    Boundary-value rows for the Buy screen (LRL-31)
+  locales.json       Per-region Buy rows: the region's decimal separator (D12, LRL-12): de, en_DE, es_ES, es_MX, ja
 apps/
   hyrule/            React Native (Expo)
   lorule/            SwiftUI (XcodeGen project.yml + LoruleUITests)
@@ -91,6 +92,7 @@ A release ships only if **every** blocking check passes. Fail-closed: a check th
 | Mirror of Twilight, **standard text size**: 11 checkpoints, 0 spec violations, 0 parity diffs, every element reachable | **Yes** | D6 (Epic 2) |
 | Mirror of Twilight, **largest accessibility text size** (AX-XXXL): the same checks | **Yes** | **D8**, 2026-12-05 ([LRL-29](https://kevindevops0920-1794359562414.atlassian.net/browse/LRL-29)) |
 | Mirror of Twilight, **boundary values**: the 23 Buy-screen rows in `contract/boundaries.json` plus a purchase that spends all cash (27 checkpoints), 0 spec violations, 0 parity diffs | **Yes** | **D11**, 2026-12-06 ([LRL-31](https://kevindevops0920-1794359562414.atlassian.net/browse/LRL-31)) |
+| Mirror of Twilight, **locales**: the 27 Buy-screen rows in `contract/locales.json`, typed with each region's decimal separator (de_DE, en_DE, es_ES, es_MX, ja_JP), 0 spec violations, 0 parity diffs | **Yes** | **D13**, 2026-12-07 ([LRL-12](https://kevindevops0920-1794359562414.atlassian.net/browse/LRL-12)) |
 | Accessibility capture (Apple's `performAccessibilityAudit`), the Sages (Saria, Rauru) | No: advisory, human triage | D7 |
 
 **D8: the largest-text journey is a release gate.** Approved by the project owner on 2026-12-05.
@@ -102,7 +104,13 @@ A release ships only if **every** blocking check passes. Fail-closed: a check th
 - **Why:** fees and cash limits are money. An off-by-one at the fee flip ($99.50), at half-up rounding ($100.50) or at the exact-cash edge ($2,475.25) is a release blocker, not a warning.
 - **Two layers:** `scripts/boundaries-check.py` recomputes every row from SPEC.md, so the table itself can't be wrong; `testBoundaries` then runs it through both apps.
 - **Proof it blocks:** with Lorule's fee planted to round half-down, exactly the two rows at those edges failed ([planted run](evidence/LRL-31/planted/mirror-report-boundaries.md)). With the real apps it passes ([green run](evidence/LRL-31/green/mirror-report-boundaries.md)).
-- **Cost:** about 5.5 extra minutes, so the full gate takes about 8.5. Revisit when CI (Epic 3) can run tests in parallel.
+- **Cost:** about 5.5 extra minutes, so the full gate took about 8.5. Revisit when CI (Epic 3) can run tests in parallel.
+
+**D13: locale rows are a release gate on every run.** Approved by the project owner on 2026-12-07.
+- **Why:** before D12, a German user could only buy whole dollars (B-19): the de_DE decimal keypad types `,` and has no `.` key, and both apps rejected `,`. Both apps agreed, so the parity check could never see it; only a spec rule plus per-region rows can.
+- **Two layers, as D11:** `scripts/boundaries-check.py` also recomputes `contract/locales.json` from SPEC.md (and refuses rows the region's keypad can't type); `testLocales` launches both apps in each region and types the rows.
+- **Proof it blocks:** on the Hyrule build from before the fix, exactly the 9 predicted rows failed (30 spec violations, 30 parity diffs); the 6 rows that are invalid or whole either way passed ([red run](evidence/LRL-12/red/mirror-report-locales.md)). With both apps fixed it passes ([green run](evidence/LRL-12/green/mirror-report-locales.md)). A second plant in Lorule, the separator guessed from the user's preferred language instead of the region, failed exactly the 4 predicted en_DE and es_MX rows ([planted run](evidence/LRL-12/planted-preferred-language/mirror-report-locales.md)): those two regions exist to catch it.
+- **Cost:** about 6 extra minutes with 5 regions; the full gate now takes about 15 (4 tests). CI parallelism (Epic 3) is the fix.
 
 ### Decision log
 | ID | Decision |
@@ -118,6 +126,8 @@ A release ships only if **every** blocking check passes. Fail-closed: a check th
 | D9 | Rauru (performance) judges physical-device evidence only; simulator evidence is refused ([LRL-30](https://kevindevops0920-1794359562414.atlassian.net/browse/LRL-30)) |
 | D10 | Signing out clears everything about the user from the app; signing back in restores only that user's own data, as brokerage apps do. Decided 2026-12-05; implemented in [LRL-35](https://kevindevops0920-1794359562414.atlassian.net/browse/LRL-35) (epic [LRL-34](https://kevindevops0920-1794359562414.atlassian.net/browse/LRL-34)) |
 | D11 | Boundary values are a release gate on every run (above) |
+| D12 | The Buy amount accepts the decimal separator of the user's region, which is what the decimal keypad types: `,` in de_DE and en_DE, `.` in en_US; the other separator is invalid. Money is still displayed in the US format everywhere. Decided 2026-12-07 ([LRL-12](https://kevindevops0920-1794359562414.atlassian.net/browse/LRL-12)): before it, a German user could only buy whole dollars, in both apps (B-19) |
+| D13 | Locale rows are a release gate on every run (above) |
 
 ## The Sages (specialist AI test agents)
 

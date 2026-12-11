@@ -107,10 +107,12 @@ def main(argv):
             key, _, value = args.pop(0).partition("=")
             meta[key] = value
         elif flag == "--checkpoints" and args:
-            # checkpoints.json or boundaries.json (rows + cashEdgePurchase); repeat the flag to merge several.
+            # checkpoints.json, boundaries.json (rows + cashEdgePurchase) or locales.json (rows per locale);
+            # repeat the flag to merge several.
             contract = json.load(open(args.pop(0)))
             cps = contract.get("checkpoints", []) + contract.get("rows", []) \
-                + contract.get("cashEdgePurchase", {}).get("checkpoints", [])
+                + contract.get("cashEdgePurchase", {}).get("checkpoints", []) \
+                + [row for loc in contract.get("locales", []) for row in loc["rows"]]
             report.setdefault("_expect", {}).update({c["name"]: c["expect"] for c in cps})
             if "allowedParityDiffs" in contract:
                 report["allowedParityDiffs"] = contract["allowedParityDiffs"]

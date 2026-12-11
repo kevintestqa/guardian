@@ -44,6 +44,7 @@ cd ../..
 ```
 
 - After a **JS-only change**, you can skip `prebuild` and just rerun `xcodebuild`; the Release build re-bundles the JavaScript.
+- **Smoke-launch before a gate run** after any Hyrule change: `xcrun simctl launch $SIM com.lorule.hyrule`, open Buy once, and check `xcrun simctl spawn $SIM log show --last 2m --predicate 'process == "Hyrule"' | grep "Unhandled JS"` is empty. `tsc` passing proves nothing about Hermes: its `Intl` on iOS lacks `formatToParts` though the types declare it (H-13). After a crash loop, SpringBoard may refuse to launch the app ("denied by service delegate"); reboot the simulator.
 - Don't use `npx expo run:ios` for test builds (it never exits, H-05) or Expo Go (D3).
 - Typecheck: `cd apps/hyrule && npx tsc --noEmit`.
 
@@ -60,7 +61,7 @@ cd apps/lorule && xcodegen generate && cd ../..   # after any project.yml change
 The gate is the Mirror of Twilight journey at **two text sizes**, standard (D6) and largest accessibility size (D8), plus the **boundary-value** test (D11). All three block a release. Check the boundary table first; it takes a second:
 
 ```bash
-scripts/boundaries-check.py   # must print 27/27 rows match the spec
+scripts/boundaries-check.py   # must print 54/54 rows match the spec (boundaries + locales)
 ```
 
 ```bash
@@ -73,16 +74,16 @@ cd ../..
 scripts/mirror-export.sh apps/lorule/build/Mirror.xcresult evidence/<JIRA-KEY>
 ```
 
-Takes about **8.5 minutes** (the boundary test is about 5.5 of that). Hyrule must be installed first (step 2).
+Takes about **15 minutes** (boundaries about 5.5, locales about 6). Hyrule must be installed first (step 2).
 
 ### Reading the verdict
 | Signal | Pass | Fail |
 |---|---|---|
 | `xcodebuild` exit code | `0` | `65` (test failures); anything else is a build or setup problem |
-| Test cases | `testFullJourney`, `testFullJourneyLargestText` **and** `testBoundaries` passed | any failed |
-| Export summary lines | `{'checkpoints': 11, …: 0, …: 0}` for both journeys and `{'checkpoints': 27, …: 0, …: 0}` for boundaries | any non-zero count |
+| Test cases | `testFullJourney`, `testFullJourneyLargestText`, `testBoundaries` **and** `testLocales` passed | any failed |
+| Export summary lines | `{'checkpoints': 11, …: 0, …: 0}` for both journeys, `{'checkpoints': 27, …: 0, …: 0}` for boundaries and `{'checkpoints': 27, …: 0, …: 0}` for locales | any non-zero count |
 
-Then open `evidence/<JIRA-KEY>/mirror-report.md`, `mirror-report-largest-text.md` and `mirror-report-boundaries.md`: the verdict is first, then only the findings.
+Then open `evidence/<JIRA-KEY>/mirror-report.md`, `mirror-report-largest-text.md`, `mirror-report-boundaries.md` and `mirror-report-locales.md`: the verdict is first, then only the findings.
 
 | Finding | Means |
 |---|---|
@@ -143,9 +144,9 @@ The same commit records the evidence, the ledger and Jira.
 4. **Audience docs:** if a headline number changed, update `docs/README-*.md` (LRL-40). They quote these facts:
    - app bug counts by status, and the critical/high examples (from `BUGS.md`)
    - harness bug count (`H-nn`)
-   - planted-bug proofs (LRL-8, LRL-29, LRL-31) and the boundary check count (27)
-   - the decision range (D1–D11) and the blocking gate runs (3)
-   - gate duration (~8.5 min) and the roadmap order
+   - planted-bug proofs (LRL-8, LRL-29, LRL-31, LRL-12) and the boundary and locale check counts (27, 27)
+   - the decision range (D1–D13) and the blocking gate runs (4)
+   - gate duration (~15 min) and the roadmap order
 5. **Commit and push** to `main`. Name the Jira key in the subject.
 
 **Sage triage:** a human decides each queue item:

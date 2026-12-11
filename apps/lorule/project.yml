@@ -59,6 +59,8 @@ targets:
         buildPhase: resources
       - path: ../../contract/boundaries.json
         buildPhase: resources
+      - path: ../../contract/locales.json
+        buildPhase: resources
     dependencies:
       - target: Lorule
     settings:

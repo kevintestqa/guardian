@@ -117,5 +117,19 @@ struct BoundaryTable: Decodable {
     static func load() throws -> BoundaryTable { try MirrorContract.decode("boundaries", as: BoundaryTable.self) }
 }
 
+/// contract/locales.json (D12): per-locale Buy-amount rows, each locale launched with its own arguments.
+struct LocaleTable: Decodable {
+    struct Locale: Decodable {
+        let name: String
+        let launchArguments: [String]
+        let rows: [BoundaryTable.Row]
+    }
+    let locales: [Locale]
+
+    var checkpoints: [MirrorContract.Checkpoint] { locales.flatMap { $0.rows.map(\.checkpoint) } }
+
+    static func load() throws -> LocaleTable { try MirrorContract.decode("locales", as: LocaleTable.self) }
+}
+
 /// Anchor class for locating the test bundle.
 final class MirrorBundleToken {}

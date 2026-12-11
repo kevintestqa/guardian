@@ -36,9 +36,25 @@ export type AmountCheck =
   | { ok: true; amountCents: number; feeCents: number; qtyMicros: number }
   | { ok: false; error: string | null };
 
+/**
+ * The region's decimal separator, which is what the decimal keypad types (D12): "," in de_DE.
+ * Hermes on iOS has `format` but not `formatToParts`, so read it from 1.5 formatted in the region.
+ */
+export function localeDecimalSeparator(): string {
+  return new Intl.NumberFormat().format(1.5).replace(/\d/g, '') || '.';
+}
+
 /** Validate a typed USD amount against the spec's ordered rules. `error` is null for empty input. */
-export function checkAmount(input: string, priceCents: number, cashCents: number): AmountCheck {
-  if (input === '') return { ok: false, error: null };
+export function checkAmount(
+  typed: string,
+  priceCents: number,
+  cashCents: number,
+  decimalSeparator: string = localeDecimalSeparator(),
+): AmountCheck {
+  if (typed === '') return { ok: false, error: null };
+  // Only the region's separator is accepted: in de_DE "." groups thousands, so "1.500" is ambiguous.
+  if (decimalSeparator !== '.' && typed.includes('.')) return { ok: false, error: 'Enter a valid amount.' };
+  const input = typed.split(decimalSeparator).join('.');
   if (!/^\d+(\.\d{1,2})?$/.test(input)) return { ok: false, error: 'Enter a valid amount.' };
 
   const [whole, frac = ''] = input.split('.');

@@ -25,6 +25,8 @@ final class MirrorOfTwilightTests: XCTestCase {
         reportName: "mirror-report-largest-text.json", screenshotPrefix: "largest-text-")
     private static let boundaries = Variant(name: "boundaries", launchArguments: [],
                                             reportName: "mirror-report-boundaries.json", screenshotPrefix: "boundaries-")
+    private static let locales = Variant(name: "locales", launchArguments: [],
+                                         reportName: "mirror-report-locales.json", screenshotPrefix: "locales-")
 
     private var contract: MirrorContract!
     private var captureA11y: Bool { ProcessInfo.processInfo.environment["MIRROR_A11Y"] == "1" }
@@ -62,6 +64,18 @@ final class MirrorOfTwilightTests: XCTestCase {
         let lorule = runBoundaries(loruleDriver, table)
         evaluate(table.checkpoints, hyrule: (hyrule, [:]), lorule: (lorule, [:]),
                  variant: Self.boundaries, drivers: (hyruleDriver, loruleDriver))
+    }
+
+    /// Locale rows (D12, LRL-12): each locale in contract/locales.json launches both apps in that region and types
+    /// its rows into the Buy screen. Findings fail the suite, like the boundary rows.
+    func testLocales() throws {
+        let table = try LocaleTable.load()
+        let hyruleDriver = AppDriver(name: "Hyrule", bundleID: "com.lorule.hyrule", contract: contract)
+        let loruleDriver = AppDriver(name: "Lorule", bundleID: "com.lorule.native", contract: contract)
+        let hyrule = runLocales(hyruleDriver, table)
+        let lorule = runLocales(loruleDriver, table)
+        evaluate(table.checkpoints, hyrule: (hyrule, [:]), lorule: (lorule, [:]),
+                 variant: Self.locales, drivers: (hyruleDriver, loruleDriver))
     }
 
     /// Applies the D6 oracle to each checkpoint, attaches the report, and fails on any finding.
@@ -162,19 +176,9 @@ final class MirrorOfTwilightTests: XCTestCase {
         let amount = c.id("buyAmountInput")
 
         func checkpoint(_ cp: MirrorContract.Checkpoint) {
-            snaps[cp.name] = d.settle(cp)
-            let shot = XCTAttachment(screenshot: d.app.screenshot())
-            shot.name = "\(Self.boundaries.screenshotPrefix)\(d.name.lowercased())-\(cp.name)"
-            shot.lifetime = .keepAlways
-            add(shot)
+            snaps[cp.name] = settleAndShoot(d, cp, Self.boundaries)
         }
-        func signInAndBuy(_ symbol: String) {
-            d.launch()
-            d.type(c.id("loginEmailInput"), c.user.email)
-            d.type(c.id("loginPasswordInput"), c.user.password)
-            d.tap(c.id("loginSubmitButton"), expecting: c.id("portfolioCashText"))
-            d.tap(c.id("assetBuyButtonPrefix", symbol), expecting: amount)
-        }
+        func signInAndBuy(_ symbol: String) { self.signInAndBuy(d, symbol) }
 
         var assets: [String] = []
         for row in table.rows where !assets.contains(row.asset) { assets.append(row.asset) }
@@ -203,6 +207,45 @@ final class MirrorOfTwilightTests: XCTestCase {
 
         d.app.terminate()
         return snaps
+    }
+
+    /// Types each locale's rows on a fresh Buy screen, launching both apps in that locale.
+    private func runLocales(_ d: AppDriver, _ table: LocaleTable) -> [String: Snapshot] {
+        var snaps: [String: Snapshot] = [:]
+        let amount = contract.id("buyAmountInput")
+        for locale in table.locales {
+            var assets: [String] = []
+            for row in locale.rows where !assets.contains(row.asset) { assets.append(row.asset) }
+            for symbol in assets {
+                signInAndBuy(d, symbol, launchArguments: locale.launchArguments)
+                for row in locale.rows where row.asset == symbol {
+                    d.type(amount, row.input)
+                    snaps[row.name] = settleAndShoot(d, row.checkpoint, Self.locales)
+                }
+            }
+        }
+        d.app.terminate()
+        return snaps
+    }
+
+    /// Fresh launch, sign in, open Buy for one asset. Relaunching is how a run returns to Portfolio: the back
+    /// button has no contract ID.
+    private func signInAndBuy(_ d: AppDriver, _ symbol: String, launchArguments: [String] = []) {
+        let c = contract!
+        d.launch(arguments: launchArguments)
+        d.type(c.id("loginEmailInput"), c.user.email)
+        d.type(c.id("loginPasswordInput"), c.user.password)
+        d.tap(c.id("loginSubmitButton"), expecting: c.id("portfolioCashText"))
+        d.tap(c.id("assetBuyButtonPrefix", symbol), expecting: c.id("buyAmountInput"))
+    }
+
+    private func settleAndShoot(_ d: AppDriver, _ cp: MirrorContract.Checkpoint, _ variant: Variant) -> Snapshot {
+        let snap = d.settle(cp)
+        let shot = XCTAttachment(screenshot: d.app.screenshot())
+        shot.name = "\(variant.screenshotPrefix)\(d.name.lowercased())-\(cp.name)"
+        shot.lifetime = .keepAlways
+        add(shot)
+        return snap
     }
 
     private func attachReport(_ results: [CheckpointResult], variant: Variant, interruptions: [String: [String]]) {

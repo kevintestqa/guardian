@@ -48,8 +48,13 @@ enum Money {
     }
 
     /// Validates a typed USD amount against the spec's ordered rules.
-    static func check(_ input: String, priceCents: Int, cashCents: Int) -> AmountCheck {
-        if input.isEmpty { return .empty }
+    /// `decimalSeparator` is the region's, which is what the decimal keypad types (D12): "," in de_DE.
+    static func check(_ typed: String, priceCents: Int, cashCents: Int,
+                      decimalSeparator: String = Locale.current.decimalSeparator ?? ".") -> AmountCheck {
+        if typed.isEmpty { return .empty }
+        // Only the region's separator is accepted: in de_DE "." groups thousands, so "1.500" is ambiguous.
+        if decimalSeparator != ".", typed.contains(".") { return .invalid("Enter a valid amount.") }
+        let input = typed.replacingOccurrences(of: decimalSeparator, with: ".")
         // ASCII digits only, like JavaScript's \d (Swift's \d would also accept e.g. Arabic-Indic digits).
         guard input.wholeMatch(of: /\d+(\.\d{1,2})?/.asciiOnlyDigits()) != nil else {
             return .invalid("Enter a valid amount.")

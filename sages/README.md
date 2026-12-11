@@ -5,7 +5,7 @@ Advisory agents that look for problems scripted tests don't (accessibility, loca
 | Sage | Domain | Story |
 |---|---|---|
 | Saria (Forest) | Accessibility | LRL-11: **built** (baseline + read-only AI layer); see [`evidence/LRL-11`](../evidence/LRL-11) |
-| Nabooru (Spirit) | Localization | LRL-12 |
+| Nabooru (Spirit) | Localization | LRL-12: **slice 1 built as a deterministic gate** (the region's decimal separator in German, Spanish (Spain and Mexico) and Japanese, D12/D13; see [`evidence/LRL-12`](../evidence/LRL-12)). The Sage itself (AI review of localized screenshots) is not built yet |
 | Impa (Shadow) | Security | LRL-13 |
 | Rauru (Light) | Performance | LRL-26: **built** (deterministic baseline) on Temple of Time evidence. **Physical devices only** (D9, LRL-30): the runner refuses simulator evidence, including the original [`evidence/LRL-26`](../evidence/LRL-26) |
 | Ruto (Water) | Network resilience | LRL-33 (epic): needs a fault-injecting mock backend first; neither app uses the network yet |

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Recompute contract/boundaries.json from SPEC.md and fixtures.json (LRL-31).
+"""Recompute contract/boundaries.json (LRL-31) and contract/locales.json (D12) from SPEC.md and fixtures.json.
 
 Usage: scripts/boundaries-check.py [contract-dir]
 
@@ -56,6 +56,13 @@ def buy_screen(text, asset, cash, rules):
         "buy_fee_text": f"Fee {usd(f)}",
         "buy_review_button": "Review order",
     }, ["buy_error_text"]
+
+
+def locale_buy_screen(text, sep, asset, cash, rules):
+    """D12: only the region's decimal separator is accepted; it then reads like '.'."""
+    if sep != "." and "." in text:
+        return buy_screen("x", asset, cash, rules)  # any non-matching input: "Enter a valid amount."
+    return buy_screen(text.replace(sep, "."), asset, cash, rules)
 
 
 def portfolio(cash, assets, holdings):
@@ -158,9 +165,32 @@ def main(contract):
         mark = "✅" if len(problems) == before else "❌"
         print(f"| {cp['name']} | {edge['asset']} | `{edge['input']}` → `{edge['followUpInput']}` | {mark} |")
 
+    locales = json.loads((contract / "locales.json").read_text())["locales"]
+    locale_rows = 0
+    for loc in locales:
+        sep = loc["decimalSeparator"]
+        args = loc["launchArguments"]
+        if args[args.index("-AppleLocale") + 1] != loc["name"]:
+            problems.append(f"{loc['name']}: -AppleLocale doesn't match the locale name")
+        for row in loc["rows"]:
+            name = row["name"]
+            before = len(problems)
+            locale_rows += 1
+            if name in seen:
+                problems.append(f"{name}: duplicate row name")
+            seen.add(name)
+            if not name.startswith(loc["name"] + "_"):
+                problems.append(f"{name}: row names start with their locale")
+            if set(row["input"]) - set("0123456789" + sep):
+                problems.append(f"{name}: {row['input']!r} can't be typed on the {loc['name']} decimal keypad")
+            want = locale_buy_screen(row["input"], sep, assets[row["asset"]], fixtures["cashCents"], rules)
+            compare(name, row, want, problems)
+            mark = "✅" if len(problems) == before else "❌"
+            print(f"| {name} | {row['asset']} | `{row['input']}` | {mark} |")
+
     for p in problems:
         print(f"❌ {p}", file=sys.stderr)
-    total = len(table["rows"]) + len(edge["checkpoints"])
+    total = len(table["rows"]) + len(edge["checkpoints"]) + locale_rows
     print(f"\n{total - len({p.split(':')[0] for p in problems})}/{total} rows match the spec")
     return 1 if problems else 0
 

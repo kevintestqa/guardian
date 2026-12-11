@@ -11,7 +11,7 @@ Guardian is a release gate for that migration. **Nothing ships unless parity and
 ## Architecture
 
 ```
-contract/  (spec, element IDs, fixtures, expected values, boundary table)
+contract/  (spec, element IDs, fixtures, expected values, boundary and locale tables)
      │ both apps are built from it
      ├──▶ Hyrule   React Native (Expo), the legacy app
      └──▶ Lorule   SwiftUI, the native rewrite
@@ -29,12 +29,12 @@ contract/  (spec, element IDs, fixtures, expected values, boundary table)
 | Name | What it is |
 |---|---|
 | **Mirror of Twilight** | The parity suite: one Swift XCUITest journey that drives both apps through contract IDs |
-| **Guardian gate** | The release decision: three blocking test runs, recorded as code plus a decision log |
+| **Guardian gate** | The release decision: four blocking test runs, recorded as code plus a decision log |
 | **The Sages** | AI test agents, each with one specialty. Saria (accessibility) and Rauru (performance) are built; localization, security and network are planned |
 
 ## Decisions that shaped it
 
-The full log (D1–D11) is in the [README](../README.md#decision-log). The ones a reviewer should push on:
+The full log (D1–D13) is in the [README](../README.md#decision-log). The ones a reviewer should push on:
 
 | Decision | Why |
 |---|---|
@@ -44,6 +44,7 @@ The full log (D1–D11) is in the [README](../README.md#decision-log). The ones 
 | **D8: the largest text size is a release gate** | Users with the largest text setting must be able to sign in and buy. This was promoted only after the run passed, with proof it blocks ([LRL-29](../evidence/LRL-29)) |
 | **D9: performance on physical devices only** | Simulator launch timings contradicted each other, so the performance Sage now refuses simulator evidence |
 | **D11: boundary values gate every run** | Money edges (fee flip at $99.50, half-up at $100.50, exact-cash $2,475.25, 20-digit input) run through both apps ([LRL-31](../evidence/LRL-31)) |
+| **D12/D13: the region's decimal separator, gated** | A German keypad types `,` and has no `.`; both apps rejected `,`, so German users could only buy whole dollars. The apps agreed, so only a spec rule could catch it ([LRL-12](../evidence/LRL-12)) |
 
 ## What it found
 
@@ -51,12 +52,12 @@ From the [bug ledger](../BUGS.md), which credits whichever agent found each bug:
 
 | | Count | Examples |
 |---|---|---|
-| App bugs logged | 18 | |
-| Fixed and verified | 8 | **B-05 (critical):** login hidden behind the keyboard at the largest text size, Hyrule. **B-04 (high):** Lorule ignored Dynamic Type, a regression in the rewrite |
+| App bugs logged | 19 | |
+| Fixed and verified | 9 | **B-05 (critical):** login hidden behind the keyboard at the largest text size, Hyrule. **B-04 (high):** Lorule ignored Dynamic Type, a regression in the rewrite |
 | Open | 1 | A truncated email field at the largest text size (B-18) |
 | Under investigation / unverified | 3 | Mostly AI suggestions not yet reproduced. They are **not** counted as bugs until they are |
 | Triaged as not a bug | 6 | Apple audit false positives, a screenshot artifact, decorative glyphs exempt from contrast rules, and an "overlap" that was the harness screenshotting mid-animation (H-12). Reasoning recorded for each |
-| Test-harness bugs | 12 | Each diagnosed and fixed, e.g. a `tap()` race with the iOS "Save Password?" prompt (H-11) |
+| Test-harness bugs | 13 | Each diagnosed and fixed, e.g. a `tap()` race with the iOS "Save Password?" prompt (H-11) |
 
 ## How I know the gates work
 
@@ -65,12 +66,13 @@ A gate that has never failed proves nothing. Each gate was shown to go red on a 
 - [LRL-8](../evidence/LRL-8/README.md): 3 planted bugs, **14/14** expected findings caught, 0 unexpected
 - [LRL-29](../evidence/LRL-29): a fix planted back out; the largest-text gate failed (6 + 6), then passed with the real fix
 - [LRL-31](../evidence/LRL-31): fee rounding planted as half-down; exactly the 2 predicted boundary rows failed
+- [LRL-12](../evidence/LRL-12): the pre-fix Hyrule build failed exactly the 9 predicted locale rows; a separator guessed from the language instead of the region failed exactly the 4 predicted en_DE and es_MX rows
 
 ## Trade-offs and limits (stated honestly)
 
 - **Simulator only today.** iOS 26.5 is the reference simulator. Physical devices (the device farm) and the iOS 18–27 matrix are planned, not built.
 - **Gates check values and reachability, not visuals.** Mid-word line breaks pass the gate. Screenshot review and the accessibility Sage cover those.
-- **The full gate takes about 8.5 minutes.** CI with parallel runs is the next epic.
+- **The full gate takes about 15 minutes.** CI with parallel runs is the next epic.
 - **The apps are deliberately small:** 4 screens, fake data, no network yet. The point is the method, which scales to more screens through the contract.
 - **AI-assisted build.** I built this with an AI coding assistant (Claude Code). The ledger credits it where it found bugs, and every decision in the log is mine.
 

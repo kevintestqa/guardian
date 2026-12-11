@@ -1,0 +1,450 @@
+{
+  "version": 1,
+  "story": "LRL-12",
+  "description": "Per-locale Buy-amount cases for D12: the decimal separator is the user's region's, which is what the decimal keypad types. Each locale launches both apps with its launchArguments; each row is typed into buy_amount_input on a freshly opened Buy screen (cleared between rows; nothing is purchased), like contract/boundaries.json. Inputs use only characters that locale's keypad can type (digits and decimalSeparator). Money is still displayed in the US format in every region. scripts/boundaries-check.py recomputes every expected value from the spec.",
+  "locales": [
+    {
+      "name": "de_DE",
+      "why": "German language and region: the decimal keypad's only separator is ','",
+      "launchArguments": [
+        "-AppleLanguages",
+        "(de)",
+        "-AppleLocale",
+        "de_DE"
+      ],
+      "decimalSeparator": ",",
+      "rows": [
+        {
+          "name": "de_DE_comma_two_decimals",
+          "asset": "RUP",
+          "input": "1,50",
+          "why": "The keypad's only separator; the bug before D12",
+          "expect": {
+            "buy_estimate_text": "You get 1.2 RUP",
+            "buy_fee_text": "Fee $0.99",
+            "buy_review_button": "Review order"
+          },
+          "absent": [
+            "buy_error_text"
+          ]
+        },
+        {
+          "name": "de_DE_comma_one_decimal",
+          "asset": "RUP",
+          "input": "1,5",
+          "why": "One decimal after the comma",
+          "expect": {
+            "buy_estimate_text": "You get 1.2 RUP",
+            "buy_fee_text": "Fee $0.99",
+            "buy_review_button": "Review order"
+          },
+          "absent": [
+            "buy_error_text"
+          ]
+        },
+        {
+          "name": "de_DE_whole",
+          "asset": "RUP",
+          "input": "50",
+          "why": "Whole amounts never needed a separator",
+          "expect": {
+            "buy_estimate_text": "You get 40 RUP",
+            "buy_fee_text": "Fee $0.99",
+            "buy_review_button": "Review order"
+          },
+          "absent": [
+            "buy_error_text"
+          ]
+        },
+        {
+          "name": "de_DE_fee_flip",
+          "asset": "RUP",
+          "input": "99,50",
+          "why": "Fee flip from $0.99 to $1.00, typed with a comma",
+          "expect": {
+            "buy_estimate_text": "You get 79.6 RUP",
+            "buy_fee_text": "Fee $1.00",
+            "buy_review_button": "Review order"
+          },
+          "absent": [
+            "buy_error_text"
+          ]
+        },
+        {
+          "name": "de_DE_half_up_at",
+          "asset": "RUP",
+          "input": "100,50",
+          "why": "Half-up fee rounding, typed with a comma",
+          "expect": {
+            "buy_estimate_text": "You get 80.4 RUP",
+            "buy_fee_text": "Fee $1.01",
+            "buy_review_button": "Review order"
+          },
+          "absent": [
+            "buy_error_text"
+          ]
+        },
+        {
+          "name": "de_DE_below_minimum",
+          "asset": "RUP",
+          "input": "0,99",
+          "why": "Minimum buy still applies after the comma is read",
+          "expect": {
+            "buy_error_text": "Minimum buy is $1.00.",
+            "buy_review_button": "Review order [disabled]"
+          },
+          "absent": [
+            "buy_estimate_text",
+            "buy_fee_text"
+          ]
+        },
+        {
+          "name": "de_DE_three_decimals",
+          "asset": "RUP",
+          "input": "1,234",
+          "why": "Three decimals stay invalid (and are not read as 1234)",
+          "expect": {
+            "buy_error_text": "Enter a valid amount.",
+            "buy_review_button": "Review order [disabled]"
+          },
+          "absent": [
+            "buy_estimate_text",
+            "buy_fee_text"
+          ]
+        },
+        {
+          "name": "de_DE_trailing_comma",
+          "asset": "RUP",
+          "input": "1,",
+          "why": "Separator with no decimals",
+          "expect": {
+            "buy_error_text": "Enter a valid amount.",
+            "buy_review_button": "Review order [disabled]"
+          },
+          "absent": [
+            "buy_estimate_text",
+            "buy_fee_text"
+          ]
+        },
+        {
+          "name": "de_DE_leading_comma",
+          "asset": "RUP",
+          "input": ",5",
+          "why": "Separator with no whole part",
+          "expect": {
+            "buy_error_text": "Enter a valid amount.",
+            "buy_review_button": "Review order [disabled]"
+          },
+          "absent": [
+            "buy_estimate_text",
+            "buy_fee_text"
+          ]
+        },
+        {
+          "name": "de_DE_double_comma",
+          "asset": "RUP",
+          "input": "1,,5",
+          "why": "Two separators",
+          "expect": {
+            "buy_error_text": "Enter a valid amount.",
+            "buy_review_button": "Review order [disabled]"
+          },
+          "absent": [
+            "buy_estimate_text",
+            "buy_fee_text"
+          ]
+        },
+        {
+          "name": "de_DE_cash_exact",
+          "asset": "RUP",
+          "input": "2475,25",
+          "why": "Amount + fee = all the cash, typed with a comma",
+          "expect": {
+            "buy_estimate_text": "You get 1980.2 RUP",
+            "buy_fee_text": "Fee $24.75",
+            "buy_review_button": "Review order"
+          },
+          "absent": [
+            "buy_error_text"
+          ]
+        },
+        {
+          "name": "de_DE_cash_over_by_one_cent",
+          "asset": "RUP",
+          "input": "2475,26",
+          "why": "One cent over the cash, typed with a comma",
+          "expect": {
+            "buy_error_text": "Not enough cash. Available $2,500.00.",
+            "buy_review_button": "Review order [disabled]"
+          },
+          "absent": [
+            "buy_estimate_text",
+            "buy_fee_text"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "en_DE",
+      "why": "English language, German region (e.g. an expat in Germany)",
+      "launchArguments": [
+        "-AppleLanguages",
+        "(en)",
+        "-AppleLocale",
+        "en_DE"
+      ],
+      "decimalSeparator": ",",
+      "rows": [
+        {
+          "name": "en_DE_comma_two_decimals",
+          "asset": "RUP",
+          "input": "1,50",
+          "why": "English language, German region: the region decides the separator, not the language",
+          "expect": {
+            "buy_estimate_text": "You get 1.2 RUP",
+            "buy_fee_text": "Fee $0.99",
+            "buy_review_button": "Review order"
+          },
+          "absent": [
+            "buy_error_text"
+          ]
+        },
+        {
+          "name": "en_DE_fee_flip",
+          "asset": "RUP",
+          "input": "99,50",
+          "why": "Fee flip with the region's comma",
+          "expect": {
+            "buy_estimate_text": "You get 79.6 RUP",
+            "buy_fee_text": "Fee $1.00",
+            "buy_review_button": "Review order"
+          },
+          "absent": [
+            "buy_error_text"
+          ]
+        },
+        {
+          "name": "en_DE_three_decimals",
+          "asset": "RUP",
+          "input": "1,234",
+          "why": "Three decimals stay invalid",
+          "expect": {
+            "buy_error_text": "Enter a valid amount.",
+            "buy_review_button": "Review order [disabled]"
+          },
+          "absent": [
+            "buy_estimate_text",
+            "buy_fee_text"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "es_ES",
+      "why": "Spanish, Spain: comma decimal, like de_DE",
+      "launchArguments": [
+        "-AppleLanguages",
+        "(es)",
+        "-AppleLocale",
+        "es_ES"
+      ],
+      "decimalSeparator": ",",
+      "rows": [
+        {
+          "name": "es_ES_comma_two_decimals",
+          "asset": "RUP",
+          "input": "1,50",
+          "why": "The keypad's only separator in Spain",
+          "expect": {
+            "buy_estimate_text": "You get 1.2 RUP",
+            "buy_fee_text": "Fee $0.99",
+            "buy_review_button": "Review order"
+          },
+          "absent": [
+            "buy_error_text"
+          ]
+        },
+        {
+          "name": "es_ES_fee_flip",
+          "asset": "RUP",
+          "input": "99,50",
+          "why": "Fee flip from $0.99 to $1.00, typed with a comma",
+          "expect": {
+            "buy_estimate_text": "You get 79.6 RUP",
+            "buy_fee_text": "Fee $1.00",
+            "buy_review_button": "Review order"
+          },
+          "absent": [
+            "buy_error_text"
+          ]
+        },
+        {
+          "name": "es_ES_half_up_at",
+          "asset": "RUP",
+          "input": "100,50",
+          "why": "Half-up fee rounding, typed with a comma",
+          "expect": {
+            "buy_estimate_text": "You get 80.4 RUP",
+            "buy_fee_text": "Fee $1.01",
+            "buy_review_button": "Review order"
+          },
+          "absent": [
+            "buy_error_text"
+          ]
+        },
+        {
+          "name": "es_ES_cash_exact",
+          "asset": "RUP",
+          "input": "2475,25",
+          "why": "Amount + fee = all the cash, typed with a comma",
+          "expect": {
+            "buy_estimate_text": "You get 1980.2 RUP",
+            "buy_fee_text": "Fee $24.75",
+            "buy_review_button": "Review order"
+          },
+          "absent": [
+            "buy_error_text"
+          ]
+        },
+        {
+          "name": "es_ES_three_decimals",
+          "asset": "RUP",
+          "input": "1,234",
+          "why": "Three decimals stay invalid",
+          "expect": {
+            "buy_error_text": "Enter a valid amount.",
+            "buy_review_button": "Review order [disabled]"
+          },
+          "absent": [
+            "buy_estimate_text",
+            "buy_fee_text"
+          ]
+        },
+        {
+          "name": "es_ES_trailing_comma",
+          "asset": "RUP",
+          "input": "1,",
+          "why": "Separator with no decimals",
+          "expect": {
+            "buy_error_text": "Enter a valid amount.",
+            "buy_review_button": "Review order [disabled]"
+          },
+          "absent": [
+            "buy_estimate_text",
+            "buy_fee_text"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "es_MX",
+      "why": "Spanish, Mexico: same language as es_ES but a '.' decimal, so the region decides, not the language",
+      "launchArguments": [
+        "-AppleLanguages",
+        "(es)",
+        "-AppleLocale",
+        "es_MX"
+      ],
+      "decimalSeparator": ".",
+      "rows": [
+        {
+          "name": "es_MX_dot_two_decimals",
+          "asset": "RUP",
+          "input": "1.50",
+          "why": "Spanish speaker whose region uses '.'",
+          "expect": {
+            "buy_estimate_text": "You get 1.2 RUP",
+            "buy_fee_text": "Fee $0.99",
+            "buy_review_button": "Review order"
+          },
+          "absent": [
+            "buy_error_text"
+          ]
+        },
+        {
+          "name": "es_MX_fee_flip",
+          "asset": "RUP",
+          "input": "99.50",
+          "why": "Fee flip with the region's '.'",
+          "expect": {
+            "buy_estimate_text": "You get 79.6 RUP",
+            "buy_fee_text": "Fee $1.00",
+            "buy_review_button": "Review order"
+          },
+          "absent": [
+            "buy_error_text"
+          ]
+        },
+        {
+          "name": "es_MX_three_decimals",
+          "asset": "RUP",
+          "input": "1.234",
+          "why": "Three decimals stay invalid",
+          "expect": {
+            "buy_error_text": "Enter a valid amount.",
+            "buy_review_button": "Review order [disabled]"
+          },
+          "absent": [
+            "buy_estimate_text",
+            "buy_fee_text"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ja_JP",
+      "why": "Japanese, Japan: '.' decimal in a non-Latin-script language (stretch goal)",
+      "launchArguments": [
+        "-AppleLanguages",
+        "(ja)",
+        "-AppleLocale",
+        "ja_JP"
+      ],
+      "decimalSeparator": ".",
+      "rows": [
+        {
+          "name": "ja_JP_dot_two_decimals",
+          "asset": "RUP",
+          "input": "1.50",
+          "why": "'.' decimal under a Japanese system",
+          "expect": {
+            "buy_estimate_text": "You get 1.2 RUP",
+            "buy_fee_text": "Fee $0.99",
+            "buy_review_button": "Review order"
+          },
+          "absent": [
+            "buy_error_text"
+          ]
+        },
+        {
+          "name": "ja_JP_half_up_at",
+          "asset": "RUP",
+          "input": "100.50",
+          "why": "Half-up fee rounding",
+          "expect": {
+            "buy_estimate_text": "You get 80.4 RUP",
+            "buy_fee_text": "Fee $1.01",
+            "buy_review_button": "Review order"
+          },
+          "absent": [
+            "buy_error_text"
+          ]
+        },
+        {
+          "name": "ja_JP_cash_over_by_one_cent",
+          "asset": "RUP",
+          "input": "2475.26",
+          "why": "One cent over the cash",
+          "expect": {
+            "buy_error_text": "Not enough cash. Available $2,500.00.",
+            "buy_review_button": "Review order [disabled]"
+          },
+          "absent": [
+            "buy_estimate_text",
+            "buy_fee_text"
+          ]
+        }
+      ]
+    }
+  ]
+}

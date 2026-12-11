@@ -23,7 +23,7 @@ for test in json.load(open(tmp / "manifest.json")):
         if base.startswith("mirror-report"):
             dest = out / (base if base.endswith(".json") else base + ".json")
             shutil.copy(src, dest); reports.append(dest)
-        elif base.startswith(("hyrule-", "lorule-", "largest-text-", "boundaries-")) and src.suffix == ".png":
+        elif base.startswith(("hyrule-", "lorule-", "largest-text-", "boundaries-", "locales-")) and src.suffix == ".png":
             shutil.copy(src, out / "screenshots" / (base + ".png"))
 if not reports:
     sys.exit("no mirror-report*.json found in the result bundle")
@@ -43,6 +43,7 @@ for report in "$out"/mirror-report*.json; do
   python3 "$root/scripts/mirror-report.py" "$report" \
     --checkpoints "$root/contract/checkpoints.json" \
     --checkpoints "$root/contract/boundaries.json" \
+    --checkpoints "$root/contract/locales.json" \
     --meta "Hyrule (RN) version=$(version com.lorule.hyrule || true)" \
     --meta "Lorule (SwiftUI) version=$(version com.lorule.native || true)" \
     --meta "Repo commit at export=$commit" \

@@ -54,7 +54,7 @@ Navigation is a native stack. Login replaces itself with Portfolio, so there's n
 - `buy_review_button`: "Review order", **disabled** unless the amount is valid
 
 Amount validation, checked in this order:
-1. Must match `^\d+(\.\d{1,2})?$` → otherwise **"Enter a valid amount."**
+1. Must match `^\d+(<sep>\d{1,2})?$` → otherwise **"Enter a valid amount."** `<sep>` is the decimal separator of the user's region, which is what the decimal keypad types: `.` in en_US, `,` in de_DE, en_DE and es_ES; `.` in es_MX and ja_JP (D12, LRL-12). The other separator is invalid: in de_DE `.` groups thousands, so "1.500" is ambiguous. Money is still displayed in the US format below in every region; localized display is later LRL-12 work. Per-locale cases: `contract/locales.json`.
 2. amount ≥ `minBuyCents` → otherwise **"Minimum buy is $1.00."**
 3. amount + fee ≤ cash → otherwise **"Not enough cash. Available $X."** (X = current cash formatted)
 
