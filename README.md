@@ -4,7 +4,7 @@ A release pipeline that proves a rewritten native iOS app behaves exactly like t
 
 > Two worlds, one truth. **Hyrule** is the legacy React Native app. **Lorule** is its native SwiftUI mirror, like the parallel world in *A Link Between Worlds*. The **Guardian** stands between them and decides what ships.
 
-**Start here:** [Recruiter (1 min)](docs/README-recruiter.md) · [Hiring manager (5 min)](docs/README-hiring-manager.md) · [Leadership (2 min)](docs/README-leadership.md)
+**Start here:** [Recruiter (1 min)](docs/README-recruiter.md) · [Hiring manager (5 min)](docs/README-hiring-manager.md) · [Leadership (2 min)](docs/README-leadership.md) · [Architecture diagram](docs/ARCHITECTURE.md)
 
 **Core rule:** Nothing ships unless parity and quality gates pass. AI may explain failures, but it can never change a gate result.
 
