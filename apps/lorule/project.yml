@@ -65,6 +65,8 @@ targets:
         buildPhase: resources
       - path: ../../contract/locales.json
         buildPhase: resources
+      - path: ../../contract/checkpoints-pseudo.json
+        buildPhase: resources
     dependencies:
       - target: Lorule
     settings:

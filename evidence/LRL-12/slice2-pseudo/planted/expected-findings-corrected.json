@@ -1,0 +1,55 @@
+{
+  "description": "CORRECTED after the run. The prediction written before it (expected-findings.json) missed 4 findings: spec checks cover each checkpoint's expected IDs, but the parity check compares every element on screen, and the cash line is on all five Buy checkpoints. So plant B adds a PARITY_DIFF at each of the other four.",
+  "experiments": {
+    "A+B (one run)": [
+      [
+        "SPEC_VIOLATION",
+        "buy_rup_valid_50",
+        "buy_fee_text",
+        "lorule"
+      ],
+      [
+        "PARITY_DIFF",
+        "buy_rup_valid_50",
+        "buy_fee_text",
+        null
+      ],
+      [
+        "SPEC_VIOLATION",
+        "buy_rup_opened",
+        "buy_cash_text",
+        "hyrule"
+      ],
+      [
+        "PARITY_DIFF",
+        "buy_rup_opened",
+        "buy_cash_text",
+        null
+      ],
+      [
+        "PARITY_DIFF",
+        "buy_rup_bad_format",
+        "buy_cash_text",
+        null
+      ],
+      [
+        "PARITY_DIFF",
+        "buy_rup_below_minimum",
+        "buy_cash_text",
+        null
+      ],
+      [
+        "PARITY_DIFF",
+        "buy_rup_over_cash",
+        "buy_cash_text",
+        null
+      ],
+      [
+        "PARITY_DIFF",
+        "buy_rup_valid_50",
+        "buy_cash_text",
+        null
+      ]
+    ]
+  }
+}

@@ -23,7 +23,7 @@ for test in json.load(open(tmp / "manifest.json")):
         if base.startswith("mirror-report"):
             dest = out / (base if base.endswith(".json") else base + ".json")
             shutil.copy(src, dest); reports.append(dest)
-        elif base.startswith(("hyrule-", "lorule-", "largest-text-", "boundaries-", "locales-")) and src.suffix == ".png":
+        elif base.startswith(("hyrule-", "lorule-", "largest-text-", "boundaries-", "locales-", "pseudo-")) and src.suffix == ".png":
             shutil.copy(src, out / "screenshots" / (base + ".png"))
 if not reports:
     sys.exit("no mirror-report*.json found in the result bundle")

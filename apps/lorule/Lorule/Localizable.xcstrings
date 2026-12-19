@@ -9,6 +9,12 @@
             "state": "translated",
             "value": "Lorule Wallet"
           }
+        },
+        "en-XA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Lórúlé Wállét ~~~~~~]"
+          }
         }
       }
     },
@@ -19,6 +25,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Demo: %1$@ / %2$@"
+          }
+        },
+        "en-XA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Démó: %1$@ / %2$@ ~~~~]"
           }
         }
       }
@@ -31,6 +43,12 @@
             "state": "translated",
             "value": "Email"
           }
+        },
+        "en-XA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Émáíl ~~]"
+          }
         }
       }
     },
@@ -41,6 +59,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Password"
+          }
+        },
+        "en-XA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Páššwórd ~~~~]"
           }
         }
       }
@@ -53,6 +77,12 @@
             "state": "translated",
             "value": "Sign in"
           }
+        },
+        "en-XA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Šíğñ íñ ~~~]"
+          }
         }
       }
     },
@@ -63,6 +93,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Enter your email and password."
+          }
+        },
+        "en-XA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Éñtér ýóúr émáíl áñd páššwórd. ~~~~~~~~~~~~]"
           }
         }
       }
@@ -75,6 +111,12 @@
             "state": "translated",
             "value": "Incorrect email or password."
           }
+        },
+        "en-XA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Íñçórréçt émáíl ór páššwórd. ~~~~~~~~~~~~]"
+          }
         }
       }
     },
@@ -85,6 +127,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Portfolio"
+          }
+        },
+        "en-XA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Pórtfólíó ~~~~]"
           }
         }
       }
@@ -97,6 +145,12 @@
             "state": "translated",
             "value": "Total balance"
           }
+        },
+        "en-XA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Tótál báláñçé ~~~~~~]"
+          }
         }
       }
     },
@@ -107,6 +161,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cash %@"
+          }
+        },
+        "en-XA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Çášh %@ ~~]"
           }
         }
       }
@@ -119,6 +179,12 @@
             "state": "translated",
             "value": "Assets"
           }
+        },
+        "en-XA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Áššétš ~~~]"
+          }
         }
       }
     },
@@ -129,6 +195,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Buy"
+          }
+        },
+        "en-XA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Búý ~~]"
           }
         }
       }
@@ -141,6 +213,12 @@
             "state": "translated",
             "value": "Buy %@"
           }
+        },
+        "en-XA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Búý %@ ~~]"
+          }
         }
       }
     },
@@ -151,6 +229,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sign out"
+          }
+        },
+        "en-XA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Šíğñ óút ~~~~]"
           }
         }
       }
@@ -163,6 +247,12 @@
             "state": "translated",
             "value": "Buy %@"
           }
+        },
+        "en-XA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Búý %@ ~~]"
+          }
         }
       }
     },
@@ -173,6 +263,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "1 %1$@ = %2$@"
+          }
+        },
+        "en-XA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[1 %1$@ = %2$@ ~~]"
           }
         }
       }
@@ -185,6 +281,12 @@
             "state": "translated",
             "value": "Available %@"
           }
+        },
+        "en-XA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Áváíláblé %@ ~~~~]"
+          }
         }
       }
     },
@@ -195,6 +297,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Amount (USD)"
+          }
+        },
+        "en-XA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Ámóúñt (ÚŠD) ~~~~~]"
           }
         }
       }
@@ -207,6 +315,12 @@
             "state": "translated",
             "value": "You get %1$@ %2$@"
           }
+        },
+        "en-XA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Ýóú ğét %1$@ %2$@ ~~~~]"
+          }
         }
       }
     },
@@ -217,6 +331,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fee %@"
+          }
+        },
+        "en-XA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Féé %@ ~~]"
           }
         }
       }
@@ -229,6 +349,12 @@
             "state": "translated",
             "value": "Review order"
           }
+        },
+        "en-XA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Révíéw órdér ~~~~~]"
+          }
         }
       }
     },
@@ -239,6 +365,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Enter a valid amount."
+          }
+        },
+        "en-XA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Éñtér á válíd ámóúñt. ~~~~~~~~~]"
           }
         }
       }
@@ -251,6 +383,12 @@
             "state": "translated",
             "value": "Minimum buy is %@."
           }
+        },
+        "en-XA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Míñímúm búý íš %@. ~~~~~~~]"
+          }
         }
       }
     },
@@ -261,6 +399,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Not enough cash. Available %@."
+          }
+        },
+        "en-XA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Ñót éñóúğh çášh. Áváíláblé %@. ~~~~~~~~~~~~]"
           }
         }
       }
@@ -273,6 +417,12 @@
             "state": "translated",
             "value": "Review order"
           }
+        },
+        "en-XA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Révíéw órdér ~~~~~]"
+          }
         }
       }
     },
@@ -283,6 +433,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Asset"
+          }
+        },
+        "en-XA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Áššét ~~]"
           }
         }
       }
@@ -295,6 +451,12 @@
             "state": "translated",
             "value": "Amount"
           }
+        },
+        "en-XA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Ámóúñt ~~~]"
+          }
         }
       }
     },
@@ -305,6 +467,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fee"
+          }
+        },
+        "en-XA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Féé ~~]"
           }
         }
       }
@@ -317,6 +485,12 @@
             "state": "translated",
             "value": "Total"
           }
+        },
+        "en-XA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Tótál ~~]"
+          }
         }
       }
     },
@@ -327,6 +501,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "You get"
+          }
+        },
+        "en-XA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Ýóú ğét ~~~]"
           }
         }
       }
@@ -339,6 +519,12 @@
             "state": "translated",
             "value": "Confirm purchase"
           }
+        },
+        "en-XA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Çóñfírm púrçhášé ~~~~~~~]"
+          }
         }
       }
     },
@@ -349,6 +535,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Purchase complete"
+          }
+        },
+        "en-XA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Púrçhášé çómplété ~~~~~~~]"
           }
         }
       }
@@ -361,6 +553,12 @@
             "state": "translated",
             "value": "Done"
           }
+        },
+        "en-XA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Dóñé ~~]"
+          }
         }
       }
     },
@@ -372,6 +570,12 @@
             "state": "translated",
             "value": "Unknown asset."
           }
+        },
+        "en-XA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Úñkñówñ áššét. ~~~~~~]"
+          }
         }
       }
     },
@@ -382,6 +586,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Invalid order."
+          }
+        },
+        "en-XA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Íñválíd órdér. ~~~~~~]"
           }
         }
       }

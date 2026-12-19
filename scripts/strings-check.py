@@ -12,7 +12,8 @@ checks them. For every language either app has, this exits 1 unless:
   - no string uses a placeholder its English string doesn't have,
   - every Lorule string is marked translated,
   - every call in the code (Hyrule t('key', {…}), Lorule L("key", …)) uses a key that exists and passes
-    exactly the placeholders its string has, and every key is used somewhere.
+    exactly the placeholders its string has, and every key is used somewhere,
+  - the generated pseudo-language files (scripts/pseudo.py) are up to date (real apps only).
 Keys allowed to differ: login.title (the app titles, the one parity difference D6 allows).
 """
 import json
@@ -154,6 +155,10 @@ def main():
     else:
         sources = ROOT / "apps/hyrule/src", ROOT / "apps/lorule/Lorule"
     errors, hyrule, lorule = check(i18n_dir, xcstrings, *sources)
+    if len(sys.argv) <= 1:
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import pseudo
+        errors += [f"pseudo: {p.relative_to(ROOT)} is stale, run scripts/pseudo.py" for p in pseudo.stale_outputs()]
     langs = sorted(set(hyrule) | set(lorule))
     keys = len(hyrule.get("en", {}))
     for e in errors:

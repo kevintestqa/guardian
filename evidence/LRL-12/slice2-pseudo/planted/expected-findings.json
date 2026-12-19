@@ -1,0 +1,13 @@
+{
+  "description": "Findings the pseudo journey MUST report for two planted bugs, written before the run (2026-12-18). Passes only on an exact match.",
+  "experiments": {
+    "A_lorule_hardcoded_fee": [
+      ["SPEC_VIOLATION", "buy_rup_valid_50", "buy_fee_text", "lorule"],
+      ["PARITY_DIFF", "buy_rup_valid_50", "buy_fee_text", null]
+    ],
+    "B_hyrule_missing_translation_falls_back": [
+      ["SPEC_VIOLATION", "buy_rup_opened", "buy_cash_text", "hyrule"],
+      ["PARITY_DIFF", "buy_rup_opened", "buy_cash_text", null]
+    ]
+  }
+}

@@ -43,10 +43,11 @@ struct MirrorContract {
         return try JSONDecoder().decode(T.self, from: Data(contentsOf: url))
     }
 
-    static func load() throws -> MirrorContract {
+    /// `checkpoints` names the expected-values file: "checkpoints", or "checkpoints-pseudo" (generated, en-XA).
+    static func load(checkpoints: String = "checkpoints") throws -> MirrorContract {
         let ids = try decode("accessibility-ids", as: IDsFile.self).ids
         let fixtures = try decode("fixtures", as: FixturesFile.self)
-        let cps = try decode("checkpoints", as: CheckpointsFile.self)
+        let cps = try decode(checkpoints, as: CheckpointsFile.self)
         return MirrorContract(ids: ids, fixtures: fixtures, checkpointsFile: cps)
     }
 
