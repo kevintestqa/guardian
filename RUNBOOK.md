@@ -78,16 +78,26 @@ cd ../..
 scripts/mirror-export.sh apps/lorule/build/Mirror.xcresult evidence/<JIRA-KEY>
 ```
 
-Takes about **15 minutes** (boundaries about 5.5, locales about 6). Hyrule must be installed first (step 2).
+Takes **16 to 22 minutes**, varying run to run (boundaries about 5.5, locales about 6, pseudo about 1.5). Hyrule must be installed first (step 2), built from the tree you're testing: the fingerprint covers source files, not the installed app. Export **right after** the run, before editing anything; the export records what was tested (`gate-run.json`).
 
 ### Reading the verdict
 | Signal | Pass | Fail |
 |---|---|---|
 | `xcodebuild` exit code | `0` | `65` (test failures); anything else is a build or setup problem |
-| Test cases | `testFullJourney`, `testFullJourneyLargestText`, `testBoundaries` **and** `testLocales` passed | any failed |
-| Export summary lines | `{'checkpoints': 11, …: 0, …: 0}` for both journeys, `{'checkpoints': 27, …: 0, …: 0}` for boundaries and `{'checkpoints': 27, …: 0, …: 0}` for locales | any non-zero count |
+| Test cases | `testFullJourney`, `testFullJourneyLargestText`, `testBoundaries`, `testLocales` **and** `testFullJourneyPseudo` passed | any failed |
+| Export summary lines | `{'checkpoints': 11, …: 0, …: 0}` for the three journeys, `{'checkpoints': 27, …: 0, …: 0}` for boundaries and `{'checkpoints': 27, …: 0, …: 0}` for locales | any non-zero count |
 
-Then open `evidence/<JIRA-KEY>/mirror-report.md`, `mirror-report-largest-text.md`, `mirror-report-boundaries.md` and `mirror-report-locales.md`: the verdict is first, then only the findings.
+Then open `evidence/<JIRA-KEY>/mirror-report.md`, `mirror-report-largest-text.md`, `mirror-report-boundaries.md`, `mirror-report-locales.md` and `mirror-report-pseudo.md`: the verdict is first, then only the findings.
+
+### The release decision (GO / NO-GO)
+
+For a release, commit first, run the gate on the committed tree, export, then:
+
+```bash
+scripts/release-decision.py evidence/<release-dir>   # exit 0 = GO, 1 = NO-GO; writes RELEASE-DECISION.md there
+```
+
+It reruns the quick checks (D14, D11/D13 tables), reads the five reports, checks open bugs (D15), and refuses evidence from any other tree. A GO still needs the owner's sign-off in the document. There is no override: fix the cause and run again. After changing the script, run `scripts/release-decision-mutations.py <green-evidence-dir> <scratch-dir>` (12 of 12).
 
 | Finding | Means |
 |---|---|
@@ -150,7 +160,7 @@ The same commit records the evidence, the ledger and Jira.
    - harness bug count (`H-nn`)
    - planted-bug proofs (LRL-8, LRL-29, LRL-31, LRL-12) and the boundary and locale check counts (27, 27)
    - the decision range (D1–D16) and the blocking gate runs (5)
-   - gate duration (~22 min) and the roadmap order
+   - gate duration (16–22 min) and the roadmap order
 5. **Commit and push** to `main`. Name the Jira key in the subject.
 
 **Sage triage:** a human decides each queue item:

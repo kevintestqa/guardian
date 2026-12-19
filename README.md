@@ -87,6 +87,8 @@ The suite lives in `mirror/` so it belongs to neither app. System prompts such a
 
 A release ships only if **every** blocking check passes. Fail-closed: a check that can't run counts as failed.
 
+**The decision is a generated document.** `scripts/release-decision.py` reads a gate run's evidence and writes `RELEASE-DECISION.md`: 🟢 GO or 🔴 NO-GO, each blocking check with its decision number and evidence link, open bugs that don't block, and a line for the owner's sign-off. It refuses evidence from any tree but the one being released (a fingerprint of the apps, contract and Mirror, recorded at export), and it has no override flag. Every rule is proven by a mutation check (12 of 12). [Latest decision](evidence/release-2026-12-19/RELEASE-DECISION.md).
+
 | Check | Blocks a release? | Since |
 |---|---|---|
 | Mirror of Twilight, **standard text size**: 11 checkpoints, 0 spec violations, 0 parity diffs, every element reachable | **Yes** | D6 (Epic 2) |
@@ -111,7 +113,7 @@ A release ships only if **every** blocking check passes. Fail-closed: a check th
 **D16: the pseudo-language journey is a release gate.** Approved by the project owner on 2026-12-18.
 - **Why:** it is the only check that sees text a user would get untranslated: a string hard-coded in a view never went through the string files, so D14 can't see it either, but in `en-XA` it shows up without brackets. It also shows what clips when a language runs about 40% longer than English.
 - **Proof it blocks:** a hard-coded fee line in Lorule and a missing translation in Hyrule each failed the journey; both apps fell back to English rather than showing the key ([evidence](evidence/LRL-12/slice2-pseudo/README.md)).
-- **Cost:** about 1.5 minutes; the full gate is now about 22 minutes (5 tests). CI parallelism (Epic 3) is the fix.
+- **Cost:** about 1.5 minutes; the full gate now takes 16 to 22 minutes (5 tests; it varies run to run). CI parallelism (Epic 3) is the fix.
 
 **D14: string drift is a release gate.** Approved by the project owner on 2026-12-18.
 - **Why:** each app keeps its own string files, as a real rewrite does (the owner chose this over one shared file, so the problem stays visible). Files that drift apart show users different words in the two apps; a call with the wrong key or placeholder shows them `buy.fee` or `Available {cash}`. The Mirror sees only the screens it visits, in the languages it runs.

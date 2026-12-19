@@ -72,7 +72,7 @@ A gate that has never failed proves nothing. Each gate was shown to go red on a 
 
 - **Simulator only today.** iOS 26.5 is the reference simulator. Physical devices (the device farm) and the iOS 18–27 matrix are planned, not built.
 - **Gates check values and reachability, not visuals.** Mid-word line breaks pass the gate. Screenshot review and the accessibility Sage cover those.
-- **The full gate takes about 22 minutes.** CI with parallel runs is the next epic.
+- **The full gate takes 16 to 22 minutes.** CI with parallel runs is the next epic.
 - **The apps are deliberately small:** 4 screens, fake data, no network yet. The point is the method, which scales to more screens through the contract.
 - **AI-assisted build.** I built this with an AI coding assistant (Claude Code). The ledger credits it where it found bugs, and every decision in the log is mine.
 
