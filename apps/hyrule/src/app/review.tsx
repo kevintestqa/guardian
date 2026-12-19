@@ -4,6 +4,7 @@ import { useRef, useState } from 'react';
 import { Text } from 'react-native';
 
 import { Button, Card, colors, Screen, styles } from '@/components/ui';
+import { t } from '@/i18n';
 import { assetBySymbol, ids } from '@/lib/contract';
 import { feeCents, formatQty, formatUSD, qtyMicros } from '@/lib/money';
 import { useWallet } from '@/state/wallet';
@@ -31,7 +32,7 @@ export default function Review() {
   if (!asset || !Number.isInteger(amountCents) || amountCents <= 0) {
     return (
       <Screen>
-        <Text style={styles.body}>Invalid order.</Text>
+        <Text style={styles.body}>{t('error.invalidOrder')}</Text>
       </Screen>
     );
   }
@@ -55,7 +56,7 @@ export default function Review() {
             ✦
           </Text>
           <Text testID={ids.orderSuccessText} style={[styles.big, { fontSize: 26 }]} accessibilityRole="header">
-            Purchase complete
+            {t('review.success')}
           </Text>
           <Text testID={ids.orderIdText} style={styles.muted}>
             {orderId}
@@ -63,12 +64,12 @@ export default function Review() {
         </Card>
       ) : (
         <>
-          <Line label="Asset" value={`${asset.name} (${asset.symbol})`} testID={ids.reviewAssetText} />
-          <Line label="Amount" value={formatUSD(amountCents)} testID={ids.reviewAmountText} />
-          <Line label="Fee" value={formatUSD(fee)} testID={ids.reviewFeeText} />
-          <Line label="Total" value={formatUSD(amountCents + fee)} testID={ids.reviewTotalText} />
+          <Line label={t('review.asset')} value={`${asset.name} (${asset.symbol})`} testID={ids.reviewAssetText} />
+          <Line label={t('review.amount')} value={formatUSD(amountCents)} testID={ids.reviewAmountText} />
+          <Line label={t('review.fee')} value={formatUSD(fee)} testID={ids.reviewFeeText} />
+          <Line label={t('review.total')} value={formatUSD(amountCents + fee)} testID={ids.reviewTotalText} />
           <Line
-            label="You get"
+            label={t('review.youGet')}
             value={`${formatQty(qtyMicros(amountCents, asset.priceCents))} ${asset.symbol}`}
             testID={ids.reviewQtyText}
           />
@@ -76,9 +77,9 @@ export default function Review() {
       )}
 
       {done ? (
-        <Button testID={ids.orderDoneButton} title="Done" onPress={() => router.dismissTo('/balance')} />
+        <Button testID={ids.orderDoneButton} title={t('review.done')} onPress={() => router.dismissTo('/balance')} />
       ) : (
-        <Button testID={ids.reviewConfirmButton} title="Confirm purchase" onPress={confirm} />
+        <Button testID={ids.reviewConfirmButton} title={t('review.confirm')} onPress={confirm} />
       )}
     </Screen>
   );

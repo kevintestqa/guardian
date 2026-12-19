@@ -16,13 +16,13 @@ struct LoginView: View {
                     .scaledFont(44)
                     .foregroundStyle(Theme.gold)
                     .accessibilityHidden(true) // decorative (B-07)
-                Text(verbatim: "Lorule Wallet")
+                Text(verbatim: L("login.title"))
                     .scaledFont(34, weight: .bold)
                     .titleFits()
                     .foregroundStyle(Theme.primary)
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier(ids.appTitle)
-                Text(verbatim: "Demo: \(user.email) / \(user.password)")
+                Text(verbatim: L("login.demoHint", user.email, user.password))
                     .scaledFont(15)
                     .foregroundStyle(Theme.muted)
                     .accessibilityIdentifier(ids.loginDemoHint)
@@ -31,7 +31,7 @@ struct LoginView: View {
             .padding(.top, 48)
             .padding(.bottom, 24)
 
-            TextField("Email", text: $email, prompt: Theme.placeholder("Email"))
+            TextField(L("login.email"), text: $email, prompt: Theme.placeholder(L("login.email")))
                 .keyboardType(.emailAddress)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
@@ -39,7 +39,7 @@ struct LoginView: View {
                 .inputField()
                 .accessibilityIdentifier(ids.loginEmailInput)
 
-            SecureField("Password", text: $password, prompt: Theme.placeholder("Password"))
+            SecureField(L("login.password"), text: $password, prompt: Theme.placeholder(L("login.password")))
                 .textContentType(.password)
                 .onSubmit(submit)
                 .inputField()
@@ -52,7 +52,7 @@ struct LoginView: View {
                     .accessibilityIdentifier(ids.loginErrorText)
             }
 
-            Button("Sign in", action: submit)
+            Button(L("login.signIn"), action: submit)
                 .buttonStyle(GuardianButtonStyle())
                 .accessibilityIdentifier(ids.loginSubmitButton)
         }
@@ -61,11 +61,11 @@ struct LoginView: View {
     private func submit() {
         let trimmed = email.trimmingCharacters(in: .whitespacesAndNewlines)
         if trimmed.isEmpty || password.isEmpty {
-            error = "Enter your email and password."
+            error = L("login.error.missing")
             return
         }
         if trimmed.lowercased() != user.email || password != user.password {
-            error = "Incorrect email or password."
+            error = L("login.error.wrong")
             return
         }
         error = nil

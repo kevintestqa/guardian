@@ -41,13 +41,13 @@ struct RootView: View {
             if let asset = Contract.fixtures.asset(symbol) {
                 BuyView(asset: asset)
             } else {
-                Screen { Text(verbatim: "Unknown asset.") }
+                Screen { Text(verbatim: L("error.unknownAsset")) }
             }
         case .review(let symbol, let amountCents):
             if let asset = Contract.fixtures.asset(symbol), amountCents > 0 {
                 ReviewView(asset: asset, amountCents: amountCents)
             } else {
-                Screen { Text(verbatim: "Invalid order.") }
+                Screen { Text(verbatim: L("error.invalidOrder")) }
             }
         }
     }

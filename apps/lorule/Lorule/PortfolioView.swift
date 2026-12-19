@@ -7,20 +7,20 @@ struct PortfolioView: View {
     var body: some View {
         Screen {
             VStack(alignment: .leading, spacing: 8) {
-                SectionLabel(text: "Total balance")
+                SectionLabel(text: L("portfolio.total"))
                 Text(verbatim: Money.usd(app.totalCents))
                     .scaledFont(34, weight: .bold)
                     .moneyFits()
                     .foregroundStyle(Theme.text)
                     .accessibilityIdentifier(ids.portfolioTotalText)
-                Text(verbatim: "Cash \(Money.usd(app.cashCents))")
+                Text(verbatim: L("portfolio.cash", Money.usd(app.cashCents)))
                     .scaledFont(15)
                     .foregroundStyle(Theme.muted)
                     .accessibilityIdentifier(ids.portfolioCashText)
             }
             .card()
 
-            SectionLabel(text: "Assets")
+            SectionLabel(text: L("portfolio.assets"))
 
             ForEach(Contract.fixtures.assets) { asset in
                 AssetRow(asset: asset, micros: app.holdings[asset.symbol, default: 0]) {
@@ -28,11 +28,11 @@ struct PortfolioView: View {
                 }
             }
 
-            Button("Sign out") { app.signOut() }
+            Button(L("portfolio.signOut")) { app.signOut() }
                 .buttonStyle(GuardianButtonStyle(secondary: true))
                 .accessibilityIdentifier(ids.signOutButton)
         }
-        .navigationTitle("Portfolio")
+        .navigationTitle(L("portfolio.title"))
         .navigationBarTitleDisplayMode(.inline)
         .navigationBarBackButtonHidden(true)
     }
@@ -66,9 +66,9 @@ private struct AssetRow: View {
                 .moneyFits()
                 .foregroundStyle(Theme.text)
                 .accessibilityIdentifier(ids.assetValuePrefix + asset.symbol)
-            Button("Buy", action: onBuy)
+            Button(L("portfolio.buy"), action: onBuy)
                 .buttonStyle(GuardianButtonStyle(compact: true))
-                .accessibilityLabel("Buy \(asset.name)") // visible text stays "Buy" (SPEC.md accessibility rules)
+                .accessibilityLabel(L("portfolio.buyLabel", asset.name)) // visible text stays "Buy" (SPEC.md accessibility rules)
                 .accessibilityIdentifier(ids.assetBuyButtonPrefix + asset.symbol)
         }
         .card()

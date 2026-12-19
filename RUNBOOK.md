@@ -62,7 +62,10 @@ The gate is the Mirror of Twilight journey at **two text sizes**, standard (D6) 
 
 ```bash
 scripts/boundaries-check.py   # must print 54/54 rows match the spec (boundaries + locales)
+scripts/strings-check.py      # must print OK: the apps' string files agree, and every call passes the right placeholders
 ```
+
+After changing `scripts/strings-check.py` itself, run `scripts/strings-check-mutations.py <scratch-dir>`: each planted drift must be caught (9 of 9).
 
 ```bash
 cd apps/lorule && xcodegen generate

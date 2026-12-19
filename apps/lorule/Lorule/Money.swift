@@ -53,23 +53,23 @@ enum Money {
                       decimalSeparator: String = Locale.current.decimalSeparator ?? ".") -> AmountCheck {
         if typed.isEmpty { return .empty }
         // Only the region's separator is accepted: in de_DE "." groups thousands, so "1.500" is ambiguous.
-        if decimalSeparator != ".", typed.contains(".") { return .invalid("Enter a valid amount.") }
+        if decimalSeparator != ".", typed.contains(".") { return .invalid(L("amount.invalid")) }
         let input = typed.replacingOccurrences(of: decimalSeparator, with: ".")
         // ASCII digits only, like JavaScript's \d (Swift's \d would also accept e.g. Arabic-Indic digits).
         guard input.wholeMatch(of: /\d+(\.\d{1,2})?/.asciiOnlyDigits()) != nil else {
-            return .invalid("Enter a valid amount.")
+            return .invalid(L("amount.invalid"))
         }
 
         let parts = input.split(separator: ".", omittingEmptySubsequences: false)
         let fracDigits = parts.count > 1 ? String(parts[1]) : ""
         let frac = Int(fracDigits.padding(toLength: 2, withPad: "0", startingAt: 0)) ?? 0
-        let notEnough = AmountCheck.invalid("Not enough cash. Available \(usd(cashCents)).")
+        let notEnough = AmountCheck.invalid(L("amount.notEnough", usd(cashCents)))
         // A whole part too big for Int is certainly more than the available cash.
         guard let whole = Int(parts[0]), whole <= Int.max / 1000 else { return notEnough }
 
         let amountCents = whole * 100 + frac
         if amountCents < rules.minBuyCents {
-            return .invalid("Minimum buy is \(usd(rules.minBuyCents)).")
+            return .invalid(L("amount.minimum", usd(rules.minBuyCents)))
         }
         let feeCents = fee(amountCents)
         if amountCents + feeCents > cashCents { return notEnough }

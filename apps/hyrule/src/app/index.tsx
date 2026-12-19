@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Text, TextInput, View } from 'react-native';
 
 import { Button, colors, ErrorText, inputFits, Screen, styles, titleFits } from '@/components/ui';
+import { t } from '@/i18n';
 import { fixtures, ids } from '@/lib/contract';
 import { useWallet } from '@/state/wallet';
 
@@ -17,11 +18,11 @@ export default function Login() {
   const submit = () => {
     const trimmed = email.trim();
     if (!trimmed || !password) {
-      setError('Enter your email and password.');
+      setError(t('login.error.missing'));
       return;
     }
     if (trimmed.toLowerCase() !== fixtures.user.email || password !== fixtures.user.password) {
-      setError('Incorrect email or password.');
+      setError(t('login.error.wrong'));
       return;
     }
     setError(null);
@@ -42,10 +43,10 @@ export default function Login() {
           accessibilityRole="header"
           {...titleFits}
         >
-          Hyrule Wallet
+          {t('login.title')}
         </Text>
         <Text testID={ids.loginDemoHint} style={styles.muted}>
-          Demo: {fixtures.user.email} / {fixtures.user.password}
+          {t('login.demoHint', { email: fixtures.user.email, password: fixtures.user.password })}
         </Text>
       </View>
 
@@ -53,7 +54,7 @@ export default function Login() {
         testID={ids.loginEmailInput}
         style={styles.input}
         {...inputFits}
-        placeholder="Email"
+        placeholder={t('login.email')}
         placeholderTextColor={colors.muted}
         value={email}
         onChangeText={setEmail}
@@ -66,7 +67,7 @@ export default function Login() {
         testID={ids.loginPasswordInput}
         style={styles.input}
         {...inputFits}
-        placeholder="Password"
+        placeholder={t('login.password')}
         placeholderTextColor={colors.muted}
         value={password}
         onChangeText={setPassword}
@@ -77,7 +78,7 @@ export default function Login() {
 
       {error && <ErrorText testID={ids.loginErrorText}>{error}</ErrorText>}
 
-      <Button testID={ids.loginSubmitButton} title="Sign in" onPress={submit} />
+      <Button testID={ids.loginSubmitButton} title={t('login.signIn')} onPress={submit} />
     </Screen>
   );
 }

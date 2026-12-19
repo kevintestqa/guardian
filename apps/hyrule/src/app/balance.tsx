@@ -3,6 +3,7 @@ import { useRouter } from 'expo-router';
 import { Text, View } from 'react-native';
 
 import { Button, Card, colors, moneyFits, Screen, styles, useAccessibilityTextSize } from '@/components/ui';
+import { t } from '@/i18n';
 import { fixtures, ids } from '@/lib/contract';
 import { formatQty, formatUSD, holdingValueCents } from '@/lib/money';
 import { useWallet } from '@/state/wallet';
@@ -21,16 +22,16 @@ export default function Balance() {
   return (
     <Screen>
       <Card>
-        <Text style={styles.label}>Total balance</Text>
+        <Text style={styles.label}>{t('portfolio.total')}</Text>
         <Text testID={ids.portfolioTotalText} style={styles.big} {...moneyFits}>
           {formatUSD(wallet.totalCents)}
         </Text>
         <Text testID={ids.portfolioCashText} style={styles.muted}>
-          Cash {formatUSD(wallet.cashCents)}
+          {t('portfolio.cash', { amount: formatUSD(wallet.cashCents) })}
         </Text>
       </Card>
 
-      <Text style={styles.label}>Assets</Text>
+      <Text style={styles.label}>{t('portfolio.assets')}</Text>
       {fixtures.assets.map((asset) => {
         const micros = wallet.holdings[asset.symbol];
         return (
@@ -47,15 +48,15 @@ export default function Balance() {
             <Button
               compact
               testID={ids.assetBuyButtonPrefix + asset.symbol}
-              title="Buy"
-              accessibilityLabel={`Buy ${asset.name}`}
+              title={t('portfolio.buy')}
+              accessibilityLabel={t('portfolio.buyLabel', { asset: asset.name })}
               onPress={() => router.push({ pathname: '/buy', params: { symbol: asset.symbol } })}
             />
           </Card>
         );
       })}
 
-      <Button testID={ids.signOutButton} title="Sign out" variant="secondary" onPress={signOut} />
+      <Button testID={ids.signOutButton} title={t('portfolio.signOut')} variant="secondary" onPress={signOut} />
     </Screen>
   );
 }

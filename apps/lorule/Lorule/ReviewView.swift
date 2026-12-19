@@ -18,7 +18,7 @@ struct ReviewView: View {
                         .scaledFont(44)
                         .foregroundStyle(Theme.gold)
                         .accessibilityHidden(true) // decorative (B-07)
-                    Text(verbatim: "Purchase complete")
+                    Text(verbatim: L("review.success"))
                         .scaledFont(26, weight: .bold)
                         .foregroundStyle(Theme.text)
                         .accessibilityAddTraits(.isHeader)
@@ -32,26 +32,26 @@ struct ReviewView: View {
                 .padding(.vertical, 16)
                 .card()
 
-                Button("Done") { app.path.removeAll() }
+                Button(L("review.done")) { app.path.removeAll() }
                     .buttonStyle(GuardianButtonStyle())
                     .accessibilityIdentifier(ids.orderDoneButton)
             } else {
-                Line(label: "Asset", value: "\(asset.name) (\(asset.symbol))", id: ids.reviewAssetText)
-                Line(label: "Amount", value: Money.usd(amountCents), id: ids.reviewAmountText)
-                Line(label: "Fee", value: Money.usd(fee), id: ids.reviewFeeText)
-                Line(label: "Total", value: Money.usd(amountCents + fee), id: ids.reviewTotalText)
+                Line(label: L("review.asset"), value: "\(asset.name) (\(asset.symbol))", id: ids.reviewAssetText)
+                Line(label: L("review.amount"), value: Money.usd(amountCents), id: ids.reviewAmountText)
+                Line(label: L("review.fee"), value: Money.usd(fee), id: ids.reviewFeeText)
+                Line(label: L("review.total"), value: Money.usd(amountCents + fee), id: ids.reviewTotalText)
                 Line(
-                    label: "You get",
+                    label: L("review.youGet"),
                     value: "\(Money.qty(Money.qtyMicros(amountCents, priceCents: asset.priceCents))) \(asset.symbol)",
                     id: ids.reviewQtyText
                 )
 
-                Button("Confirm purchase", action: confirm)
+                Button(L("review.confirm"), action: confirm)
                     .buttonStyle(GuardianButtonStyle())
                     .accessibilityIdentifier(ids.reviewConfirmButton)
             }
         }
-        .navigationTitle("Review order")
+        .navigationTitle(L("review.title"))
         .navigationBarTitleDisplayMode(.inline)
         // Hiding the back button also disables swipe-back, as SPEC.md requires after confirming.
         .navigationBarBackButtonHidden(orderId != nil)

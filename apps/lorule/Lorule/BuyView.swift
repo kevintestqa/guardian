@@ -14,18 +14,18 @@ struct BuyView: View {
     var body: some View {
         Screen {
             VStack(alignment: .leading, spacing: 8) {
-                Text(verbatim: "1 \(asset.symbol) = \(Money.usd(asset.priceCents))")
+                Text(verbatim: L("buy.price", asset.symbol, Money.usd(asset.priceCents)))
                     .scaledFont(16)
                     .foregroundStyle(Theme.text)
                     .accessibilityIdentifier(ids.buyPriceText)
-                Text(verbatim: "Available \(Money.usd(app.cashCents))")
+                Text(verbatim: L("buy.available", Money.usd(app.cashCents)))
                     .scaledFont(15)
                     .foregroundStyle(Theme.muted)
                     .accessibilityIdentifier(ids.buyCashText)
             }
             .card()
 
-            SectionLabel(text: "Amount (USD)")
+            SectionLabel(text: L("buy.amountLabel"))
             TextField("0.00", text: $input, prompt: Theme.placeholder("0.00"))
                 .keyboardType(.decimalPad)
                 .focused($amountFocused)
@@ -35,11 +35,11 @@ struct BuyView: View {
             switch check {
             case .valid(_, let feeCents, let qtyMicros):
                 VStack(alignment: .leading, spacing: 8) {
-                    Text(verbatim: "You get \(Money.qty(qtyMicros)) \(asset.symbol)")
+                    Text(verbatim: L("buy.estimate", Money.qty(qtyMicros), asset.symbol))
                         .scaledFont(16)
                         .foregroundStyle(Theme.text)
                         .accessibilityIdentifier(ids.buyEstimateText)
-                    Text(verbatim: "Fee \(Money.usd(feeCents))")
+                    Text(verbatim: L("buy.fee", Money.usd(feeCents)))
                         .scaledFont(15)
                         .foregroundStyle(Theme.muted)
                         .accessibilityIdentifier(ids.buyFeeText)
@@ -54,12 +54,12 @@ struct BuyView: View {
                 EmptyView()
             }
 
-            Button("Review order", action: review)
+            Button(L("buy.review"), action: review)
                 .buttonStyle(GuardianButtonStyle())
                 .disabled(!isValid)
                 .accessibilityIdentifier(ids.buyReviewButton)
         }
-        .navigationTitle("Buy \(asset.name)")
+        .navigationTitle(L("buy.title", asset.name))
         .navigationBarTitleDisplayMode(.inline)
         .task {
             // Match Hyrule's autoFocus once the push animation settles.

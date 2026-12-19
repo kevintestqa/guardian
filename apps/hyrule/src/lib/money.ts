@@ -1,4 +1,6 @@
 // Integer-only money math, matching contract/SPEC.md ("Math" and "Formatting").
+import { t } from '@/i18n';
+
 import { rules } from './contract';
 
 const MICROS = 1_000_000;
@@ -53,19 +55,19 @@ export function checkAmount(
 ): AmountCheck {
   if (typed === '') return { ok: false, error: null };
   // Only the region's separator is accepted: in de_DE "." groups thousands, so "1.500" is ambiguous.
-  if (decimalSeparator !== '.' && typed.includes('.')) return { ok: false, error: 'Enter a valid amount.' };
+  if (decimalSeparator !== '.' && typed.includes('.')) return { ok: false, error: t('amount.invalid') };
   const input = typed.split(decimalSeparator).join('.');
-  if (!/^\d+(\.\d{1,2})?$/.test(input)) return { ok: false, error: 'Enter a valid amount.' };
+  if (!/^\d+(\.\d{1,2})?$/.test(input)) return { ok: false, error: t('amount.invalid') };
 
   const [whole, frac = ''] = input.split('.');
   const amountCents = Number(whole) * 100 + Number(frac.padEnd(2, '0'));
   if (amountCents < rules.minBuyCents) {
-    return { ok: false, error: `Minimum buy is ${formatUSD(rules.minBuyCents)}.` };
+    return { ok: false, error: t('amount.minimum', { amount: formatUSD(rules.minBuyCents) }) };
   }
 
   const fee = feeCents(amountCents);
   if (amountCents + fee > cashCents) {
-    return { ok: false, error: `Not enough cash. Available ${formatUSD(cashCents)}.` };
+    return { ok: false, error: t('amount.notEnough', { amount: formatUSD(cashCents) }) };
   }
   return { ok: true, amountCents, feeCents: fee, qtyMicros: qtyMicros(amountCents, priceCents) };
 }

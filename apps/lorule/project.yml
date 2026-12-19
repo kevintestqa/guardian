@@ -5,6 +5,7 @@ options:
   deploymentTarget:
     iOS: "18.0"
   createIntermediateGroups: true
+  developmentLanguage: en
 settings:
   base:
     SWIFT_VERSION: "6.0"
@@ -31,6 +32,9 @@ targets:
         INFOPLIST_KEY_UIUserInterfaceStyle: Light
         GENERATE_INFOPLIST_FILE: YES
         TARGETED_DEVICE_FAMILY: "1"
+        # Strings live in Lorule/Localizable.xcstrings under explicit keys (Nabooru, LRL-12). Don't let Xcode
+        # extract literals from code into the catalog.
+        SWIFT_EMIT_LOC_STRINGS: NO
   LoruleUITests:
     type: bundle.ui-testing
     platform: iOS
