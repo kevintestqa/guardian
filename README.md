@@ -93,6 +93,7 @@ A release ships only if **every** blocking check passes. Fail-closed: a check th
 | Mirror of Twilight, **largest accessibility text size** (AX-XXXL): the same checks | **Yes** | **D8**, 2026-12-05 ([LRL-29](https://kevindevops0920-1794359562414.atlassian.net/browse/LRL-29)) |
 | Mirror of Twilight, **boundary values**: the 23 Buy-screen rows in `contract/boundaries.json` plus a purchase that spends all cash (27 checkpoints), 0 spec violations, 0 parity diffs | **Yes** | **D11**, 2026-12-06 ([LRL-31](https://kevindevops0920-1794359562414.atlassian.net/browse/LRL-31)) |
 | Mirror of Twilight, **locales**: the 27 Buy-screen rows in `contract/locales.json`, typed with each region's decimal separator (de_DE, en_DE, es_ES, es_MX, ja_JP), 0 spec violations, 0 parity diffs | **Yes** | **D13**, 2026-12-07 ([LRL-12](https://kevindevops0920-1794359562414.atlassian.net/browse/LRL-12)) |
+| **String drift** (`scripts/strings-check.py`): Hyrule's and Lorule's string files have the same keys and text, and every call in the code uses a real key with the right placeholders. Runs in under a second, before the Mirror | **Yes** | **D14**, 2026-12-18 ([LRL-12](https://kevindevops0920-1794359562414.atlassian.net/browse/LRL-12)) |
 | Accessibility capture (Apple's `performAccessibilityAudit`), the Sages (Saria, Rauru) | No: advisory, human triage | D7 |
 
 **D8: the largest-text journey is a release gate.** Approved by the project owner on 2026-12-05.
@@ -105,6 +106,11 @@ A release ships only if **every** blocking check passes. Fail-closed: a check th
 - **Two layers:** `scripts/boundaries-check.py` recomputes every row from SPEC.md, so the table itself can't be wrong; `testBoundaries` then runs it through both apps.
 - **Proof it blocks:** with Lorule's fee planted to round half-down, exactly the two rows at those edges failed ([planted run](evidence/LRL-31/planted/mirror-report-boundaries.md)). With the real apps it passes ([green run](evidence/LRL-31/green/mirror-report-boundaries.md)).
 - **Cost:** about 5.5 extra minutes, so the full gate took about 8.5. Revisit when CI (Epic 3) can run tests in parallel.
+
+**D14: string drift is a release gate.** Approved by the project owner on 2026-12-18.
+- **Why:** each app keeps its own string files, as a real rewrite does (the owner chose this over one shared file, so the problem stays visible). Files that drift apart show users different words in the two apps; a call with the wrong key or placeholder shows them `buy.fee` or `Available {cash}`. The Mirror sees only the screens it visits, in the languages it runs.
+- **Proof it blocks:** 8 planted drifts each caught, and the allowed difference (the app titles) not flagged ([evidence](evidence/LRL-12/slice2-strings/README.md)).
+- **Cost:** under a second.
 
 **D13: locale rows are a release gate on every run.** Approved by the project owner on 2026-12-07.
 - **Why:** before D12, a German user could only buy whole dollars (B-19): the de_DE decimal keypad types `,` and has no `.` key, and both apps rejected `,`. Both apps agreed, so the parity check could never see it; only a spec rule plus per-region rows can.
@@ -128,6 +134,7 @@ A release ships only if **every** blocking check passes. Fail-closed: a check th
 | D11 | Boundary values are a release gate on every run (above) |
 | D12 | The Buy amount accepts the decimal separator of the user's region, which is what the decimal keypad types: `,` in de_DE and en_DE, `.` in en_US; the other separator is invalid. Money is still displayed in the US format everywhere. Decided 2026-12-07 ([LRL-12](https://kevindevops0920-1794359562414.atlassian.net/browse/LRL-12)): before it, a German user could only buy whole dollars, in both apps (B-19) |
 | D13 | Locale rows are a release gate on every run (above) |
+| D14 | String drift between the apps is a release gate (above) |
 
 ## The Sages (specialist AI test agents)
 

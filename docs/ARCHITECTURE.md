@@ -69,4 +69,4 @@ flowchart TD
 - **The gate decides, the Sages advise.** Four blocking test runs decide whether a release ships. The Sages only read a sealed copy of the evidence and suggest findings; a human approves each one before it counts.
 - **Rauru is the exception on inputs:** it judges performance evidence from physical iPhones (Temple of Time), never the simulator (D9).
 
-Decisions D1–D13 are explained in the [README](../README.md#decision-log). Planned: CI on GitHub Actions (Epic 3) runs the four gate tests in parallel, with the Sages as non-blocking jobs after them.
+Decisions D1–D14 are explained in the [README](../README.md#decision-log). Planned: CI on GitHub Actions (Epic 3) runs the four gate tests in parallel, with the Sages as non-blocking jobs after them.

@@ -34,7 +34,7 @@ contract/  (spec, element IDs, fixtures, expected values, boundary and locale ta
 
 ## Decisions that shaped it
 
-The full log (D1–D13) is in the [README](../README.md#decision-log). The ones a reviewer should push on:
+The full log (D1–D14) is in the [README](../README.md#decision-log). The ones a reviewer should push on:
 
 | Decision | Why |
 |---|---|
