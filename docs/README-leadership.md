@@ -41,7 +41,7 @@ Largest-text accessibility is a **release-blocking** check, not a nice-to-have (
 ## Cost and effort
 
 - Built in **4 days** by one engineer with an AI coding assistant.
-- Every decision is in a log (D1–D14), so the policy can be reviewed and changed deliberately.
+- Every decision is in a log (D1–D16), so the policy can be reviewed and changed deliberately.
 - The full release check takes about **15 minutes** per release candidate today.
 
 ## Roadmap

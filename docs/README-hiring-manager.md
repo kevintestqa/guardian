@@ -29,12 +29,12 @@ contract/  (spec, element IDs, fixtures, expected values, boundary and locale ta
 | Name | What it is |
 |---|---|
 | **Mirror of Twilight** | The parity suite: one Swift XCUITest journey that drives both apps through contract IDs |
-| **Guardian gate** | The release decision: four blocking test runs, recorded as code plus a decision log |
+| **Guardian gate** | The release decision: five blocking test runs plus a string-drift check, recorded as code plus a decision log |
 | **The Sages** | AI test agents, each with one specialty. Saria (accessibility) and Rauru (performance) are built; localization, security and network are planned |
 
 ## Decisions that shaped it
 
-The full log (D1–D14) is in the [README](../README.md#decision-log). The ones a reviewer should push on:
+The full log (D1–D16) is in the [README](../README.md#decision-log). The ones a reviewer should push on:
 
 | Decision | Why |
 |---|---|
@@ -72,7 +72,7 @@ A gate that has never failed proves nothing. Each gate was shown to go red on a 
 
 - **Simulator only today.** iOS 26.5 is the reference simulator. Physical devices (the device farm) and the iOS 18–27 matrix are planned, not built.
 - **Gates check values and reachability, not visuals.** Mid-word line breaks pass the gate. Screenshot review and the accessibility Sage cover those.
-- **The full gate takes about 15 minutes.** CI with parallel runs is the next epic.
+- **The full gate takes about 22 minutes.** CI with parallel runs is the next epic.
 - **The apps are deliberately small:** 4 screens, fake data, no network yet. The point is the method, which scales to more screens through the contract.
 - **AI-assisted build.** I built this with an AI coding assistant (Claude Code). The ledger credits it where it found bugs, and every decision in the log is mine.
 

@@ -58,11 +58,12 @@ cd apps/lorule && xcodegen generate && cd ../..   # after any project.yml change
 
 ## 3. Run the release gate
 
-The gate is the Mirror of Twilight journey at **two text sizes**, standard (D6) and largest accessibility size (D8), plus the **boundary-value** (D11) and **locale** (D13) tests, plus the **string-drift** check (D14). All five block a release. Run the two quick checks first; they take a second:
+The gate is the Mirror of Twilight journey at **two text sizes**, standard (D6) and largest accessibility size (D8), plus the **boundary-value** (D11), **locale** (D13) and **pseudo-language** (D16) tests, plus the **string-drift** check (D14). All six block a release. Run the two quick checks first; they take a second:
 
 ```bash
 scripts/boundaries-check.py   # must print 54/54 rows match the spec (boundaries + locales)
-scripts/strings-check.py      # must print OK (D14, blocking): the apps' string files agree, every call passes the right placeholders
+scripts/strings-check.py      # must print OK (D14, blocking): the apps' string files agree, every call passes the right placeholders,
+                              # and the generated pseudo-language files are current (else run scripts/pseudo.py)
 ```
 
 After changing `scripts/strings-check.py` itself, run `scripts/strings-check-mutations.py <scratch-dir>`: each planted drift must be caught (9 of 9).
@@ -148,8 +149,8 @@ The same commit records the evidence, the ledger and Jira.
    - app bug counts by status, and the critical/high examples (from `BUGS.md`)
    - harness bug count (`H-nn`)
    - planted-bug proofs (LRL-8, LRL-29, LRL-31, LRL-12) and the boundary and locale check counts (27, 27)
-   - the decision range (D1–D14) and the blocking gate runs (4)
-   - gate duration (~15 min) and the roadmap order
+   - the decision range (D1–D16) and the blocking gate runs (5)
+   - gate duration (~22 min) and the roadmap order
 5. **Commit and push** to `main`. Name the Jira key in the subject.
 
 **Sage triage:** a human decides each queue item:

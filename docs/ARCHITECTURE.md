@@ -27,6 +27,7 @@ flowchart TD
         T2["Largest text (D8)"]
         T3["Boundary values (D11)"]
         T4["Locales (D13)"]
+        T5["Pseudo-language (D16)"]
     end
 
     EV[("evidence/&lt;JIRA-KEY&gt;/<br/>reports + screenshots")]
@@ -66,7 +67,7 @@ flowchart TD
 
 - **One contract, two apps.** Both apps are built to `contract/SPEC.md`. The expected values in the tables are recomputed from the spec by `boundaries-check.py`, so a wrong table row fails before any app runs.
 - **One test suite drives both apps.** The Mirror of Twilight types and taps through each app by bundle ID, then checks every checkpoint twice: against the spec, and against the other app. Agreeing apps can still both be wrong; the spec check catches that (B-19 is an example).
-- **The gate decides, the Sages advise.** Four blocking test runs decide whether a release ships. The Sages only read a sealed copy of the evidence and suggest findings; a human approves each one before it counts.
+- **The gate decides, the Sages advise.** Five blocking test runs and the string-drift check decide whether a release ships. The Sages only read a sealed copy of the evidence and suggest findings; a human approves each one before it counts.
 - **Rauru is the exception on inputs:** it judges performance evidence from physical iPhones (Temple of Time), never the simulator (D9).
 
-Decisions D1–D14 are explained in the [README](../README.md#decision-log). Planned: CI on GitHub Actions (Epic 3) runs the four gate tests in parallel, with the Sages as non-blocking jobs after them.
+Decisions D1–D16 are explained in the [README](../README.md#decision-log). Planned: CI on GitHub Actions (Epic 3) runs the five gate tests in parallel, with the Sages as non-blocking jobs after them.

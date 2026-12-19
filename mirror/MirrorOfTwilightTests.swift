@@ -4,8 +4,8 @@ import XCTest
 /// snapshots each checkpoint, then applies the spec + mirror checks (D6).
 /// Hyrule must already be installed on the simulator.
 ///
-/// The journey runs twice, at the standard text size and at the largest accessibility size. Both are release
-/// gates (D6, D8): any spec violation, parity diff or unreachable element fails the suite.
+/// The journey runs three times: at the standard text size, at the largest accessibility size, and in the
+/// pseudo-language en-XA. All are release gates (D6, D8, D16): any spec violation, parity diff or unreachable element fails the suite.
 /// Set MIRROR_A11Y=1 (pass TEST_RUNNER_MIRROR_A11Y=1 to xcodebuild) to also capture accessibility evidence for
 /// the Sages. That capture is advisory and never fails the suite.
 @MainActor
