@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+"""Mutation check for scripts/release-decision.py: each broken evidence set must give NO-GO for the right
+reason, and the untouched set must give GO.
+
+Usage: scripts/release-decision-mutations.py <green-evidence-dir> <scratch-dir>   (from the repo root)
+
+Builds synthetic evidence from a green gate run's reports plus a gate-run.json stamped with the current
+fingerprint. These are fixtures for testing the decision script only, never evidence of a release. Needs the
+tested paths (apps, contract, mirror) and BUGS.md committed; plants that edit them are reverted with git.
+"""
+import json
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+import fingerprint  # noqa: E402
+
+
+def edit_json(path, fn):
+    data = json.loads(path.read_text()); fn(data); path.write_text(json.dumps(data))
+
+
+def plant_bug(_):
+    p = ROOT / "BUGS.md"
+    p.write_text(p.read_text().replace("| B-19 |", "| B-99 | Planted | Both | high | test | — | 🔴 open | — | — |\n| B-19 |", 1))
+
+
+def plant_uncommitted(_):
+    p = ROOT / "contract/SPEC.md"; p.write_text(p.read_text() + "\n")
+
+
+def plant_uncommitted_tested(d):
+    plant_uncommitted(d)  # ...and stamp the edited tree, as if the gate ran on uncommitted code
+    edit_json(d / "gate-run.json", lambda g: g.update(fingerprint=fingerprint.fingerprint()[0]))
+
+
+CASES = {  # name: (plant, expected verdict, text the failing row must contain)
+    "untouched (control)": (None, "GO", None),
+    "pseudo report missing": (lambda d: (d / "mirror-report-pseudo.json").unlink(), "NO-GO", "Report missing"),
+    "spec violation in largest text": (lambda d: edit_json(d / "mirror-report-largest-text.json",
+                                       lambda r: r["summary"].update(specViolations=1)), "NO-GO", "1 spec violation"),
+    "run cut short (10 of 11)": (lambda d: edit_json(d / "mirror-report.json",
+                                 lambda r: r["summary"].update(checkpoints=10)), "NO-GO", "the contract has 11"),
+    "element unreachable": (lambda d: edit_json(d / "mirror-report-boundaries.json",
+                            lambda r: r["interruptions"]["hyrule"].append("Unreachable: buy_review_button")), "NO-GO", "unreachable"),
+    "wrong variant in file": (lambda d: edit_json(d / "mirror-report-locales.json",
+                              lambda r: r.update(variant="standard")), "NO-GO", "expected 'locales'"),
+    "two devices": (lambda d: edit_json(d / "mirror-report-pseudo.json",
+                    lambda r: r.update(device="iPhone 16 Pro / iOS 18.5")), "NO-GO", "Reports come from"),
+    "tested a different tree": (lambda d: edit_json(d / "gate-run.json", lambda g: g.update(fingerprint="0" * 64)),
+                                "NO-GO", "≠ release tree"),
+    "no gate-run.json": (lambda d: (d / "gate-run.json").unlink(), "NO-GO", "No gate-run.json"),
+    "release tree changed after the run": (plant_uncommitted, "NO-GO", "≠ release tree"),
+    "tested tree not committed": (plant_uncommitted_tested, "NO-GO", "isn't committed"),
+    "open high bug (D15)": (plant_bug, "NO-GO", "B-99 (high)"),
+}
+
+
+def main(green, scratch):
+    if subprocess.run(["git", "-C", str(ROOT), "status", "--porcelain", "--", *fingerprint.INPUTS, "BUGS.md"],
+                      capture_output=True, text=True).stdout.strip():
+        sys.exit("Commit apps/, contract/, mirror/ and BUGS.md first: plants are reverted with git checkout")
+    ok = True
+    for name, (plant, want, reason) in CASES.items():
+        d = Path(scratch) / name.replace(" ", "_").replace("(", "").replace(")", "")
+        shutil.rmtree(d, ignore_errors=True)
+        shutil.copytree(green, d, ignore=shutil.ignore_patterns("screenshots", "*.md"))
+        digest, files = fingerprint.fingerprint()
+        (d / "gate-run.json").write_text(json.dumps({"fingerprint": digest, "files": files, "inputs": fingerprint.INPUTS}))
+        try:
+            if plant:
+                plant(d)
+            result = subprocess.run([str(ROOT / "scripts/release-decision.py"), str(d)], capture_output=True, text=True)
+        finally:
+            subprocess.run(["git", "-C", str(ROOT), "checkout", "--", "BUGS.md", "contract/SPEC.md"], check=True)
+        got = "GO" if result.returncode == 0 else "NO-GO"
+        doc = (d / "RELEASE-DECISION.md").read_text()
+        failing = [line for line in doc.splitlines() if line.startswith("| ❌")]
+        right = got == want and (reason is None and not failing or reason and any(reason in line for line in failing))
+        ok &= right
+        print(f"{'✅' if right else '❌'} {name:36} {got:6} {'' if right else failing}")
+    sys.exit(0 if ok else 1)
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 3:
+        sys.exit(__doc__)
+    main(sys.argv[1], sys.argv[2])

@@ -35,7 +35,7 @@ These are iOS prompts, not app behavior. They're listed so nothing is hidden.
 | `app_title` | – | [Hýrúlé Wállét ~~~~~~] | [Lórúlé Wállét ~~~~~~] | ℹ️ allowed diff |
 | `login_demo_hint` | – | [Démó: link@hyrule.test / triforce ~~~~] | [Démó: link@hyrule.test / triforce ~~~~] | ✅ |
 | `login_email_input` | – | `<input>` | `<input>` | ✅ |
-| `login_error_text` | Enter your email and password. | [Éñtér ýóúr émáíl áñd páššwórd. ~~~~~~~~~~~~] | [Éñtér ýóúr émáíl áñd páššwórd. ~~~~~~~~~~~~] | ✅ |
+| `login_error_text` | [Éñtér ýóúr émáíl áñd páššwórd. ~~~~~~~~~~~~] | [Éñtér ýóúr émáíl áñd páššwórd. ~~~~~~~~~~~~] | [Éñtér ýóúr émáíl áñd páššwórd. ~~~~~~~~~~~~] | ✅ |
 | `login_password_input` | – | `<input>` | `<input>` | ✅ |
 | `login_submit_button` | – | [Šíğñ íñ ~~~] | [Šíğñ íñ ~~~] | ✅ |
 
@@ -48,7 +48,7 @@ These are iOS prompts, not app behavior. They're listed so nothing is hidden.
 | `app_title` | – | [Hýrúlé Wállét ~~~~~~] | [Lórúlé Wállét ~~~~~~] | ℹ️ allowed diff |
 | `login_demo_hint` | – | [Démó: link@hyrule.test / triforce ~~~~] | [Démó: link@hyrule.test / triforce ~~~~] | ✅ |
 | `login_email_input` | – | `<input>` | `<input>` | ✅ |
-| `login_error_text` | Incorrect email or password. | [Íñçórréçt émáíl ór páššwórd. ~~~~~~~~~~~~] | [Íñçórréçt émáíl ór páššwórd. ~~~~~~~~~~~~] | ✅ |
+| `login_error_text` | [Íñçórréçt émáíl ór páššwórd. ~~~~~~~~~~~~] | [Íñçórréçt émáíl ór páššwórd. ~~~~~~~~~~~~] | [Íñçórréçt émáíl ór páššwórd. ~~~~~~~~~~~~] | ✅ |
 | `login_password_input` | – | `<input>` | `<input>` | ✅ |
 | `login_submit_button` | – | [Šíğñ íñ ~~~] | [Šíğñ íñ ~~~] | ✅ |
 
@@ -58,9 +58,9 @@ These are iOS prompts, not app behavior. They're listed so nothing is hidden.
 
 | ID | Expected | Hyrule | Lorule | Result |
 |---|---|---|---|---|
-| `asset_buy_KOR` | Buy Korok Seed | [Búý Korok Seed ~~] | [Búý Korok Seed ~~] | ✅ |
-| `asset_buy_RUP` | Buy Rupee | [Búý Rupee ~~] | [Búý Rupee ~~] | ✅ |
-| `asset_buy_TRI` | Buy Triforce Shard | [Búý Triforce Shard ~~] | [Búý Triforce Shard ~~] | ✅ |
+| `asset_buy_KOR` | [Búý Korok Seed ~~] | [Búý Korok Seed ~~] | [Búý Korok Seed ~~] | ✅ |
+| `asset_buy_RUP` | [Búý Rupee ~~] | [Búý Rupee ~~] | [Búý Rupee ~~] | ✅ |
+| `asset_buy_TRI` | [Búý Triforce Shard ~~] | [Búý Triforce Shard ~~] | [Búý Triforce Shard ~~] | ✅ |
 | `asset_qty_KOR` | 12 KOR | 12 KOR | 12 KOR | ✅ |
 | `asset_qty_RUP` | 120 RUP | 120 RUP | 120 RUP | ✅ |
 | `asset_qty_TRI` | 0.5 TRI | 0.5 TRI | 0.5 TRI | ✅ |
@@ -70,7 +70,7 @@ These are iOS prompts, not app behavior. They're listed so nothing is hidden.
 | `asset_value_KOR` | $40.80 | $40.80 | $40.80 | ✅ |
 | `asset_value_RUP` | $150.00 | $150.00 | $150.00 | ✅ |
 | `asset_value_TRI` | $421.25 | $421.25 | $421.25 | ✅ |
-| `portfolio_cash_text` | Cash $2,500.00 | [Çášh $2,500.00 ~~] | [Çášh $2,500.00 ~~] | ✅ |
+| `portfolio_cash_text` | [Çášh $2,500.00 ~~] | [Çášh $2,500.00 ~~] | [Çášh $2,500.00 ~~] | ✅ |
 | `portfolio_total_text` | $3,112.05 | $3,112.05 | $3,112.05 | ✅ |
 | `sign_out_button` | – | [Šíğñ óút ~~~~] | [Šíğñ óút ~~~~] | ✅ |
 
@@ -81,9 +81,9 @@ These are iOS prompts, not app behavior. They're listed so nothing is hidden.
 | ID | Expected | Hyrule | Lorule | Result |
 |---|---|---|---|---|
 | `buy_amount_input` | – | `<input>` | `<input>` | ✅ |
-| `buy_cash_text` | Available $2,500.00 | [Áváíláblé $2,500.00 ~~~~] | [Áváíláblé $2,500.00 ~~~~] | ✅ |
-| `buy_price_text` | 1 RUP = $1.25 | [1 RUP = $1.25 ~~] | [1 RUP = $1.25 ~~] | ✅ |
-| `buy_review_button` | Review order [disabled] | [Révíéw órdér ~~~~~] [disabled] | [Révíéw órdér ~~~~~] [disabled] | ✅ |
+| `buy_cash_text` | [Áváíláblé $2,500.00 ~~~~] | [Áváíláblé $2,500.00 ~~~~] | [Áváíláblé $2,500.00 ~~~~] | ✅ |
+| `buy_price_text` | [1 RUP = $1.25 ~~] | [1 RUP = $1.25 ~~] | [1 RUP = $1.25 ~~] | ✅ |
+| `buy_review_button` | [Révíéw órdér ~~~~~] [disabled] | [Révíéw órdér ~~~~~] [disabled] | [Révíéw órdér ~~~~~] [disabled] | ✅ |
 
 </details>
 
@@ -93,9 +93,9 @@ These are iOS prompts, not app behavior. They're listed so nothing is hidden.
 |---|---|---|---|---|
 | `buy_amount_input` | – | `<input>` | `<input>` | ✅ |
 | `buy_cash_text` | – | [Áváíláblé $2,500.00 ~~~~] | [Áváíláblé $2,500.00 ~~~~] | ✅ |
-| `buy_error_text` | Minimum buy is $1.00. | [Míñímúm búý íš $1.00. ~~~~~~~] | [Míñímúm búý íš $1.00. ~~~~~~~] | ✅ |
+| `buy_error_text` | [Míñímúm búý íš $1.00. ~~~~~~~] | [Míñímúm búý íš $1.00. ~~~~~~~] | [Míñímúm búý íš $1.00. ~~~~~~~] | ✅ |
 | `buy_price_text` | – | [1 RUP = $1.25 ~~] | [1 RUP = $1.25 ~~] | ✅ |
-| `buy_review_button` | Review order [disabled] | [Révíéw órdér ~~~~~] [disabled] | [Révíéw órdér ~~~~~] [disabled] | ✅ |
+| `buy_review_button` | [Révíéw órdér ~~~~~] [disabled] | [Révíéw órdér ~~~~~] [disabled] | [Révíéw órdér ~~~~~] [disabled] | ✅ |
 
 </details>
 
@@ -105,9 +105,9 @@ These are iOS prompts, not app behavior. They're listed so nothing is hidden.
 |---|---|---|---|---|
 | `buy_amount_input` | – | `<input>` | `<input>` | ✅ |
 | `buy_cash_text` | – | [Áváíláblé $2,500.00 ~~~~] | [Áváíláblé $2,500.00 ~~~~] | ✅ |
-| `buy_error_text` | Not enough cash. Available $2,500.00. | [Ñót éñóúğh çášh. Áváíláblé $2,500.00. ~~~~~~~~~~~~] | [Ñót éñóúğh çášh. Áváíláblé $2,500.00. ~~~~~~~~~~~~] | ✅ |
+| `buy_error_text` | [Ñót éñóúğh çášh. Áváíláblé $2,500.00. ~~~~~~~~~~~~] | [Ñót éñóúğh çášh. Áváíláblé $2,500.00. ~~~~~~~~~~~~] | [Ñót éñóúğh çášh. Áváíláblé $2,500.00. ~~~~~~~~~~~~] | ✅ |
 | `buy_price_text` | – | [1 RUP = $1.25 ~~] | [1 RUP = $1.25 ~~] | ✅ |
-| `buy_review_button` | Review order [disabled] | [Révíéw órdér ~~~~~] [disabled] | [Révíéw órdér ~~~~~] [disabled] | ✅ |
+| `buy_review_button` | [Révíéw órdér ~~~~~] [disabled] | [Révíéw órdér ~~~~~] [disabled] | [Révíéw órdér ~~~~~] [disabled] | ✅ |
 
 </details>
 
@@ -117,9 +117,9 @@ These are iOS prompts, not app behavior. They're listed so nothing is hidden.
 |---|---|---|---|---|
 | `buy_amount_input` | – | `<input>` | `<input>` | ✅ |
 | `buy_cash_text` | – | [Áváíláblé $2,500.00 ~~~~] | [Áváíláblé $2,500.00 ~~~~] | ✅ |
-| `buy_error_text` | Enter a valid amount. | [Éñtér á válíd ámóúñt. ~~~~~~~~~] | [Éñtér á válíd ámóúñt. ~~~~~~~~~] | ✅ |
+| `buy_error_text` | [Éñtér á válíd ámóúñt. ~~~~~~~~~] | [Éñtér á válíd ámóúñt. ~~~~~~~~~] | [Éñtér á válíd ámóúñt. ~~~~~~~~~] | ✅ |
 | `buy_price_text` | – | [1 RUP = $1.25 ~~] | [1 RUP = $1.25 ~~] | ✅ |
-| `buy_review_button` | Review order [disabled] | [Révíéw órdér ~~~~~] [disabled] | [Révíéw órdér ~~~~~] [disabled] | ✅ |
+| `buy_review_button` | [Révíéw órdér ~~~~~] [disabled] | [Révíéw órdér ~~~~~] [disabled] | [Révíéw órdér ~~~~~] [disabled] | ✅ |
 
 </details>
 
@@ -129,10 +129,10 @@ These are iOS prompts, not app behavior. They're listed so nothing is hidden.
 |---|---|---|---|---|
 | `buy_amount_input` | – | `<input>` | `<input>` | ✅ |
 | `buy_cash_text` | – | [Áváíláblé $2,500.00 ~~~~] | [Áváíláblé $2,500.00 ~~~~] | ✅ |
-| `buy_estimate_text` | You get 40 RUP | [Ýóú ğét 40 RUP ~~~~] | [Ýóú ğét 40 RUP ~~~~] | ✅ |
-| `buy_fee_text` | Fee $0.99 | [Féé $0.99 ~~] | [Féé $0.99 ~~] | ✅ |
+| `buy_estimate_text` | [Ýóú ğét 40 RUP ~~~~] | [Ýóú ğét 40 RUP ~~~~] | [Ýóú ğét 40 RUP ~~~~] | ✅ |
+| `buy_fee_text` | [Féé $0.99 ~~] | [Féé $0.99 ~~] | [Féé $0.99 ~~] | ✅ |
 | `buy_price_text` | – | [1 RUP = $1.25 ~~] | [1 RUP = $1.25 ~~] | ✅ |
-| `buy_review_button` | Review order | [Révíéw órdér ~~~~~] | [Révíéw órdér ~~~~~] | ✅ |
+| `buy_review_button` | [Révíéw órdér ~~~~~] | [Révíéw órdér ~~~~~] | [Révíéw órdér ~~~~~] | ✅ |
 
 </details>
 
@@ -142,7 +142,7 @@ These are iOS prompts, not app behavior. They're listed so nothing is hidden.
 |---|---|---|---|---|
 | `review_amount_text` | $50.00 | $50.00 | $50.00 | ✅ |
 | `review_asset_text` | Rupee (RUP) | Rupee (RUP) | Rupee (RUP) | ✅ |
-| `review_confirm_button` | Confirm purchase | [Çóñfírm púrçhášé ~~~~~~~] | [Çóñfírm púrçhášé ~~~~~~~] | ✅ |
+| `review_confirm_button` | [Çóñfírm púrçhášé ~~~~~~~] | [Çóñfírm púrçhášé ~~~~~~~] | [Çóñfírm púrçhášé ~~~~~~~] | ✅ |
 | `review_fee_text` | $0.99 | $0.99 | $0.99 | ✅ |
 | `review_qty_text` | 40 RUP | 40 RUP | 40 RUP | ✅ |
 | `review_total_text` | $50.99 | $50.99 | $50.99 | ✅ |
@@ -153,9 +153,9 @@ These are iOS prompts, not app behavior. They're listed so nothing is hidden.
 
 | ID | Expected | Hyrule | Lorule | Result |
 |---|---|---|---|---|
-| `order_done_button` | Done | [Dóñé ~~] | [Dóñé ~~] | ✅ |
+| `order_done_button` | [Dóñé ~~] | [Dóñé ~~] | [Dóñé ~~] | ✅ |
 | `order_id_text` | ORD-0001 | ORD-0001 | ORD-0001 | ✅ |
-| `order_success_text` | Purchase complete | [Púrçhášé çómplété ~~~~~~~] | [Púrçhášé çómplété ~~~~~~~] | ✅ |
+| `order_success_text` | [Púrçhášé çómplété ~~~~~~~] | [Púrçhášé çómplété ~~~~~~~] | [Púrçhášé çómplété ~~~~~~~] | ✅ |
 
 </details>
 
@@ -163,9 +163,9 @@ These are iOS prompts, not app behavior. They're listed so nothing is hidden.
 
 | ID | Expected | Hyrule | Lorule | Result |
 |---|---|---|---|---|
-| `asset_buy_KOR` | Buy Korok Seed | [Búý Korok Seed ~~] | [Búý Korok Seed ~~] | ✅ |
-| `asset_buy_RUP` | Buy Rupee | [Búý Rupee ~~] | [Búý Rupee ~~] | ✅ |
-| `asset_buy_TRI` | Buy Triforce Shard | [Búý Triforce Shard ~~] | [Búý Triforce Shard ~~] | ✅ |
+| `asset_buy_KOR` | [Búý Korok Seed ~~] | [Búý Korok Seed ~~] | [Búý Korok Seed ~~] | ✅ |
+| `asset_buy_RUP` | [Búý Rupee ~~] | [Búý Rupee ~~] | [Búý Rupee ~~] | ✅ |
+| `asset_buy_TRI` | [Búý Triforce Shard ~~] | [Búý Triforce Shard ~~] | [Búý Triforce Shard ~~] | ✅ |
 | `asset_qty_KOR` | 12 KOR | 12 KOR | 12 KOR | ✅ |
 | `asset_qty_RUP` | 160 RUP | 160 RUP | 160 RUP | ✅ |
 | `asset_qty_TRI` | 0.5 TRI | 0.5 TRI | 0.5 TRI | ✅ |
@@ -175,7 +175,7 @@ These are iOS prompts, not app behavior. They're listed so nothing is hidden.
 | `asset_value_KOR` | – | $40.80 | $40.80 | ✅ |
 | `asset_value_RUP` | $200.00 | $200.00 | $200.00 | ✅ |
 | `asset_value_TRI` | – | $421.25 | $421.25 | ✅ |
-| `portfolio_cash_text` | Cash $2,449.01 | [Çášh $2,449.01 ~~] | [Çášh $2,449.01 ~~] | ✅ |
+| `portfolio_cash_text` | [Çášh $2,449.01 ~~] | [Çášh $2,449.01 ~~] | [Çášh $2,449.01 ~~] | ✅ |
 | `portfolio_total_text` | $3,111.06 | $3,111.06 | $3,111.06 | ✅ |
 | `sign_out_button` | – | [Šíğñ óút ~~~~] | [Šíğñ óút ~~~~] | ✅ |
 

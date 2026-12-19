@@ -39,7 +39,21 @@ version() {
 root="$(cd "$(dirname "$0")/.." && pwd)"
 commit="$(git -C "$root" rev-parse --short HEAD)$(git -C "$root" diff --quiet || echo ' (uncommitted changes)')"
 
+# What was tested (release-decision.py refuses evidence whose fingerprint differs from the release tree).
+# Export right after the gate run, before editing anything.
+fingerprint="$(python3 "$root/scripts/fingerprint.py" --json)"
+python3 - "$out/gate-run.json" "$fingerprint" "$commit" <<'PY'
+import json, sys, datetime
+fp = json.loads(sys.argv[2])
+json.dump({"fingerprint": fp["fingerprint"], "files": fp["files"], "inputs": fp["inputs"], "commitAtExport": sys.argv[3],
+           "exportedAt": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")},
+          open(sys.argv[1], "w"), indent=2)
+PY
+
 for report in "$out"/mirror-report*.json; do
+  # The pseudo run's expected values are the generated en-XA ones; passed last so they win by checkpoint name.
+  extra=()
+  [[ "$(basename "$report")" == "mirror-report-pseudo.json" ]] && extra=(--checkpoints "$root/contract/checkpoints-pseudo.json")
   python3 "$root/scripts/mirror-report.py" "$report" \
     --checkpoints "$root/contract/checkpoints.json" \
     --checkpoints "$root/contract/boundaries.json" \
@@ -47,6 +61,8 @@ for report in "$out"/mirror-report*.json; do
     --meta "Hyrule (RN) version=$(version com.lorule.hyrule || true)" \
     --meta "Lorule (SwiftUI) version=$(version com.lorule.native || true)" \
     --meta "Repo commit at export=$commit" \
+    --meta "Tested-tree fingerprint=$(python3 -c 'import json,sys; print(json.loads(sys.argv[1])["fingerprint"][:16])' "$fingerprint")" \
+    ${extra[@]+"${extra[@]}"} \
     > "${report%.json}.md"
   echo "Wrote ${report%.json}.md"
 done
