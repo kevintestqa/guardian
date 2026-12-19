@@ -4,7 +4,7 @@
 
 **Why only Hyrule:** at accessibility sizes the two frameworks scale text by different amounts.
 - React Native's largest multiplier is 3.57× (`RCTUtils.mm`).
-- The iOS body text style that Lorule's `@ScaledMetric` follows grows about 3.1×.
+- The iOS body text style that Lorule's `@ScaledMetric` follows grows about 3.1×. **Correction (LRL-41):** that is the body *font* (17 → 53 pt). `@ScaledMetric` uses `UIFontMetrics.scaledValue`, which gives 17 → 48 pt (2.824×) at the largest size, measured in the simulator.
 
 So Hyrule's 34 pt title becomes about 121 pt, and "Hyrule" no longer fits on one line. (LRL-15 said the curves match. That's true only up to XXXL, the largest standard size.)
 

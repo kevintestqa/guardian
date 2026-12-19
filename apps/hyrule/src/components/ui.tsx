@@ -27,6 +27,14 @@ export const moneyFits = { numberOfLines: 1, adjustsFontSizeToFit: true, minimum
 export const titleFits = { numberOfLines: 2, adjustsFontSizeToFit: true, minimumFontScale: 0.5 } as const;
 
 /**
+ * Text inputs stop growing where Lorule's do: its fields use @ScaledMetric(relativeTo: .body), and
+ * UIFontMetrics.scaledValue(for: 17) is 48 pt at the largest accessibility size (not the body font's 53 pt).
+ * React Native's own multiplier reaches 3.571× there and pushes "link@hyrule.test" past the field's width
+ * ("link@hyrul…", B-18).
+ */
+export const inputFits = { maxFontSizeMultiplier: 48 / 17 } as const;
+
+/**
  * Scrollable screen body. Automatic insets keep content clear of the (iOS 26 glass) header and of the keyboard,
  * so fields and buttons below the keyboard can still be scrolled to at large text sizes (B-05), as in SwiftUI.
  */

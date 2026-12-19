@@ -3,7 +3,7 @@ import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Text, TextInput, View } from 'react-native';
 
-import { Button, colors, ErrorText, Screen, styles, titleFits } from '@/components/ui';
+import { Button, colors, ErrorText, inputFits, Screen, styles, titleFits } from '@/components/ui';
 import { fixtures, ids } from '@/lib/contract';
 import { useWallet } from '@/state/wallet';
 
@@ -52,6 +52,7 @@ export default function Login() {
       <TextInput
         testID={ids.loginEmailInput}
         style={styles.input}
+        {...inputFits}
         placeholder="Email"
         placeholderTextColor={colors.muted}
         value={email}
@@ -64,6 +65,7 @@ export default function Login() {
       <TextInput
         testID={ids.loginPasswordInput}
         style={styles.input}
+        {...inputFits}
         placeholder="Password"
         placeholderTextColor={colors.muted}
         value={password}

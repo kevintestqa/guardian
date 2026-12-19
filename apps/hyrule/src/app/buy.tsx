@@ -3,7 +3,7 @@ import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Text, TextInput } from 'react-native';
 
-import { Button, Card, colors, ErrorText, Screen, styles } from '@/components/ui';
+import { Button, Card, colors, ErrorText, inputFits, Screen, styles } from '@/components/ui';
 import { assetBySymbol, ids } from '@/lib/contract';
 import { checkAmount, formatQty, formatUSD } from '@/lib/money';
 import { useWallet } from '@/state/wallet';
@@ -47,6 +47,7 @@ export default function Buy() {
       <TextInput
         testID={ids.buyAmountInput}
         style={[styles.input, { fontSize: 28, fontWeight: '600' }]}
+        {...inputFits}
         placeholder="0.00"
         placeholderTextColor={colors.muted}
         value={input}
