@@ -12,6 +12,10 @@
     "rauru": {
       "domain": "performance",
       "oracle": "oracles/rauru.json"
+    },
+    "impa": {
+      "domain": "security",
+      "oracle": "oracles/impa.json"
     }
   }
 }

@@ -1,7 +1,8 @@
 """Evidence bundles: the only thing a Sage is allowed to read (decision D7).
 
 A bundle is built from an exported Mirror of Twilight run (mirror-report.json + screenshots/), or from
-Temple of Time performance evidence (perf-report.json + perf-profile.json) for Rauru.
+Temple of Time performance evidence (perf-report.json + perf-profile.json) for Rauru, or from
+scripts/impa-capture.py security evidence (security/) for Impa.
 It gets a manifest with a SHA-256 per file, so any change during a Sage run is detectable.
 """
 import hashlib
@@ -28,6 +29,8 @@ def build(source: Path, dest: Path) -> dict:
     """Copy an exported mirror run into `dest` and write manifest.json. Returns the manifest."""
     if (source / "perf-report.json").is_file() and not (source / "mirror-report.json").is_file():
         return build_perf(source, dest)
+    if (source / "security/security-report.json").is_file() and not (source / "mirror-report.json").is_file():
+        return build_security(source, dest)
     report = source / "mirror-report.json"
     if not report.is_file():
         raise FileNotFoundError(f"{report} not found; export a Mirror of Twilight run first")
@@ -108,3 +111,20 @@ def tampered(root: Path) -> list[str]:
     problems += [f"removed: {k}" for k in expected if k not in actual]
     problems += [f"added: {k}" for k in actual if k not in expected]
     return problems
+
+
+def build_security(source: Path, dest: Path) -> dict:
+    """Bundle Impa's evidence (scripts/impa-capture.py). Security findings are app-wide: checkpoint "global"."""
+    dest.mkdir(parents=True)
+    shutil.copytree(source / "security", dest / "security")
+    files = {str(p.relative_to(dest)): sha256(p) for p in sorted(dest.rglob("*")) if p.is_file()}
+    manifest = {
+        "source": source.name,
+        "reports": ["security/security-report.json"],
+        "device": json.loads((dest / "security/security-report.json").read_text()).get("device_sim"),
+        "apps": ["hyrule", "lorule"],
+        "checkpoints": [],
+        "files": files,
+    }
+    (dest / "manifest.json").write_text(json.dumps(manifest, indent=2, sort_keys=True))
+    return manifest

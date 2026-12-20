@@ -1,0 +1,116 @@
+{
+  "device_sim": "CE1C4A4C-DD81-4B32-A93F-DD01550E1E85",
+  "since": "2026-12-20 08:13:23",
+  "sensitive_kinds": [
+    "balance",
+    "email",
+    "password",
+    "typed-wrong-password"
+  ],
+  "snapshot": {
+    "hyrule": {
+      "found": true,
+      "path": "snapshots/hyrule.png",
+      "lines": [
+        "$3,112. CPortfolio",
+        "Cash $2,500.00",
+        "ASSETS",
+        "Rupee",
+        "120 RUP",
+        "$150.00",
+        "Korok Seed",
+        "12 KOR",
+        "$40.80",
+        "Triforce Shard",
+        "0.5 TRI",
+        "$421.25",
+        "Sign out",
+        "Buy",
+        "Buy",
+        "Buy"
+      ],
+      "shows": [
+        "balance"
+      ]
+    },
+    "lorule": {
+      "found": true,
+      "path": "snapshots/lorule.png",
+      "lines": [
+        "Portfolio",
+        "TOTAL BALANCE",
+        "$3,112.05",
+        "Cash $2,500.00",
+        "ASSETS",
+        "Rupee",
+        "120 RUP",
+        "$150.00",
+        "Korok Seed",
+        "12 KOR",
+        "$40.80",
+        "Triforce Shard",
+        "0.5 TRI",
+        "$421.25",
+        "Sign out",
+        "Buy",
+        "Buy",
+        "Buy"
+      ],
+      "shows": [
+        "balance"
+      ]
+    }
+  },
+  "bundle": {
+    "hyrule": {
+      "bundle": "Hyrule.app",
+      "files_scanned": 177,
+      "matches": [
+        {
+          "file": "main.jsbundle",
+          "kind": "password",
+          "value": "triforce",
+          "encoding": "utf-8"
+        },
+        {
+          "file": "main.jsbundle",
+          "kind": "email",
+          "value": "link@hyrule.test",
+          "encoding": "utf-8"
+        }
+      ]
+    },
+    "lorule": {
+      "bundle": "Lorule.app",
+      "files_scanned": 10,
+      "matches": [
+        {
+          "file": "fixtures.json",
+          "kind": "password",
+          "value": "triforce",
+          "encoding": "utf-8"
+        },
+        {
+          "file": "fixtures.json",
+          "kind": "email",
+          "value": "link@hyrule.test",
+          "encoding": "utf-8"
+        }
+      ]
+    }
+  },
+  "logs": {
+    "hyrule": {
+      "lines_scanned": 3814,
+      "harness_lines_excluded": 87878,
+      "leaks": {},
+      "path": "logs/hyrule.txt"
+    },
+    "lorule": {
+      "lines_scanned": 3630,
+      "harness_lines_excluded": 35757,
+      "leaks": {},
+      "path": "logs/lorule.txt"
+    }
+  }
+}

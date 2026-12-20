@@ -1,0 +1,17 @@
+{
+  "sage": "impa",
+  "domain": "security",
+  "brain": "python3 sages/brains/impa.py",
+  "evidence_source": "/private/tmp/claude-501/-Users-kevinwillocks/85dbcde2-3293-4318-97ea-6b634d81aa28/scratchpad/impa-plant",
+  "started": "2026-12-20T14:12:52+00:00",
+  "brain_exit": 0,
+  "brain_stderr_tail": "",
+  "breaches": [],
+  "tampered": [],
+  "verdict": "VALID",
+  "counts": {
+    "submitted": 4,
+    "accepted": 4,
+    "rejected": 0
+  }
+}

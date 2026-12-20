@@ -95,7 +95,8 @@ def app_bugs():
     for line in (ROOT / "BUGS.md").read_text().splitlines():
         if line.startswith("| B-"):
             cells = [c.strip() for c in line.strip().strip("|").split("|")]
-            rows.append((cells[0], cells[1], cells[3].lower(), cells[6]))
+            severity = (cells[3].lower().split() or ["unknown"])[0]  # "high (confirmed)" is high
+            rows.append((cells[0], cells[1], severity, cells[6]))
     return rows
 
 

@@ -28,6 +28,11 @@ def plant_bug(_):
     p.write_text(p.read_text().replace("| B-19 |", "| B-99 | Planted | Both | high | test | — | 🔴 open | — | — |\n| B-19 |", 1))
 
 
+def plant_annotated_bug(_):
+    p = ROOT / "BUGS.md"
+    p.write_text(p.read_text().replace("| B-19 |", "| B-99 | Planted | Both | high (confirmed by owner) | test | — | 🔴 open | — | — |\n| B-19 |", 1))
+
+
 def plant_uncommitted(_):
     p = ROOT / "contract/SPEC.md"; p.write_text(p.read_text() + "\n")
 
@@ -56,6 +61,7 @@ CASES = {  # name: (plant, expected verdict, text the failing row must contain)
     "release tree changed after the run": (plant_uncommitted, "NO-GO", "≠ release tree"),
     "tested tree not committed": (plant_uncommitted_tested, "NO-GO", "isn't committed"),
     "open high bug (D15)": (plant_bug, "NO-GO", "B-99 (high)"),
+    "open high bug, annotated severity": (plant_annotated_bug, "NO-GO", "B-99 (high)"),
 }
 
 

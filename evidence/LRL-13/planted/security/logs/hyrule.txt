@@ -1,0 +1,2 @@
+[password] 2026-12-20 08:12:16.323 I  Hyrule[41939:462c30] [com.facebook.react.log:javascript] 'PLANT sign-in', 'link@hyrule.test', 'triforce'
+[email] 2026-12-20 08:12:16.323 I  Hyrule[41939:462c30] [com.facebook.react.log:javascript] 'PLANT sign-in', 'link@hyrule.test', 'triforce'

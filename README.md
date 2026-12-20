@@ -87,7 +87,7 @@ The suite lives in `mirror/` so it belongs to neither app. System prompts such a
 
 A release ships only if **every** blocking check passes. Fail-closed: a check that can't run counts as failed.
 
-**The decision is a generated document.** `scripts/release-decision.py` reads a gate run's evidence and writes `RELEASE-DECISION.md`: 🟢 GO or 🔴 NO-GO, each blocking check with its decision number and evidence link, open bugs that don't block, and a line for the owner's sign-off. It refuses evidence from any tree but the one being released (a fingerprint of the apps, contract and Mirror, recorded at export), and it has no override flag. Every rule is proven by a mutation check (12 of 12). [Latest decision](evidence/release-2026-12-19/RELEASE-DECISION.md).
+**The decision is a generated document.** `scripts/release-decision.py` reads a gate run's evidence and writes `RELEASE-DECISION.md`: 🟢 GO or 🔴 NO-GO, each blocking check with its decision number and evidence link, open bugs that don't block, and a line for the owner's sign-off. It refuses evidence from any tree but the one being released (a fingerprint of the apps, contract and Mirror, recorded at export), and it has no override flag. Every rule is proven by a mutation check (13 of 13). [Latest decision](evidence/release-2026-12-19/RELEASE-DECISION.md).
 
 | Check | Blocks a release? | Since |
 |---|---|---|

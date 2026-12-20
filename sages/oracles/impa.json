@@ -1,0 +1,27 @@
+{
+  "sage": "impa",
+  "domain": "security",
+  "description": "Impa (Sage of Shadow): client-side mobile security, from OWASP MASVS v2 controls and MASWE weaknesses that apply to these apps. A finding must cite one of these rules.",
+  "rules": [
+    {
+      "id": "SEC-SECRETS-IN-PACKAGE",
+      "title": "No credentials or secrets are hard-coded in the app package",
+      "source": "OWASP MASVS-STORAGE-1; MASWE-0004 (sensitive data hardcoded in the app package)"
+    },
+    {
+      "id": "SEC-LOGS-SENSITIVE",
+      "title": "Passwords, account identifiers and balances never reach the device log",
+      "source": "OWASP MASVS-STORAGE-2; MASWE-0005 (insertion of sensitive data into logs)"
+    },
+    {
+      "id": "SEC-APP-SWITCHER",
+      "title": "Sensitive data is hidden from the app-switcher snapshot when the app goes to the background",
+      "source": "OWASP MASVS-PLATFORM-3; MASWE-0038 (sensitive data in auto-generated screenshots)"
+    },
+    {
+      "id": "SEC-PARITY",
+      "title": "The native rewrite protects data at least as well as the app it replaces",
+      "source": "Guardian D6 (mirror oracle) applied to security: a security difference between Hyrule and Lorule is a parity difference"
+    }
+  ]
+}
