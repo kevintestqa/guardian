@@ -1,6 +1,6 @@
 # Guardian runbook
 
-Step-by-step operations: build the apps, run the release gate, run the Sages, record results, and recover from known failures. For *what* Guardian is and *why* it works this way, see the [README](README.md) and its decision log (D1–D9).
+Step-by-step operations: build the apps, run the release gate, run the Sages, record results, and recover from known failures. For *what* Guardian is and *why* it works this way, see the [README](README.md) and its decision log (D1–D16).
 
 Every command runs from the repo root unless a step says otherwise.
 
@@ -84,14 +84,23 @@ Takes **16 to 22 minutes**, varying run to run (boundaries about 5.5, locales ab
 | Signal | Pass | Fail |
 |---|---|---|
 | `xcodebuild` exit code | `0` | `65` (test failures); anything else is a build or setup problem |
-| Test cases | `testFullJourney`, `testFullJourneyLargestText`, `testBoundaries`, `testLocales` **and** `testFullJourneyPseudo` passed | any failed |
+| Test cases | `testFullJourney`, `testFullJourneyLargestText`, `testBoundaries`, `testLocales` **and** `testFullJourneyPseudo` passed. The log says "6 tests, 1 skipped": the skip is `ImpaCapture`, which runs only for security evidence (section 4) | any failed |
 | Export summary lines | `{'checkpoints': 11, …: 0, …: 0}` for the three journeys, `{'checkpoints': 27, …: 0, …: 0}` for boundaries and `{'checkpoints': 27, …: 0, …: 0}` for locales | any non-zero count |
 
 Then open `evidence/<JIRA-KEY>/mirror-report.md`, `mirror-report-largest-text.md`, `mirror-report-boundaries.md`, `mirror-report-locales.md` and `mirror-report-pseudo.md`: the verdict is first, then only the findings.
 
 ### The release decision (GO / NO-GO)
 
-For a release, commit first, run the gate on the committed tree, export, then:
+**Release checklist** (a GO is only valid for the exact tree it tested):
+
+1. `git status` shows no changes in `apps/`, `contract/` or `mirror/`. Commit first.
+2. Rebuild and install Hyrule from that tree (step 2): the fingerprint covers source files, not the installed app.
+3. Run the quick checks, then the full gate (above). Don't edit anything until the export is done.
+4. Export to a release folder: `scripts/mirror-export.sh apps/lorule/build/Mirror.xcresult evidence/release-<YYYY-MM-DD>`.
+5. Generate the decision (below). On NO-GO, read "Why it's blocked", fix, and start again at 1.
+6. On GO, the owner signs off in `RELEASE-DECISION.md`; commit the folder. Drop the boundary and locale screenshots first (their values are in the reports; they add about 19 MB).
+
+Any later change to `apps/`, `contract/` or `mirror/` makes the decision stale: the next release needs a new run.
 
 ```bash
 scripts/release-decision.py evidence/<release-dir>   # exit 0 = GO, 1 = NO-GO; writes RELEASE-DECISION.md there
@@ -133,6 +142,22 @@ The capture makes the run several minutes longer.
 ### Rauru (performance): physical devices only (D9)
 Not runnable until the device farm (section 8) is set up. On a simulator the Temple of Time tests **skip**, and the runner **refuses** simulator evidence. `scripts/temple-profile.py` still targets the simulator and refuses to run until it's ported.
 
+### Impa (security)
+Needs its own capture (about 1 minute): `ImpaCapture` signs each app in and presses Home so iOS saves the app-switcher snapshot, then a script reads the snapshots, the device log and the installed bundles.
+
+```bash
+SINCE=$(date "+%Y-%m-%d %H:%M:%S")
+cd apps/lorule && TEST_RUNNER_MIRROR_SECURITY=1 xcodebuild test -project Lorule.xcodeproj -scheme MirrorOfTwilight \
+  -destination "id=$SIM" -only-testing:MirrorOfTwilight/ImpaCapture
+cd ../.. && scripts/impa-capture.py evidence/<JIRA-KEY> --since "$SINCE"
+python3 -m sages.run --sage impa --brain "python3 sages/brains/impa.py" \
+  --evidence evidence/<JIRA-KEY> --out evidence/<JIRA-KEY>/impa-run
+```
+
+- Rules: `sages/oracles/impa.json` (OWASP MASVS v2 / MASWE). Accepted risks: `contract/accepted-risks.json`; an accepted finding is reported at `info` with its risk ID until its `review_by` date.
+- Expected today: one finding, AR-01 (demo credentials, accepted). The app-switcher snapshots must be plain white (B-20 fix, SPEC "Security rules").
+- Install both apps first; Hyrule's capture uses the installed build.
+
 ### Sage exit codes
 | Exit | Meaning | Do |
 |---|---|---|
@@ -140,7 +165,7 @@ Not runnable until the device farm (section 8) is set up. On a simulator the Tem
 | `2` | setup error, e.g. evidence missing or refused (D9) | fix the input; nothing was judged |
 | `3` | VOID: the Sage touched protected paths or the evidence | treat every finding as untrusted; investigate the brain |
 
-Framework tests: `python3 -m unittest discover -s sages/tests -t .` (11 tests).
+Framework tests: `python3 -m unittest discover -s sages/tests -t .` (16 tests: framework, Rauru, Impa).
 
 ---
 
@@ -187,6 +212,10 @@ Sages never file Jira issues themselves.
 | Page snaps back instead of scrolling with the keyboard up | Swipe started on a form control (H-10) | Handled: the driver drags in the 20 pt left margin |
 | `Unreachable: <id> stayed covered after 8 scroll attempt(s)` | A real app bug (like B-05) **or** a driver limitation | Prove which: write a temporary diagnostic test in `mirror/` (focus, drag, log frames), run it with `-only-testing:MirrorOfTwilight/<Class>`, then **delete it** |
 | Sage run exits `2` with "Evidence refused: D9" | Simulator performance evidence | Expected; Rauru needs device evidence |
+| A whole checkpoint reads `<absent>` in one app while its screenshot looks fine, with "Save Password?" sliding in at the bottom | A prompt arrived after the values matched and emptied the final read (H-15) | Fixed in `settle()`, which re-checks its final read. If it comes back, compare the screenshot with the snapshot before suspecting the app |
+| Impa's log scan reports hundreds of leaks of the password or balance | Lines from `com.apple.dt.xctest`, the UI-test agent inside the app, which logs every label it reads (H-14) | `impa-capture.py` excludes and counts them; a real leak comes from the app's own subsystem (e.g. `com.facebook.react.log`, `(Foundation)`) |
+| `simctl launch … $ARGS` seems to ignore launch arguments (e.g. the app stays in English under `-AppleLanguages (en-XA)`) | zsh doesn't split an unquoted variable, so iOS got one argument | Write the arguments out: `xcrun simctl launch $SIM com.lorule.hyrule -AppleLanguages "(en-XA)"` |
+| `npm install <pkg>` fails with `ERESOLVE` (`react-dom@19.3.1` wants `react@19.3.1`) | A peer conflict already in the repo; Hyrule pins `react@19.3.0` | **Don't** add `--legacy-peer-deps` to `npm install`: it stripped about 600 lockfile lines. To restore `node_modules` exactly: `git checkout apps/hyrule/package*.json && npm ci --legacy-peer-deps`. Fixing it needs a React bump (its own decision) |
 
 **Debugging tips:**
 - **Full UI tree:** the xcodebuild log prints the whole UI hierarchy with frames on each failure. Search it for the element ID.

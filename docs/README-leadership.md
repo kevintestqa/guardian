@@ -23,7 +23,7 @@ Rewriting a mobile app (here, React Native → native iOS) is a large investment
 | Money edge cases (fees, rounding, the exact balance) are now blocking checks | Both apps pass all 27 checks ([LRL-31](../evidence/LRL-31)) |
 | A **whole market blocked**: users in Germany could only buy whole-dollar amounts, in both apps | Fixed, verified and now a blocking check ([B-19](../BUGS.md), [LRL-12](../evidence/LRL-12)) |
 | The gates are **proven to block**: bugs planted on purpose were caught every time | [LRL-8](../evidence/LRL-8/README.md), [LRL-29](../evidence/LRL-29), [LRL-31](../evidence/LRL-31), [LRL-12](../evidence/LRL-12) |
-| 19 issues logged, each with an owner, a status and evidence | [Bug ledger](../BUGS.md) |
+| 20 issues logged, each with an owner, a status and evidence | [Bug ledger](../BUGS.md) |
 
 ## How AI is governed
 

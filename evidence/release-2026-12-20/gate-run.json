@@ -1,0 +1,12 @@
+{
+  "fingerprint": "8f2b02c5a8aec2d5320bea9c56cbf62ad6381409533bdd7e33be7dce81c5c28a",
+  "files": 55,
+  "inputs": [
+    "apps/hyrule",
+    "apps/lorule",
+    "contract",
+    "mirror"
+  ],
+  "commitAtExport": "d69d19d (uncommitted changes)",
+  "exportedAt": "2026-12-20T18:44:28Z"
+}

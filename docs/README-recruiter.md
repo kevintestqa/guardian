@@ -23,9 +23,10 @@ The project uses names from the *Zelda* games: the old app is **Hyrule**, the ne
 
 ## Results so far
 
-- **19 app issues logged**, including one **critical** bug: at the largest text size, users couldn't log in. Fixed and verified. [Bug list](../BUGS.md)
+- **See it decide:** [a real release decision](RELEASE-DECISION.md), written by Guardian itself from its test results. **🟢 GO: 9 of 9 checks passed**, 87 screens checked across both apps, 0 problems.
+- **20 app issues logged**, including one **critical** bug: at the largest text size, users couldn't log in. Fixed and verified. [Bug list](../BUGS.md)
 - **Proven to catch bugs:** bugs were deliberately planted, and the checks caught every one of them.
-- Built and documented in **4 days**, with every decision written down.
+- Built and documented **in under three weeks**, with every decision written down (16 so far).
 
 ## Roles this fits
 
