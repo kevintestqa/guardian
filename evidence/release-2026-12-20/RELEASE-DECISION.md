@@ -42,4 +42,4 @@ The Sages (Saria, Rauru) and the accessibility capture are advisory by design (D
 
 Every blocking check passed. The release still needs the owner's approval:
 
-- [ ] Approved by: ____________  Date: ____________
+- [x] Approved by: **Kevin Willocks** (owner)  Date: **2026-12-20**

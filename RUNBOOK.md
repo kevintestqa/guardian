@@ -98,7 +98,7 @@ Then open `evidence/<JIRA-KEY>/mirror-report.md`, `mirror-report-largest-text.md
 3. Run the quick checks, then the full gate (above). Don't edit anything until the export is done.
 4. Export to a release folder: `scripts/mirror-export.sh apps/lorule/build/Mirror.xcresult evidence/release-<YYYY-MM-DD>`.
 5. Generate the decision (below). On NO-GO, read "Why it's blocked", fix, and start again at 1.
-6. On GO, the owner signs off in `RELEASE-DECISION.md`; commit the folder. Drop the boundary and locale screenshots first (their values are in the reports; they add about 19 MB).
+6. On GO, the owner signs off in `RELEASE-DECISION.md` (regenerating the file clears the sign-off, so sign last); commit the folder. Drop the boundary and locale screenshots first (their values are in the reports; they add about 19 MB).
 
 Any later change to `apps/`, `contract/` or `mirror/` makes the decision stale: the next release needs a new run.
 
