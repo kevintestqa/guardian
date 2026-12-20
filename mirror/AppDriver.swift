@@ -227,19 +227,25 @@ struct AppDriver {
     /// then returns the snapshot. Timing out isn't a failure here; the spec check reports what's wrong.
     func settle(_ checkpoint: MirrorContract.Checkpoint, timeout: TimeInterval = 8) -> Snapshot {
         let deadline = Date().addingTimeInterval(timeout)
-        var snap = snapshot()
-        while Date() < deadline {
-            let expectedPresent = checkpoint.expect.keys.allSatisfy { snap[$0] != nil }
-            let expectedValues = checkpoint.expect.allSatisfy { snap[$0.key] == $0.value }
-            let absentGone = (checkpoint.absent ?? []).allSatisfy { snap[$0] == nil }
-            if expectedPresent && expectedValues && absentGone { break }
-            // A system prompt (e.g. "Save Password?") can appear at any moment and hide the app's elements.
-            if !dismissSystemPrompts() { Thread.sleep(forTimeInterval: 0.3) }
-            snap = snapshot()
+        func matches(_ snap: Snapshot) -> Bool {
+            checkpoint.expect.allSatisfy { snap[$0.key] == $0.value }
+                && (checkpoint.absent ?? []).allSatisfy { snap[$0] == nil }
         }
-        // Values can match while the layout is still animating; a screenshot then shows elements mid-move,
-        // e.g. Sign in drawn over a just-inserted error (B-17, H-12). Wait for it to stop, then re-read.
-        return waitForStillLayout() ? snapshot() : snap
+        var snap = snapshot()
+        while true {
+            while Date() < deadline && !matches(snap) {
+                // A system prompt (e.g. "Save Password?") can appear at any moment and hide the app's elements.
+                if !dismissSystemPrompts() { Thread.sleep(forTimeInterval: 0.3) }
+                snap = snapshot()
+            }
+            // Values can match while the layout is still animating; a screenshot then shows elements mid-move,
+            // e.g. Sign in drawn over a just-inserted error (B-17, H-12). Wait for it to stop, then re-read.
+            guard waitForStillLayout() else { return snap }
+            let final = snapshot()
+            // A prompt can also slide in after the values matched and empty the re-read (H-15): wait again.
+            if matches(final) || Date() >= deadline { return final }
+            snap = final
+        }
     }
 
     /// Polls contract element frames until two reads 0.1 s apart match. Returns false if nothing was read.

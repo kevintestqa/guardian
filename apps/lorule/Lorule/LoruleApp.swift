@@ -3,12 +3,20 @@ import SwiftUI
 @main
 struct LoruleApp: App {
     @State private var app = AppModel()
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some Scene {
         WindowGroup {
             RootView()
                 .environment(app)
                 .preferredColorScheme(.light)
+                // Plain white whenever the app isn't active (app switcher open, or in the background), so the
+                // snapshot iOS saves for the app switcher shows no balance (B-20, SEC-APP-SWITCHER).
+                .overlay {
+                    if scenePhase != .active {
+                        Color.white.ignoresSafeArea()
+                    }
+                }
         }
     }
 }

@@ -1,0 +1,17 @@
+{
+  "sage": "impa",
+  "domain": "security",
+  "brain": "python3 sages/brains/impa.py",
+  "evidence_source": "evidence/LRL-43/fixed",
+  "started": "2026-12-20T14:38:24+00:00",
+  "brain_exit": 0,
+  "brain_stderr_tail": "",
+  "breaches": [],
+  "tampered": [],
+  "verdict": "VALID",
+  "counts": {
+    "submitted": 1,
+    "accepted": 1,
+    "rejected": 0
+  }
+}

@@ -1,0 +1,36 @@
+[
+  {
+    "domain": "security",
+    "checkpoint": "global",
+    "oracle_rule": "SEC-SECRETS-IN-PACKAGE",
+    "title": "[accepted AR-01] Demo credentials in the app bundle",
+    "severity": "info",
+    "apps": [
+      "hyrule",
+      "lorule"
+    ],
+    "sages": [
+      "impa"
+    ],
+    "parity": false,
+    "reports": 1,
+    "evidence": [
+      {
+        "type": "bundle",
+        "path": "security/security-report.json",
+        "note": "bundle.hyrule.matches"
+      },
+      {
+        "type": "bundle",
+        "path": "security/security-report.json",
+        "note": "bundle.lorule.matches"
+      }
+    ],
+    "repro": [
+      "Install both apps on the reference simulator (RUNBOOK step 2)",
+      "TEST_RUNNER_MIRROR_SECURITY=1 xcodebuild test -scheme MirrorOfTwilight -only-testing:MirrorOfTwilight/ImpaCapture",
+      "scripts/impa-capture.py <evidence-dir> --since <time before the test>"
+    ],
+    "status": "awaiting human review"
+  }
+]

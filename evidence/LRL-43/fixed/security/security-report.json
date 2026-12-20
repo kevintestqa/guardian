@@ -1,0 +1,76 @@
+{
+  "device_sim": "CE1C4A4C-DD81-4B32-A93F-DD01550E1E85",
+  "since": "2026-12-20 08:35:02",
+  "sensitive_kinds": [
+    "balance",
+    "email",
+    "password",
+    "typed-wrong-password"
+  ],
+  "snapshot": {
+    "hyrule": {
+      "found": true,
+      "path": "snapshots/hyrule.png",
+      "lines": [],
+      "shows": []
+    },
+    "lorule": {
+      "found": true,
+      "path": "snapshots/lorule.png",
+      "lines": [],
+      "shows": []
+    }
+  },
+  "bundle": {
+    "hyrule": {
+      "bundle": "Hyrule.app",
+      "files_scanned": 177,
+      "matches": [
+        {
+          "file": "main.jsbundle",
+          "kind": "password",
+          "value": "triforce",
+          "encoding": "utf-8"
+        },
+        {
+          "file": "main.jsbundle",
+          "kind": "email",
+          "value": "link@hyrule.test",
+          "encoding": "utf-8"
+        }
+      ]
+    },
+    "lorule": {
+      "bundle": "Lorule.app",
+      "files_scanned": 10,
+      "matches": [
+        {
+          "file": "fixtures.json",
+          "kind": "password",
+          "value": "triforce",
+          "encoding": "utf-8"
+        },
+        {
+          "file": "fixtures.json",
+          "kind": "email",
+          "value": "link@hyrule.test",
+          "encoding": "utf-8"
+        }
+      ]
+    }
+  },
+  "logs": {
+    "hyrule": {
+      "lines_scanned": 3818,
+      "harness_lines_excluded": 87878,
+      "leaks": {},
+      "path": "logs/hyrule.txt"
+    },
+    "lorule": {
+      "lines_scanned": 3522,
+      "harness_lines_excluded": 36013,
+      "leaks": {},
+      "path": "logs/lorule.txt"
+    }
+  }
+}

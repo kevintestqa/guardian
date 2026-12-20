@@ -74,6 +74,9 @@ After confirming, the same screen shows the completed state. The back button and
 ## Accessibility rules
 - **Unique button labels:** at every screen, no two enabled buttons share the same accessibility label (WCAG 2.2 SC 2.4.6). Checked by the Mirror of Twilight as a `SPEC_VIOLATION`. Promoted from Saria's finding A11Y-LABEL-UNIQUE (LRL-11).
 
+## Security rules
+- **Privacy cover:** whenever the app isn't active (the app switcher is open, or the app is in the background), a plain white screen covers everything, so the snapshot iOS saves for the app switcher shows no balance, holdings or email. Owner's decision (2026-12-20), fixing B-20 (LRL-43). Checked by Impa (SEC-APP-SWITCHER).
+
 ## Math (integers only, no floating point)
 
 | Value | Formula |
