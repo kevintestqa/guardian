@@ -16,7 +16,7 @@ Jira: [LRL-13](https://kevindevops0920-1794359562414.atlassian.net/browse/LRL-13
 
 | Check | Hyrule | Lorule | Finding |
 |---|---|---|---|
-| App-switcher snapshot | ❌ cash and holdings visible (total half under the glass header) | ❌ total, cash and holdings visible | **B-20**, SEC-APP-SWITCHER, medium (proposed) |
+| App-switcher snapshot | ❌ cash and holdings visible (total half under the glass header) | ❌ total, cash and holdings visible | **B-20**, SEC-APP-SWITCHER, medium (owner, 2026-12-20) |
 | Bundle | demo email + password in `main.jsbundle` | demo email + password in `fixtures.json` | AR-01, accepted, info |
 | Device log (app's own lines) | ✅ nothing sensitive in 3,814 lines | ✅ nothing sensitive in 3,630 lines | none |
 
