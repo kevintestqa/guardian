@@ -4,8 +4,8 @@
 
 | | |
 |---|---|
-| Decided | 2026-12-21 00:31 UTC, by `scripts/release-decision.py` (generated; don't edit) |
-| Commit | `8577238` |
+| Decided | 2026-12-21 00:33 UTC, by `scripts/release-decision.py` (generated; don't edit) |
+| Commit | `e0b514e` |
 | Hyrule (RN) / Lorule (SwiftUI) | 1.0.0 / 1.0.0 |
 | Device | iPhone 17 Pro / iOS 26.5 |
 | Evidence | `evidence/release-2026-12-20-d17` |
@@ -23,8 +23,8 @@ Every row must pass. A missing or unreadable result fails (fail-closed).
 | ✅ | [Mirror of Twilight: Boundary values](mirror-report-boundaries.md) | D11 | 27 checkpoints · 0 spec violations · 0 parity diffs |
 | ✅ | [Mirror of Twilight: Locale rows](mirror-report-locales.md) | D13 | 27 checkpoints · 0 spec violations · 0 parity diffs |
 | ✅ | [Mirror of Twilight: Pseudo-language (en-XA)](mirror-report-pseudo.md) | D16 | 11 checkpoints · 0 spec violations · 0 parity diffs |
-| ✅ | String drift between the apps | D14 | OK: 2 language(s) en, en-XA · 35 keys · 0 problem(s) |
-| ✅ | Boundary and locale tables match the spec | D11, D13 | 54/54 rows match the spec |
+| ✅ | String drift between the apps | D14 | `OK: 2 language(s) en, en-XA · 35 keys · 0 problem(s)` |
+| ✅ | Boundary and locale tables match the spec | D11, D13 | `54/54 rows match the spec` |
 | ❌ | No open critical or high bug | D15 | B-21 (high): While an accessibility client is active, iOS logs Lorule's … |
 
 ## Advisory (doesn't decide)
