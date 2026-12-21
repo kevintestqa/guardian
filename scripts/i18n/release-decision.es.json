@@ -54,6 +54,18 @@
     "- [ ] Approved by: ____________  Date: ____________": "- [ ] Aprobado por: ____________  Fecha: ____________",
     "## Why it's blocked": "## Por qué está bloqueada",
     "There is no override. Fix the cause, run the full gate, export, and generate this again.": "No hay forma de anularlo. Corrija la causa, ejecute el gate completo, exporte y vuelva a generar este documento.",
-    "The Sages (Saria, Rauru, Impa) and the accessibility capture are advisory by design (D7) and are not read here.": "Los Sabios (Saria, Rauru, Impa) y la captura de accesibilidad son informativos por diseño (D7) y no se leen aquí."
+    "Security: data at rest, pasteboard, App Transport Security": "Seguridad: datos almacenados, portapapeles, App Transport Security",
+    "No security capture: run ImpaCapture and scripts/impa-capture.py into this evidence folder": "No hay captura de seguridad: ejecute ImpaCapture y scripts/impa-capture.py en esta carpeta de evidencia",
+    "The security capture is from another tree: capture again after the gate run": "La captura de seguridad proviene de otro código: vuelva a capturar después de ejecutar el gate",
+    "Security capture builds {builds}: both apps must be Release builds": "Compilaciones de la captura de seguridad {builds}: ambas apps deben ser compilaciones Release",
+    "{app} stores {kinds} in clear text": "{app} guarda {kinds} sin cifrar",
+    "{app} weakens App Transport Security ({exceptions})": "{app} debilita App Transport Security ({exceptions})",
+    "the pasteboard holds {kinds}": "el portapapeles contiene {kinds}",
+    "Both apps: nothing sensitive in their files or on the pasteboard, no App Transport Security exceptions": "Ambas apps: nada sensible en sus archivos ni en el portapapeles, sin excepciones de App Transport Security",
+    "email": "el correo",
+    "password": "la contraseña",
+    "typed-wrong-password": "la contraseña incorrecta escrita",
+    "balance": "el saldo",
+    "The Sages' judgment (Saria, Rauru, and Impa's AI layer) and the accessibility capture are advisory by design (D7) and are not read here.": "El criterio de los Sabios (Saria, Rauru y la capa de IA de Impa) y la captura de accesibilidad son informativos por diseño (D7) y no se leen aquí."
   }
 }

@@ -87,6 +87,43 @@ def check_builds(evidence):
     return True, tr("Hyrule and Lorule were both tested as Release builds")
 
 
+def check_security(evidence):
+    """Impa's deterministic checks (D18): nothing sensitive in the apps' files or on the pasteboard, and no App
+    Transport Security exceptions, unless a current accepted risk covers it. The AI layer never decides (D7)."""
+    path = evidence / "security/security-report.json"
+    if not path.exists():
+        return False, tr("No security capture: run ImpaCapture and scripts/impa-capture.py into this evidence folder")
+    report = json.loads(path.read_text())
+    if report.get("fingerprint") != fingerprint.fingerprint()[0]:
+        return False, tr("The security capture is from another tree: capture again after the gate run")
+    if report.get("builds") != {"hyrule": "Release", "lorule": "Release"}:
+        return False, tr("Security capture builds {builds}: both apps must be Release builds", builds=report.get("builds"))
+    today = datetime.date.today().isoformat()
+    risks_file = evidence / "security/accepted-risks.json"
+    risks = json.loads(risks_file.read_text())["risks"] if risks_file.exists() else []
+
+    def accepted(rule, values):
+        return any(r["rule"] == rule and r["review_by"] >= today and set(values) <= set(r["match"]) for r in risks)
+
+    problems = []
+    for app in ("hyrule", "lorule"):
+        stored = report["data_at_rest"][app]["matches"]
+        if stored and not accepted("SEC-DATA-AT-REST", {m["value"] for m in stored}):
+            problems.append(tr("{app} stores {kinds} in clear text", app=app.capitalize(),
+                               kinds=", ".join(sorted({tr(m["kind"]) for m in stored}))))
+        ats = report["ats"][app]
+        exceptions = sorted(ats["exceptions"]) + sorted(ats["insecure_domains"])
+        if exceptions and not accepted("SEC-ATS", exceptions):
+            problems.append(tr("{app} weakens App Transport Security ({exceptions})", app=app.capitalize(),
+                               exceptions=", ".join(exceptions)))
+    copied = report["pasteboard"]["matches"]
+    if copied and not accepted("SEC-PASTEBOARD", {m["value"] for m in copied}):
+        problems.append(tr("the pasteboard holds {kinds}", kinds=", ".join(sorted({tr(m["kind"]) for m in copied}))))
+    if problems:
+        return False, "; ".join(problems)
+    return True, tr("Both apps: nothing sensitive in their files or on the pasteboard, no App Transport Security exceptions")
+
+
 def check_mirror(evidence, filename, variant, kind):
     path = evidence / filename
     if not path.exists():
@@ -167,6 +204,9 @@ def main(argv):
             devices.add(report.get("device", "?"))
         report_md = filename.replace(".json", ".md")
         blocking.append((ok, decision, tr("Mirror of Twilight: {label}", label=tr(label)), detail, rel(evidence / report_md)))
+    ok, detail = check_security(evidence)
+    blocking.append((ok, "D18", tr("Security: data at rest, pasteboard, App Transport Security"), detail,
+                     rel(evidence / "security/security-report.json")))
     ok, detail = check_script("scripts/strings-check.py")
     blocking.append((ok, "D14", tr("String drift between the apps"), detail, None))
     ok, detail = check_script("scripts/boundaries-check.py")
@@ -211,7 +251,7 @@ def main(argv):
         lines += [f"| {b[0]} | {tr(b[2])} | {short(b[3], 30)} | {short(b[1])} |" for b in advisory]
     else:
         lines.append(tr("No open medium/low bugs and none awaiting verification."))
-    lines += ["", tr("The Sages (Saria, Rauru, Impa) and the accessibility capture are advisory by design (D7) and are not read here."), ""]
+    lines += ["", tr("The Sages' judgment (Saria, Rauru, and Impa's AI layer) and the accessibility capture are advisory by design (D7) and are not read here."), ""]
     if go:
         lines += [tr("## Owner sign-off"), "",
                   tr("Every blocking check passed. The release still needs the owner's approval:"), "",

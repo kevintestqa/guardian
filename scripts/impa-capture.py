@@ -21,9 +21,12 @@ import re
 import shutil
 from collections import Counter
 import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+import fingerprint  # noqa: E402
 APPS = {"hyrule": ("com.lorule.hyrule", "Hyrule"), "lorule": ("com.lorule.native", "Lorule")}
 # The UI-test agent runs inside each app during automation and logs every accessibility label it reads (H-14).
 # Those lines don't exist in production, so they're excluded from the scan, and counted so the exclusion shows.
@@ -141,6 +144,12 @@ def pasteboard(sim):
                         for v in values if v in text]}
 
 
+def build(sim, bundle_id):
+    """Release or Debug (D17): an Xcode Debug build ships a <name>.debug.dylib next to the binary."""
+    app_dir = Path(sh("xcrun", "simctl", "get_app_container", sim, bundle_id, "app"))
+    return "Debug" if any(app_dir.glob("*.debug.dylib")) else "Release"
+
+
 def transport_security(sim, bundle_id):
     """App Transport Security exceptions declared in the installed Info.plist."""
     app_dir = Path(sh("xcrun", "simctl", "get_app_container", sim, bundle_id, "app"))
@@ -182,6 +191,9 @@ def main():
     shutil.copy(ROOT / "contract/accepted-risks.json", out / "accepted-risks.json")
     report = {"device_sim": a.sim, "since": a.since, "sensitive_kinds": sorted(sensitive_values()),
               "sensitive_values": sensitive_values(),
+              # What was captured, so the release decision (D18) can refuse a capture from another tree or a Debug build
+              "fingerprint": fingerprint.fingerprint()[0],
+              "builds": {app: build(a.sim, bundle_id) for app, (bundle_id, _) in APPS.items()},
               "snapshot": {}, "bundle": {}, "data_at_rest": {}, "ats": {}}
     for app, (bundle_id, _) in APPS.items():
         report["snapshot"][app] = snapshot(a.sim, bundle_id, app, out)

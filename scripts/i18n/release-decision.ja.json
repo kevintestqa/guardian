@@ -54,6 +54,18 @@
     "- [ ] Approved by: ____________  Date: ____________": "- [ ] 承認者：____________  日付：____________",
     "## Why it's blocked": "## ブロックされた理由",
     "There is no override. Fix the cause, run the full gate, export, and generate this again.": "判定を上書きする手段はありません。原因を修正し、ゲート全体を再実行してエクスポートしたうえで、この文書を再生成してください。",
-    "The Sages (Saria, Rauru, Impa) and the accessibility capture are advisory by design (D7) and are not read here.": "Sage（Saria、Rauru、Impa）とアクセシビリティのキャプチャは設計上参考情報であり（D7）、ここでは読み込みません。"
+    "Security: data at rest, pasteboard, App Transport Security": "セキュリティ：保存データ、ペーストボード、App Transport Security",
+    "No security capture: run ImpaCapture and scripts/impa-capture.py into this evidence folder": "セキュリティのキャプチャがありません：ImpaCapture と scripts/impa-capture.py をこのエビデンスフォルダに対して実行してください",
+    "The security capture is from another tree: capture again after the gate run": "セキュリティのキャプチャは別のコードから取得されています：ゲート実行後に再取得してください",
+    "Security capture builds {builds}: both apps must be Release builds": "セキュリティキャプチャのビルド {builds}：両アプリとも Release ビルドである必要があります",
+    "{app} stores {kinds} in clear text": "{app} が {kinds} を平文で保存しています",
+    "{app} weakens App Transport Security ({exceptions})": "{app} が App Transport Security を弱めています（{exceptions}）",
+    "the pasteboard holds {kinds}": "ペーストボードに {kinds} が残っています",
+    "Both apps: nothing sensitive in their files or on the pasteboard, no App Transport Security exceptions": "両アプリ：ファイルにもペーストボードにも機密情報はなく、App Transport Security の例外もありません",
+    "email": "メールアドレス",
+    "password": "パスワード",
+    "typed-wrong-password": "入力された誤ったパスワード",
+    "balance": "残高",
+    "The Sages' judgment (Saria, Rauru, and Impa's AI layer) and the accessibility capture are advisory by design (D7) and are not read here.": "Sage の判断（Saria、Rauru、Impa の AI レイヤー）とアクセシビリティのキャプチャは設計上参考情報であり（D7）、ここでは読み込みません。"
   }
 }

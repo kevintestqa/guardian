@@ -38,6 +38,29 @@ def plant_annotated_bug(d):
     p.write_text(p.read_text().replace("| B-19 |", "| B-99 | Planted | Both | high (confirmed by owner) | test | — | 🔴 open | — | — |\n| B-19 |", 1))
 
 
+def clean_security(d, digest):
+    """A security capture with nothing found, stamped with the current fingerprint and Release builds (D18)."""
+    sec = d / "security"
+    sec.mkdir(exist_ok=True)
+    apps = ("hyrule", "lorule")
+    (sec / "security-report.json").write_text(json.dumps({
+        "fingerprint": digest, "builds": {a: "Release" for a in apps},
+        "data_at_rest": {a: {"files_scanned": 3, "files": [], "matches": []} for a in apps},
+        "ats": {a: {"declared": {}, "exceptions": {}, "insecure_domains": {}} for a in apps},
+        "pasteboard": {"chars": 0, "matches": []}}))
+    (sec / "accepted-risks.json").write_text(json.dumps({"risks": []}))
+
+
+def security(fn):
+    return lambda d: edit_json(d / "security/security-report.json", fn)
+
+
+def plant_accepted_ats(d):
+    security(lambda r: r["ats"]["hyrule"].update(exceptions={"NSAllowsLocalNetworking": True}))(d)
+    (d / "security/accepted-risks.json").write_text(json.dumps({"risks": [{
+        "id": "AR-99", "rule": "SEC-ATS", "match": ["NSAllowsLocalNetworking"], "review_by": "2099-01-01"}]}))
+
+
 def plant_uncommitted(_):
     p = ROOT / "contract/SPEC.md"; p.write_text(p.read_text() + "\n")
 
@@ -66,6 +89,16 @@ CASES = {  # name: (plant, expected verdict, text the failing row must contain)
                                   lambda g: g["builds"].update(lorule="Debug")), "NO-GO", "must be tested as Release"),
     "builds not recorded (D17)": (lambda d: edit_json(d / "gate-run.json", lambda g: g.pop("builds")),
                                   "NO-GO", "doesn't say which builds"),
+    "no security capture (D18)": (lambda d: shutil.rmtree(d / "security"), "NO-GO", "No security capture"),
+    "security capture from another tree (D18)": (security(lambda r: r.update(fingerprint="0" * 64)), "NO-GO", "another tree"),
+    "security capture on a Debug build (D18)": (security(lambda r: r["builds"].update(lorule="Debug")), "NO-GO", "must be Release"),
+    "email stored in clear text (D18)": (security(lambda r: r["data_at_rest"]["lorule"]["matches"].append(
+        {"file": "Library/Preferences/x.plist", "kind": "email", "value": "link@hyrule.test"})), "NO-GO", "Lorule stores email"),
+    "balance on the pasteboard (D18)": (security(lambda r: r["pasteboard"]["matches"].append(
+        {"kind": "balance", "value": "$2,500.00"})), "NO-GO", "pasteboard holds balance"),
+    "ATS exception (D18)": (security(lambda r: r["ats"]["hyrule"].update(exceptions={"NSAllowsLocalNetworking": True})),
+                            "NO-GO", "Hyrule weakens App Transport Security"),
+    "ATS exception, accepted risk (D18)": (plant_accepted_ats, "GO", None),
     "no gate-run.json": (lambda d: (d / "gate-run.json").unlink(), "NO-GO", "No gate-run.json"),
     "release tree changed after the run": (plant_uncommitted, "NO-GO", "≠ release tree"),
     "tested tree not committed": (plant_uncommitted_tested, "NO-GO", "isn't committed"),
@@ -87,6 +120,7 @@ def main(green, scratch):
         digest, files = fingerprint.fingerprint()
         (d / "gate-run.json").write_text(json.dumps({"fingerprint": digest, "files": files, "inputs": fingerprint.INPUTS,
                                                      "builds": {"hyrule": "Release", "lorule": "Release"}}))
+        clean_security(d, digest)
         ledger = [l for l in (ROOT / "BUGS.md").read_text().splitlines() if not (l.startswith("| B-") and "🔴" in l)]
         (d / "BUGS.md").write_text("\n".join(ledger) + "\n")
         try:
