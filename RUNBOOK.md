@@ -143,14 +143,14 @@ The capture makes the run several minutes longer.
 Not runnable until the device farm (section 8) is set up. On a simulator the Temple of Time tests **skip**, and the runner **refuses** simulator evidence. `scripts/temple-profile.py` still targets the simulator and refuses to run until it's ported.
 
 ### Impa (security)
-Needs its own capture (about 1 minute): `ImpaCapture` signs each app in and presses Home so iOS saves the app-switcher snapshot, then a script reads the snapshots, the device log and the installed bundles.
+Needs its own capture (about 1 minute): `ImpaCapture` signs each app in and presses Home so iOS saves the app-switcher snapshot, then a script reads the snapshots, the device log, the installed bundles, each app's data container, the keyboard cache, the pasteboard and App Transport Security. `--ai` adds the read-only AI layer (about $1.40 a run); drop it for the deterministic checks only.
 
 ```bash
 SINCE=$(date "+%Y-%m-%d %H:%M:%S")
 cd apps/lorule && TEST_RUNNER_MIRROR_SECURITY=1 xcodebuild test -project Lorule.xcodeproj -scheme MirrorOfTwilight -configuration Release \
   -destination "id=$SIM" -only-testing:MirrorOfTwilight/ImpaCapture
 cd ../.. && scripts/impa-capture.py evidence/<JIRA-KEY> --since "$SINCE"
-python3 -m sages.run --sage impa --brain "python3 sages/brains/impa.py" \
+python3 -m sages.run --sage impa --brain "python3 sages/brains/impa.py --ai" \
   --evidence evidence/<JIRA-KEY> --out evidence/<JIRA-KEY>/impa-run
 ```
 

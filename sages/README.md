@@ -6,7 +6,7 @@ Advisory agents that look for problems scripted tests don't (accessibility, loca
 |---|---|---|
 | Saria (Forest) | Accessibility | LRL-11: **built** (baseline + read-only AI layer); see [`evidence/LRL-11`](../evidence/LRL-11) |
 | Nabooru (Spirit) | Localization | LRL-12: **slice 1 built as a deterministic gate** (the region's decimal separator in German, Spanish (Spain and Mexico) and Japanese, D12/D13; see [`evidence/LRL-12`](../evidence/LRL-12)). The Sage itself (AI review of localized screenshots) is not built yet |
-| Impa (Shadow) | Security | LRL-13 |
+| Impa (Shadow) | Security | LRL-13: **built** (baseline: app-switcher snapshot, device log, bundle, data at rest, keyboard cache, pasteboard, ATS; plus a read-only AI layer); see [`evidence/LRL-13`](../evidence/LRL-13) and [`slice2`](../evidence/LRL-13/slice2) |
 | Rauru (Light) | Performance | LRL-26: **built** (deterministic baseline) on Temple of Time evidence. **Physical devices only** (D9, LRL-30): the runner refuses simulator evidence, including the original [`evidence/LRL-26`](../evidence/LRL-26) |
 | Ruto (Water) | Network resilience | LRL-33 (epic): needs a fault-injecting mock backend first; neither app uses the network yet |
 | `dry-run` | Framework test only | LRL-10 |
@@ -52,7 +52,7 @@ Saria (accessibility) on an evidence run captured with `TEST_RUNNER_MIRROR_A11Y=
 python3 -m sages.run --sage saria --brain "python3 sages/brains/saria.py --ai" \
   --evidence evidence/LRL-11 --out evidence/LRL-11/saria
 ```
-Drop `--ai` for the deterministic baseline only.
+Drop `--ai` for the deterministic baseline only. Impa takes `--ai` the same way (RUNBOOK section 4).
 
 Rauru (performance) on Temple of Time evidence from a **physical device** (D9; see the main README for producing it). Simulator evidence, such as `evidence/LRL-26`, is refused with exit code 2:
 ```bash

@@ -1,0 +1,17 @@
+{
+  "sage": "impa",
+  "domain": "security",
+  "brain": "python3 sages/brains/impa.py --ai",
+  "evidence_source": "evidence/LRL-13/slice2/planted",
+  "started": "2026-12-21T00:13:11+00:00",
+  "brain_exit": 0,
+  "brain_stderr_tail": "ai layer: 5 finding(s); cost $1.4227964000000002\n",
+  "breaches": [],
+  "tampered": [],
+  "verdict": "VALID",
+  "counts": {
+    "submitted": 10,
+    "accepted": 10,
+    "rejected": 0
+  }
+}

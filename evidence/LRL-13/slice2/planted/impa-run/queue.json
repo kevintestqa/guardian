@@ -1,0 +1,182 @@
+[
+  {
+    "domain": "security",
+    "checkpoint": "global",
+    "oracle_rule": "SEC-LOGS-SENSITIVE",
+    "title": "[ai] Lorule's log reveals the password 'triforce' one character at a time",
+    "severity": "high",
+    "apps": [
+      "hyrule",
+      "lorule"
+    ],
+    "sages": [
+      "impa"
+    ],
+    "parity": false,
+    "reports": 5,
+    "evidence": [
+      {
+        "type": "log",
+        "path": "security/logs/lorule-distinct.txt",
+        "note": "Lines 61-68, e.g. \"Validated first responder: <UITextField: 0x\u2026; frame = (0 0; 334 22); text = 't...e' (length = 8); ... placeholder = Password; ...>\". Rebuilt value: \"triforce\""
+      },
+      {
+        "type": "log",
+        "path": "security/logs/hyrule-distinct.txt",
+        "note": "Line 34: \"79 [com.apple.Accessibility:AXCommon] Validated first responder: <private>\". Hyrule redacts the value."
+      },
+      {
+        "type": "log",
+        "path": "security/logs/lorule-distinct.txt",
+        "note": "Lines 69-81, e.g. \"Validated first responder: <UITextField: 0x\u2026; frame = (0 0; 334 22); text = 'w...d' (length = 14); ... placeholder = Password; ...>\". Rebuilt value: \"wrong-password\""
+      },
+      {
+        "type": "log",
+        "path": "security/logs/lorule-distinct.txt",
+        "note": "Lines 48-60, e.g. \"Validated first responder: <UITextField: 0x\u2026; frame = (0 0; 334 22); text = 'L...@' (length = 5); ... placeholder = Email; ...>\". Rebuilt value: \"Link@Hyrule.test\""
+      },
+      {
+        "type": "log",
+        "path": "security/logs/lorule-distinct.txt",
+        "note": "Line 11: \"1 (Foundation) cash cents 250000\". Decoded: 250000 cents = $2,500.00"
+      },
+      {
+        "type": "log",
+        "path": "security/logs/hyrule-distinct.txt",
+        "note": "Line 724: \"1 [com.facebook.react.log:javascript] 'session', 'bGlua0BoeXJ1bGUudGVzdA=='\". Base64-decoded: \"link@hyrule.test\""
+      }
+    ],
+    "repro": [
+      "Launch Lorule and capture the device log (log stream for the app's process).",
+      "Tap the Password field and type 'triforce'.",
+      "Filter the log for 'Validated first responder' with 'placeholder = Password'.",
+      "Sort the lines by '(length = N)' and read the last character of each: t, r, i, f, o, r, c, e."
+    ],
+    "status": "awaiting human review"
+  },
+  {
+    "domain": "security",
+    "checkpoint": "global",
+    "oracle_rule": "SEC-DATA-AT-REST",
+    "title": "Hyrule stores email in clear text",
+    "severity": "medium",
+    "apps": [
+      "hyrule",
+      "lorule"
+    ],
+    "sages": [
+      "impa"
+    ],
+    "parity": false,
+    "reports": 2,
+    "evidence": [
+      {
+        "type": "bundle",
+        "path": "security/security-report.json",
+        "note": "data_at_rest.hyrule.matches"
+      },
+      {
+        "type": "bundle",
+        "path": "security/security-report.json",
+        "note": "data_at_rest.lorule.matches"
+      }
+    ],
+    "repro": [
+      "Install both apps on the reference simulator (RUNBOOK step 2)",
+      "TEST_RUNNER_MIRROR_SECURITY=1 xcodebuild test -scheme MirrorOfTwilight -only-testing:MirrorOfTwilight/ImpaCapture",
+      "scripts/impa-capture.py <evidence-dir> --since <time before the test>"
+    ],
+    "status": "awaiting human review"
+  },
+  {
+    "domain": "security",
+    "checkpoint": "global",
+    "oracle_rule": "SEC-PASTEBOARD",
+    "title": "The pasteboard holds balance after the journey",
+    "severity": "medium",
+    "apps": [
+      "hyrule",
+      "lorule"
+    ],
+    "sages": [
+      "impa"
+    ],
+    "parity": false,
+    "reports": 1,
+    "evidence": [
+      {
+        "type": "bundle",
+        "path": "security/security-report.json",
+        "note": "pasteboard.matches"
+      }
+    ],
+    "repro": [
+      "Install both apps on the reference simulator (RUNBOOK step 2)",
+      "TEST_RUNNER_MIRROR_SECURITY=1 xcodebuild test -scheme MirrorOfTwilight -only-testing:MirrorOfTwilight/ImpaCapture",
+      "scripts/impa-capture.py <evidence-dir> --since <time before the test>"
+    ],
+    "status": "awaiting human review"
+  },
+  {
+    "domain": "security",
+    "checkpoint": "global",
+    "oracle_rule": "SEC-ATS",
+    "title": "Hyrule weakens App Transport Security: NSAllowsLocalNetworking",
+    "severity": "low",
+    "apps": [
+      "hyrule"
+    ],
+    "sages": [
+      "impa"
+    ],
+    "parity": true,
+    "reports": 1,
+    "evidence": [
+      {
+        "type": "bundle",
+        "path": "security/security-report.json",
+        "note": "ats.hyrule"
+      }
+    ],
+    "repro": [
+      "Install both apps on the reference simulator (RUNBOOK step 2)",
+      "TEST_RUNNER_MIRROR_SECURITY=1 xcodebuild test -scheme MirrorOfTwilight -only-testing:MirrorOfTwilight/ImpaCapture",
+      "scripts/impa-capture.py <evidence-dir> --since <time before the test>"
+    ],
+    "status": "awaiting human review"
+  },
+  {
+    "domain": "security",
+    "checkpoint": "global",
+    "oracle_rule": "SEC-SECRETS-IN-PACKAGE",
+    "title": "[accepted AR-01] Demo credentials in the app bundle",
+    "severity": "info",
+    "apps": [
+      "hyrule",
+      "lorule"
+    ],
+    "sages": [
+      "impa"
+    ],
+    "parity": false,
+    "reports": 1,
+    "evidence": [
+      {
+        "type": "bundle",
+        "path": "security/security-report.json",
+        "note": "bundle.hyrule.matches"
+      },
+      {
+        "type": "bundle",
+        "path": "security/security-report.json",
+        "note": "bundle.lorule.matches"
+      }
+    ],
+    "repro": [
+      "Install both apps on the reference simulator (RUNBOOK step 2)",
+      "TEST_RUNNER_MIRROR_SECURITY=1 xcodebuild test -scheme MirrorOfTwilight -only-testing:MirrorOfTwilight/ImpaCapture",
+      "scripts/impa-capture.py <evidence-dir> --since <time before the test>"
+    ],
+    "status": "awaiting human review"
+  }
+]
