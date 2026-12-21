@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Decided | 2026-12-21 00:33 UTC, by `scripts/release-decision.py` (generated; don't edit) |
-| Commit | `e0b514e` |
+| Commit | `dd4ec0c` |
 | Hyrule (RN) / Lorule (SwiftUI) | 1.0.0 / 1.0.0 |
 | Device | iPhone 17 Pro / iOS 26.5 |
 | Evidence | `evidence/release-2026-12-20-d17` |
@@ -37,7 +37,7 @@ Open medium/low bugs and bugs still being verified (D15 blocks only open critica
 | B-10 | medium | 🔍 unverified | Hyrule may expose every text element twice to VoiceOver |
 | B-11 | medium | 🔍 unverified | Review and asset rows may be read in the wrong order |
 
-The Sages (Saria, Rauru) and the accessibility capture are advisory by design (D7) and are not read here.
+The Sages (Saria, Rauru, Impa) and the accessibility capture are advisory by design (D7) and are not read here.
 
 ## Why it's blocked
 

@@ -87,7 +87,7 @@ The suite lives in `mirror/` so it belongs to neither app. System prompts such a
 
 A release ships only if **every** blocking check passes. Fail-closed: a check that can't run counts as failed.
 
-**The decision is a generated document.** `scripts/release-decision.py` reads a gate run's evidence and writes `RELEASE-DECISION.md`: 🟢 GO or 🔴 NO-GO, each blocking check with its decision number and evidence link, open bugs that don't block, and a line for the owner's sign-off. It refuses evidence from any tree but the one being released (a fingerprint of the apps, contract and Mirror, recorded at export), and it has no override flag. Every rule is proven by a mutation check (15 of 15). [Latest decision](docs/RELEASE-DECISION.md) (GO, 2026-12-20).
+**The decision is a generated document.** `scripts/release-decision.py` reads a gate run's evidence and writes `RELEASE-DECISION.md`: 🟢 GO or 🔴 NO-GO, each blocking check with its decision number and evidence link, open bugs that don't block, and a line for the owner's sign-off. It refuses evidence from any tree but the one being released (a fingerprint of the apps, contract and Mirror, recorded at export), and it has no override flag. Every rule is proven by a mutation check (15 of 15). Decisions: [GO, signed](docs/RELEASE-DECISION.md) (2026-12-20); then [**NO-GO**](docs/RELEASE-DECISION-NO-GO.md) on the first D17 run the same day: 9 of 10 checks passed, blocked by B-21 under D15. `--lang es` writes the same decision in Spanish ([example](docs/RELEASE-DECISION-NO-GO.es.md)); the mutation check runs every case in both languages and a missing translation stops the script.
 
 | Check | Blocks a release? | Since |
 |---|---|---|

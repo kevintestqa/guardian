@@ -7,7 +7,7 @@ Traducido a partir de las mismas comprobaciones que el documento en inglés, que
 | | |
 |---|---|
 | Decidido | 2026-12-21 00:33 UTC, por `scripts/release-decision.py` (generado; no editar) |
-| Commit | `e0b514e` |
+| Commit | `dd4ec0c` |
 | Hyrule (RN) / Lorule (SwiftUI) | 1.0.0 / 1.0.0 |
 | Dispositivo | iPhone 17 Pro / iOS 26.5 |
 | Evidencia | `evidence/release-2026-12-20-d17` |
@@ -39,7 +39,7 @@ Bugs abiertos de severidad media o baja y bugs aún en verificación (D15 solo b
 | B-10 | media | 🔍 unverified | Hyrule may expose every text element twice to VoiceOver |
 | B-11 | media | 🔍 unverified | Review and asset rows may be read in the wrong order |
 
-Los Sabios (Saria, Rauru) y la captura de accesibilidad son informativos por diseño (D7) y no se leen aquí.
+Los Sabios (Saria, Rauru, Impa) y la captura de accesibilidad son informativos por diseño (D7) y no se leen aquí.
 
 ## Por qué está bloqueada
 
