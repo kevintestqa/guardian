@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Decide GO or NO-GO for a release from a gate run's evidence, and write RELEASE-DECISION.md (Epic 4).
 
-Usage: scripts/release-decision.py <evidence-dir> [--out PATH]
+Usage: scripts/release-decision.py <evidence-dir> [--out PATH] [--bugs PATH]
 
 <evidence-dir> is what scripts/mirror-export.sh wrote right after a full gate run (mirror-report*.json and
 gate-run.json). Exit 0 = GO, 1 = NO-GO. The document goes to <evidence-dir>/RELEASE-DECISION.md.
+--bugs reads another bug ledger instead of BUGS.md; only the mutation check uses it.
 
 Fail-closed: a check that is missing, can't be read, or ran on a different tree counts as failed. Every
 blocking check names the decision that made it blocking. There is no override flag; to change a verdict,
@@ -59,6 +60,18 @@ def check_tree(evidence):
     return True, f"Fingerprint `{now[:12]}` ({files} files) matches the gate run, and the tree is committed"
 
 
+def check_builds(evidence):
+    """Both apps must have been tested as Release builds, as they ship (D17, H-16)."""
+    run_file = evidence / "gate-run.json"
+    builds = json.loads(run_file.read_text()).get("builds") if run_file.exists() else None
+    if not builds:
+        return False, "gate-run.json doesn't say which builds were tested (exported before D17), so it can't show they were Release builds"
+    wrong = {app: kind for app, kind in sorted(builds.items()) if kind != "Release"}
+    if wrong or set(builds) != {"hyrule", "lorule"}:
+        return False, f"Tested builds {builds}: both apps must be tested as Release builds"
+    return True, "Hyrule and Lorule were both tested as Release builds"
+
+
 def check_mirror(evidence, filename, variant, kind):
     path = evidence / filename
     if not path.exists():
@@ -89,10 +102,10 @@ def check_script(*cmd):
     return result.returncode == 0, last
 
 
-def app_bugs():
-    """Rows of the app-bug table in BUGS.md: (id, title, severity, status)."""
+def app_bugs(ledger):
+    """Rows of the app-bug table in the ledger (BUGS.md): (id, title, severity, status)."""
     rows = []
-    for line in (ROOT / "BUGS.md").read_text().splitlines():
+    for line in ledger.read_text().splitlines():
         if line.startswith("| B-"):
             cells = [c.strip() for c in line.strip().strip("|").split("|")]
             severity = (cells[3].lower().split() or ["unknown"])[0]  # "high (confirmed)" is high
@@ -124,6 +137,8 @@ def main(argv):
     blocking = []  # (ok, decision, check, detail, link)
     ok, detail = check_tree(evidence)
     blocking.append((ok, "Epic 4", "Evidence is from the tree being released", detail, rel(evidence / "gate-run.json")))
+    ok, detail = check_builds(evidence)
+    blocking.append((ok, "D17", "Both apps tested as Release builds", detail, rel(evidence / "gate-run.json")))
     devices = set()
     for filename, variant, decision, label, kind in MIRROR_RUNS:
         ok, detail, report = check_mirror(evidence, filename, variant, kind)
@@ -134,7 +149,7 @@ def main(argv):
     blocking.append((ok, "D14", "String drift between the apps", detail, None))
     ok, detail = check_script("scripts/boundaries-check.py")
     blocking.append((ok, "D11, D13", "Boundary and locale tables match the spec", detail, None))
-    bugs = app_bugs()
+    bugs = app_bugs(Path(argv[argv.index("--bugs") + 1]) if "--bugs" in argv else ROOT / "BUGS.md")
     severe = [b for b in bugs if "🔴" in b[3] and b[2] in BLOCKING_SEVERITIES]
     blocking.append((not severe, "D15", "No open critical or high bug",
                      "; ".join(f"{b[0]} ({b[2]}): {short(b[1], 60)}" for b in severe) or

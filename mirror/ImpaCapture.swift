@@ -12,10 +12,13 @@ final class ImpaCapture: XCTestCase {
         try XCTSkipUnless(ProcessInfo.processInfo.environment["MIRROR_SECURITY"] == "1",
                           "Set MIRROR_SECURITY=1 to capture Impa's evidence")
         let c = try MirrorContract.load()
-        for (name, bundleID) in [("Hyrule", "com.lorule.hyrule"), ("Lorule", "com.lorule.native")] {
+        // Lorule gets the email in a different case (sign-in ignores case), so if the keyboard learns it,
+        // scripts/impa-capture.py can tell which app it was typed in. Keep in step with TYPED_EMAIL there.
+        for (name, bundleID, email) in [("Hyrule", "com.lorule.hyrule", c.user.email),
+                                        ("Lorule", "com.lorule.native", "Link@Hyrule.test")] {
             let d = AppDriver(name: name, bundleID: bundleID, contract: c)
             d.launch()
-            d.type(c.id("loginEmailInput"), c.user.email)
+            d.type(c.id("loginEmailInput"), email)
             d.type(c.id("loginPasswordInput"), "wrong-password")
             d.tap(c.id("loginSubmitButton"), expecting: c.id("loginErrorText"))
             d.type(c.id("loginPasswordInput"), c.user.password)

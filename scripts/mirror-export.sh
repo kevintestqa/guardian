@@ -42,10 +42,16 @@ commit="$(git -C "$root" rev-parse --short HEAD)$(git -C "$root" diff --quiet ||
 # What was tested (release-decision.py refuses evidence whose fingerprint differs from the release tree).
 # Export right after the gate run, before editing anything.
 fingerprint="$(python3 "$root/scripts/fingerprint.py" --json)"
-python3 - "$out/gate-run.json" "$fingerprint" "$commit" <<'PY'
+# Which build of each app was tested (D17): an Xcode Debug build ships a <name>.debug.dylib next to the binary.
+build() {
+  local app; app="$(xcrun simctl get_app_container booted "$1" app 2>/dev/null)" || { echo "not installed"; return; }
+  if compgen -G "$app/*.debug.dylib" > /dev/null; then echo Debug; else echo Release; fi
+}
+python3 - "$out/gate-run.json" "$fingerprint" "$commit" "$(build com.lorule.hyrule)" "$(build com.lorule.native)" <<'PY'
 import json, sys, datetime
 fp = json.loads(sys.argv[2])
 json.dump({"fingerprint": fp["fingerprint"], "files": fp["files"], "inputs": fp["inputs"], "commitAtExport": sys.argv[3],
+           "builds": {"hyrule": sys.argv[4], "lorule": sys.argv[5]},
            "exportedAt": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")},
           open(sys.argv[1], "w"), indent=2)
 PY

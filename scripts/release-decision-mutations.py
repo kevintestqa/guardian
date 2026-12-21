@@ -6,7 +6,8 @@ Usage: scripts/release-decision-mutations.py <green-evidence-dir> <scratch-dir> 
 
 Builds synthetic evidence from a green gate run's reports plus a gate-run.json stamped with the current
 fingerprint. These are fixtures for testing the decision script only, never evidence of a release. Needs the
-tested paths (apps, contract, mirror) and BUGS.md committed; plants that edit them are reverted with git.
+tested paths (apps, contract, mirror) committed; plants that edit them are reverted with git. Each case reads a
+copy of BUGS.md with the real open bugs removed, so the control case is GO whatever the ledger says today.
 """
 import json
 import shutil
@@ -23,13 +24,13 @@ def edit_json(path, fn):
     data = json.loads(path.read_text()); fn(data); path.write_text(json.dumps(data))
 
 
-def plant_bug(_):
-    p = ROOT / "BUGS.md"
+def plant_bug(d):
+    p = d / "BUGS.md"
     p.write_text(p.read_text().replace("| B-19 |", "| B-99 | Planted | Both | high | test | — | 🔴 open | — | — |\n| B-19 |", 1))
 
 
-def plant_annotated_bug(_):
-    p = ROOT / "BUGS.md"
+def plant_annotated_bug(d):
+    p = d / "BUGS.md"
     p.write_text(p.read_text().replace("| B-19 |", "| B-99 | Planted | Both | high (confirmed by owner) | test | — | 🔴 open | — | — |\n| B-19 |", 1))
 
 
@@ -57,6 +58,10 @@ CASES = {  # name: (plant, expected verdict, text the failing row must contain)
                     lambda r: r.update(device="iPhone 16 Pro / iOS 18.5")), "NO-GO", "Reports come from"),
     "tested a different tree": (lambda d: edit_json(d / "gate-run.json", lambda g: g.update(fingerprint="0" * 64)),
                                 "NO-GO", "≠ release tree"),
+    "Debug Lorule tested (D17)": (lambda d: edit_json(d / "gate-run.json",
+                                  lambda g: g["builds"].update(lorule="Debug")), "NO-GO", "must be tested as Release"),
+    "builds not recorded (D17)": (lambda d: edit_json(d / "gate-run.json", lambda g: g.pop("builds")),
+                                  "NO-GO", "doesn't say which builds"),
     "no gate-run.json": (lambda d: (d / "gate-run.json").unlink(), "NO-GO", "No gate-run.json"),
     "release tree changed after the run": (plant_uncommitted, "NO-GO", "≠ release tree"),
     "tested tree not committed": (plant_uncommitted_tested, "NO-GO", "isn't committed"),
@@ -66,22 +71,26 @@ CASES = {  # name: (plant, expected verdict, text the failing row must contain)
 
 
 def main(green, scratch):
-    if subprocess.run(["git", "-C", str(ROOT), "status", "--porcelain", "--", *fingerprint.INPUTS, "BUGS.md"],
+    if subprocess.run(["git", "-C", str(ROOT), "status", "--porcelain", "--", *fingerprint.INPUTS],
                       capture_output=True, text=True).stdout.strip():
-        sys.exit("Commit apps/, contract/, mirror/ and BUGS.md first: plants are reverted with git checkout")
+        sys.exit("Commit apps/, contract/ and mirror/ first: plants are reverted with git checkout")
     ok = True
     for name, (plant, want, reason) in CASES.items():
         d = Path(scratch) / name.replace(" ", "_").replace("(", "").replace(")", "")
         shutil.rmtree(d, ignore_errors=True)
         shutil.copytree(green, d, ignore=shutil.ignore_patterns("screenshots", "*.md"))
         digest, files = fingerprint.fingerprint()
-        (d / "gate-run.json").write_text(json.dumps({"fingerprint": digest, "files": files, "inputs": fingerprint.INPUTS}))
+        (d / "gate-run.json").write_text(json.dumps({"fingerprint": digest, "files": files, "inputs": fingerprint.INPUTS,
+                                                     "builds": {"hyrule": "Release", "lorule": "Release"}}))
+        ledger = [l for l in (ROOT / "BUGS.md").read_text().splitlines() if not (l.startswith("| B-") and "🔴" in l)]
+        (d / "BUGS.md").write_text("\n".join(ledger) + "\n")
         try:
             if plant:
                 plant(d)
-            result = subprocess.run([str(ROOT / "scripts/release-decision.py"), str(d)], capture_output=True, text=True)
+            result = subprocess.run([str(ROOT / "scripts/release-decision.py"), str(d), "--bugs", str(d / "BUGS.md")],
+                                    capture_output=True, text=True)
         finally:
-            subprocess.run(["git", "-C", str(ROOT), "checkout", "--", "BUGS.md", "contract/SPEC.md"], check=True)
+            subprocess.run(["git", "-C", str(ROOT), "checkout", "--", "contract/SPEC.md"], check=True)
         got = "GO" if result.returncode == 0 else "NO-GO"
         doc = (d / "RELEASE-DECISION.md").read_text()
         failing = [line for line in doc.splitlines() if line.startswith("| ❌")]

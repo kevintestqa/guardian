@@ -8,14 +8,18 @@ with --since set to just before the test started. Writes <evidence-dir>/security
   security-report.json   what each check found, per app
   snapshots/<app>.png    the app-switcher snapshot iOS saved, decoded from .ktx
   logs/<app>.txt         device-log lines that contain a sensitive value (all lines are scanned)
+  logs/<app>-distinct.txt  each distinct message from the app's process (XCTest agent excluded), with its count,
+                         for Impa's AI layer: timestamps, thread IDs and memory addresses removed, digits kept
   accepted-risks.json    a copy of contract/accepted-risks.json, so Impa reads it from the bundle (D7)
 
 Deterministic: it only reports where known sensitive values (from the contract) appear. Judging them is Impa's job.
 """
 import argparse
 import json
+import plistlib
 import re
 import shutil
+from collections import Counter
 import subprocess
 from pathlib import Path
 
@@ -26,6 +30,11 @@ APPS = {"hyrule": ("com.lorule.hyrule", "Hyrule"), "lorule": ("com.lorule.native
 HARNESS_SUBSYSTEM = "[com.apple.dt.xctest"
 REFERENCE_SIM = "CE1C4A4C-DD81-4B32-A93F-DD01550E1E85"  # iPhone 17 Pro, iOS 26.5 (RUNBOOK)
 # High-confidence secret shapes only; noisy generic patterns are left to Impa's judgment layer.
+# ImpaCapture types the email in a different case in each app (sign-in ignores case, SPEC.md), so a typed email
+# found in the device-wide keyboard cache can be traced to the app it was typed in.
+TYPED_EMAIL = {"hyrule": "link@hyrule.test", "lorule": "Link@Hyrule.test"}
+# "2026-12-20 17:50:09.058 Df Hyrule[17452:530365] " in `log show --style compact`
+LOG_PREFIX = re.compile(r"^\S+ \S+ +\w+ +\w+\[[0-9a-f:]+\] ")
 SECRET_PATTERNS = {"aws-access-key": rb"AKIA[0-9A-Z]{16}", "private-key": rb"-----BEGIN [A-Z ]*PRIVATE KEY-----"}
 
 
@@ -39,7 +48,7 @@ def sensitive_values():
     return {
         "password": [fixtures["user"]["password"]],
         "typed-wrong-password": ["wrong-password"],
-        "email": [fixtures["user"]["email"]],
+        "email": sorted({fixtures["user"]["email"], *TYPED_EMAIL.values()}),
         "balance": [total, total.lstrip("$"), total.lstrip("$").replace(",", ""), cash, cash.lstrip("$")]
                    + [v for k, v in fresh.items() if k.startswith("asset_value_")],  # each holding's value
     }
@@ -72,11 +81,74 @@ def logs(sim, since, out):
         hits = {kind: [line for line in mine if any(v in line for v in values)]
                 for kind, values in sensitive_values().items()}
         hits = {k: v for k, v in hits.items() if v}
+        distinct = Counter(re.sub(r"0x[0-9a-f]+", "0x…", LOG_PREFIX.sub("", line)) for line in mine)
+        (out / "logs" / f"{app}-distinct.txt").write_text(
+            "".join(f"{n:>5} {message}\n" for message, n in sorted(distinct.items(), key=lambda kv: kv[0])))
         (out / "logs" / f"{app}.txt").write_text("".join(f"[{k}] {line}\n" for k, lines in hits.items() for line in lines))
         result[app] = {"lines_scanned": len(mine), "harness_lines_excluded": len(everything) - len(mine),
                        "leaks": {k: len(v) for k, v in hits.items()},
-                       "path": f"logs/{app}.txt"}
+                       "path": f"logs/{app}.txt",
+                       "distinct_path": f"logs/{app}-distinct.txt", "distinct_messages": len(distinct)}
     return result
+
+
+def find(blob, values):
+    """The values that occur in blob, as UTF-8 or UTF-16 (how Foundation stores some strings)."""
+    return sorted({v for v in values for enc in ("utf-8", "utf-16-le") if v.encode(enc) in blob})
+
+
+def data_at_rest(sim, bundle_id):
+    """Every file the app wrote to its data container, except the app-switcher snapshot (its own check)."""
+    data = Path(sh("xcrun", "simctl", "get_app_container", sim, bundle_id, "data"))
+    files = [p for p in sorted(data.rglob("*")) if p.is_file() and "SplashBoard" not in p.parts]
+    found = []
+    for path in files:
+        blob = path.read_bytes()
+        for kind, values in sensitive_values().items():
+            for v in find(blob, values):
+                found.append({"file": str(path.relative_to(data)), "kind": kind, "value": v})
+    return {"files_scanned": len(files), "files": [str(p.relative_to(data)) for p in files], "matches": found}
+
+
+def keyboard_cache(sim):
+    """The device-wide store of words the keyboard learned. Typed credentials must never end up in it."""
+    root = Path.home() / f"Library/Developer/CoreSimulator/Devices/{sim}/data/Library/Keyboard"
+    files = [p for p in sorted(root.rglob("*")) if p.is_file()] if root.exists() else []
+    typed = {"email": list(TYPED_EMAIL.values()), "password": sensitive_values()["password"],
+             "typed-wrong-password": sensitive_values()["typed-wrong-password"]}
+    found = []
+    for path in files:
+        blob = path.read_bytes()
+        lowered = blob.lower()
+        for kind, values in typed.items():
+            exact = find(blob, values)
+            for v in exact:
+                app = next((a for a, e in TYPED_EMAIL.items() if e == v), None) if kind == "email" else None
+                found.append({"file": str(path.relative_to(root)), "kind": kind, "value": v, "app": app})
+            # The keyboard may store words lowercased, losing which app they came from.
+            for v in find(lowered, sorted({x.lower() for x in values})):
+                if not any(m["value"].lower() == v for m in found if m["file"] == str(path.relative_to(root))):
+                    found.append({"file": str(path.relative_to(root)), "kind": kind, "value": v, "app": None})
+    return {"files_scanned": len(files), "matches": found}
+
+
+def pasteboard(sim):
+    """What's on the simulator pasteboard after the journey. Only matches are kept, never the contents: the
+    simulator can sync its pasteboard with the Mac's, which may hold anything."""
+    text = subprocess.run(["xcrun", "simctl", "pbpaste", sim], capture_output=True, text=True).stdout
+    return {"chars": len(text),
+            "matches": [{"kind": kind, "value": v} for kind, values in sensitive_values().items()
+                        for v in values if v in text]}
+
+
+def transport_security(sim, bundle_id):
+    """App Transport Security exceptions declared in the installed Info.plist."""
+    app_dir = Path(sh("xcrun", "simctl", "get_app_container", sim, bundle_id, "app"))
+    ats = plistlib.loads((app_dir / "Info.plist").read_bytes()).get("NSAppTransportSecurity", {})
+    risky = {k: v for k, v in ats.items() if v is True and k.startswith("NSAllows")}
+    domains = {d: {k: v for k, v in rules.items() if v is True and "Insecure" in k}
+               for d, rules in ats.get("NSExceptionDomains", {}).items()}
+    return {"declared": ats, "exceptions": risky, "insecure_domains": {d: r for d, r in domains.items() if r}}
 
 
 def bundle_scan(sim, bundle_id):
@@ -109,10 +181,15 @@ def main():
     (out / "logs").mkdir()
     shutil.copy(ROOT / "contract/accepted-risks.json", out / "accepted-risks.json")
     report = {"device_sim": a.sim, "since": a.since, "sensitive_kinds": sorted(sensitive_values()),
-              "snapshot": {}, "bundle": {}}
+              "sensitive_values": sensitive_values(),
+              "snapshot": {}, "bundle": {}, "data_at_rest": {}, "ats": {}}
     for app, (bundle_id, _) in APPS.items():
         report["snapshot"][app] = snapshot(a.sim, bundle_id, app, out)
         report["bundle"][app] = bundle_scan(a.sim, bundle_id)
+        report["data_at_rest"][app] = data_at_rest(a.sim, bundle_id)
+        report["ats"][app] = transport_security(a.sim, bundle_id)
+    report["keyboard_cache"] = keyboard_cache(a.sim)
+    report["pasteboard"] = pasteboard(a.sim)
     report["logs"] = logs(a.sim, a.since, out)
     (out / "security-report.json").write_text(json.dumps(report, indent=2))
     for app in APPS:
@@ -120,7 +197,12 @@ def main():
         print(f"{app}: snapshot shows {s['shows'] or 'nothing sensitive'} · bundle matches "
               f"{sorted({m['kind'] for m in b['matches']}) or 'none'} in {b['files_scanned']} files · "
               f"log leaks {l['leaks'] or 'none'} in {l['lines_scanned']} lines "
-              f"({l['harness_lines_excluded']} XCTest-agent lines excluded)")
+              f"({l['harness_lines_excluded']} XCTest-agent lines excluded) · data at rest "
+              f"{sorted({m['kind'] for m in report['data_at_rest'][app]['matches']}) or 'clean'} · ATS exceptions "
+              f"{sorted(report['ats'][app]['exceptions']) or 'none'}")
+    k, pb = report["keyboard_cache"], report["pasteboard"]
+    print(f"keyboard cache: {[(m['kind'], m['app']) for m in k['matches']] or 'clean'} in {k['files_scanned']} files · "
+          f"pasteboard: {sorted({m['kind'] for m in pb['matches']}) or 'nothing sensitive'}")
 
 
 if __name__ == "__main__":

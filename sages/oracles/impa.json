@@ -19,6 +19,26 @@
       "source": "OWASP MASVS-PLATFORM-3; MASWE-0038 (sensitive data in auto-generated screenshots)"
     },
     {
+      "id": "SEC-DATA-AT-REST",
+      "title": "Credentials, account identifiers and balances are not written to the app's files in clear text",
+      "source": "OWASP MASVS-STORAGE-1; MASWE-0001 (sensitive data stored unencrypted in private storage)"
+    },
+    {
+      "id": "SEC-KEYBOARD-CACHE",
+      "title": "What the user types into credential fields is never learned by the keyboard",
+      "source": "OWASP MASVS-STORAGE-2; MASTG-KNOW-0055 (keyboard cache), MASTG-TEST-0313 (no MASWE entry yet)"
+    },
+    {
+      "id": "SEC-PASTEBOARD",
+      "title": "The app never puts credentials, account identifiers or balances on the pasteboard",
+      "source": "OWASP MASVS-PLATFORM-1, MASVS-STORAGE-2; MASWE-0030 (improper use of the clipboard)"
+    },
+    {
+      "id": "SEC-ATS",
+      "title": "App Transport Security is not weakened: no exceptions that allow cleartext connections",
+      "source": "OWASP MASVS-NETWORK-1; MASWE-0026 (network traffic not encrypted); MASTG-TEST-0322"
+    },
+    {
       "id": "SEC-PARITY",
       "title": "The native rewrite protects data at least as well as the app it replaces",
       "source": "Guardian D6 (mirror oracle) applied to security: a security difference between Hyrule and Lorule is a parity difference"

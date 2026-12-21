@@ -87,7 +87,7 @@ The suite lives in `mirror/` so it belongs to neither app. System prompts such a
 
 A release ships only if **every** blocking check passes. Fail-closed: a check that can't run counts as failed.
 
-**The decision is a generated document.** `scripts/release-decision.py` reads a gate run's evidence and writes `RELEASE-DECISION.md`: 🟢 GO or 🔴 NO-GO, each blocking check with its decision number and evidence link, open bugs that don't block, and a line for the owner's sign-off. It refuses evidence from any tree but the one being released (a fingerprint of the apps, contract and Mirror, recorded at export), and it has no override flag. Every rule is proven by a mutation check (13 of 13). [Latest decision](docs/RELEASE-DECISION.md) (GO, 2026-12-20).
+**The decision is a generated document.** `scripts/release-decision.py` reads a gate run's evidence and writes `RELEASE-DECISION.md`: 🟢 GO or 🔴 NO-GO, each blocking check with its decision number and evidence link, open bugs that don't block, and a line for the owner's sign-off. It refuses evidence from any tree but the one being released (a fingerprint of the apps, contract and Mirror, recorded at export), and it has no override flag. Every rule is proven by a mutation check (15 of 15). [Latest decision](docs/RELEASE-DECISION.md) (GO, 2026-12-20).
 
 | Check | Blocks a release? | Since |
 |---|---|---|
@@ -97,7 +97,8 @@ A release ships only if **every** blocking check passes. Fail-closed: a check th
 | Mirror of Twilight, **locales**: the 27 Buy-screen rows in `contract/locales.json`, typed with each region's decimal separator (de_DE, en_DE, es_ES, es_MX, ja_JP), 0 spec violations, 0 parity diffs | **Yes** | **D13**, 2026-12-07 ([LRL-12](https://kevindevops0920-1794359562414.atlassian.net/browse/LRL-12)) |
 | Mirror of Twilight, **pseudo-language** (en-XA): the standard journey with every UI string accented, bracketed and about 40% longer; expected values generated from the English by `scripts/pseudo.py`. 0 spec violations, 0 parity diffs | **Yes** | **D16**, 2026-12-18 ([LRL-12](https://kevindevops0920-1794359562414.atlassian.net/browse/LRL-12)) |
 | **String drift** (`scripts/strings-check.py`): Hyrule's and Lorule's string files have the same keys and text, and every call in the code uses a real key with the right placeholders. Runs in under a second, before the Mirror | **Yes** | **D14**, 2026-12-18 ([LRL-12](https://kevindevops0920-1794359562414.atlassian.net/browse/LRL-12)) |
-| Accessibility capture (Apple's `performAccessibilityAudit`), the Sages (Saria, Rauru) | No: advisory, human triage | D7 |
+| **Release builds**: both apps were tested as Release builds, as they ship (recorded at export from the installed apps) | **Yes** | **D17**, 2026-12-20 |
+| Accessibility capture (Apple's `performAccessibilityAudit`), the Sages (Saria, Rauru, Impa) | No: advisory, human triage | D7 |
 
 **D8: the largest-text journey is a release gate.** Approved by the project owner on 2026-12-05.
 - **Why:** users who set the largest text size must be able to sign in, see their holdings and buy. The run had never passed, so until B-05 ([LRL-14](https://kevindevops0920-1794359562414.atlassian.net/browse/LRL-14)) and B-14 ([LRL-25](https://kevindevops0920-1794359562414.atlassian.net/browse/LRL-25)) were fixed it was advisory only. It now passes with 0 findings in both apps.
@@ -109,6 +110,11 @@ A release ships only if **every** blocking check passes. Fail-closed: a check th
 - **Two layers:** `scripts/boundaries-check.py` recomputes every row from SPEC.md, so the table itself can't be wrong; `testBoundaries` then runs it through both apps.
 - **Proof it blocks:** with Lorule's fee planted to round half-down, exactly the two rows at those edges failed ([planted run](evidence/LRL-31/planted/mirror-report-boundaries.md)). With the real apps it passes ([green run](evidence/LRL-31/green/mirror-report-boundaries.md)).
 - **Cost:** about 5.5 extra minutes, so the full gate took about 8.5. Revisit when CI (Epic 3) can run tests in parallel.
+
+**D17: the gate tests both apps as Release builds.** Approved by the project owner on 2026-12-20.
+- **Why:** until then the gate compared a **Debug** Lorule with a Release Hyrule (H-16): `xcodebuild test` builds the app under test as Debug unless told otherwise. Debug builds differ in optimization, logging and what they bundle, so a bug that exists only in the shipped build could pass. Found while checking whether B-21 was a Debug artifact (it isn't).
+- **How it's enforced:** the gate runs with `-configuration Release`; `scripts/mirror-export.sh` records which build of each app was installed (an Xcode Debug build carries a `.debug.dylib`), and `scripts/release-decision.py` fails a run that tested a Debug build or didn't record it.
+- **Proof it blocks:** two mutation cases, a Debug Lorule and evidence exported before D17, both give NO-GO.
 
 **D16: the pseudo-language journey is a release gate.** Approved by the project owner on 2026-12-18.
 - **Why:** it is the only check that sees text a user would get untranslated: a string hard-coded in a view never went through the string files, so D14 can't see it either, but in `en-XA` it shows up without brackets. It also shows what clips when a language runs about 40% longer than English.
@@ -145,6 +151,7 @@ A release ships only if **every** blocking check passes. Fail-closed: a check th
 | D14 | String drift between the apps is a release gate (above) |
 | D15 | An open critical or high bug in BUGS.md blocks a release even when every test passes; medium and low are listed as advisory. Decided 2026-12-18, enforced by the release decision document (Epic 4) |
 | D16 | The pseudo-language journey is a release gate (above) |
+| D17 | The gate tests both apps as Release builds, and the release decision checks it (above) |
 
 ## The Sages (specialist AI test agents)
 

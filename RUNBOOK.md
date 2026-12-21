@@ -1,6 +1,6 @@
 # Guardian runbook
 
-Step-by-step operations: build the apps, run the release gate, run the Sages, record results, and recover from known failures. For *what* Guardian is and *why* it works this way, see the [README](README.md) and its decision log (D1–D16).
+Step-by-step operations: build the apps, run the release gate, run the Sages, record results, and recover from known failures. For *what* Guardian is and *why* it works this way, see the [README](README.md) and its decision log (D1–D17).
 
 Every command runs from the repo root unless a step says otherwise.
 
@@ -48,7 +48,7 @@ cd ../..
 - Don't use `npx expo run:ios` for test builds (it never exits, H-05) or Expo Go (D3).
 - Typecheck: `cd apps/hyrule && npx tsc --noEmit`.
 
-**Lorule (SwiftUI)** needs no separate step: the test schemes build and install it.
+**Lorule (SwiftUI)** needs no separate step: the test schemes build and install it. Always pass `-configuration Release` to `xcodebuild test` (D17): without it, Xcode builds the app under test as Debug, so the gate tests a build that never ships (H-16). `mirror-export.sh` records which build was installed, and `release-decision.py` refuses a Debug one.
 
 ```bash
 cd apps/lorule && xcodegen generate && cd ../..   # after any project.yml change, or a fresh clone
@@ -71,7 +71,7 @@ After changing `scripts/strings-check.py` itself, run `scripts/strings-check-mut
 ```bash
 cd apps/lorule && xcodegen generate
 rm -rf build/Mirror.xcresult
-xcodebuild test -project Lorule.xcodeproj -scheme MirrorOfTwilight \
+xcodebuild test -project Lorule.xcodeproj -scheme MirrorOfTwilight -configuration Release \
   -destination "id=$SIM" -resultBundlePath build/Mirror.xcresult
 echo "gate exit: $?"
 cd ../..
@@ -125,7 +125,7 @@ Needs a Mirror run **with accessibility capture**:
 
 ```bash
 cd apps/lorule && rm -rf build/Mirror.xcresult
-MIRROR_A11Y=1 TEST_RUNNER_MIRROR_A11Y=1 xcodebuild test -project Lorule.xcodeproj -scheme MirrorOfTwilight \
+MIRROR_A11Y=1 TEST_RUNNER_MIRROR_A11Y=1 xcodebuild test -project Lorule.xcodeproj -scheme MirrorOfTwilight -configuration Release \
   -destination "id=$SIM" -resultBundlePath build/Mirror.xcresult
 cd ../.. && scripts/mirror-export.sh apps/lorule/build/Mirror.xcresult evidence/<JIRA-KEY>
 
@@ -147,7 +147,7 @@ Needs its own capture (about 1 minute): `ImpaCapture` signs each app in and pres
 
 ```bash
 SINCE=$(date "+%Y-%m-%d %H:%M:%S")
-cd apps/lorule && TEST_RUNNER_MIRROR_SECURITY=1 xcodebuild test -project Lorule.xcodeproj -scheme MirrorOfTwilight \
+cd apps/lorule && TEST_RUNNER_MIRROR_SECURITY=1 xcodebuild test -project Lorule.xcodeproj -scheme MirrorOfTwilight -configuration Release \
   -destination "id=$SIM" -only-testing:MirrorOfTwilight/ImpaCapture
 cd ../.. && scripts/impa-capture.py evidence/<JIRA-KEY> --since "$SINCE"
 python3 -m sages.run --sage impa --brain "python3 sages/brains/impa.py" \
@@ -184,7 +184,7 @@ The same commit records the evidence, the ledger and Jira.
    - app bug counts by status, and the critical/high examples (from `BUGS.md`)
    - harness bug count (`H-nn`)
    - planted-bug proofs (LRL-8, LRL-29, LRL-31, LRL-12) and the boundary and locale check counts (27, 27)
-   - the decision range (D1–D16) and the blocking gate runs (5)
+   - the decision range (D1–D17) and the blocking gate runs (5)
    - gate duration (16–22 min) and the roadmap order
 5. **Commit and push** to `main`. Name the Jira key in the subject.
 
