@@ -8,7 +8,8 @@ Builds synthetic evidence from a green gate run's reports plus a gate-run.json s
 fingerprint. These are fixtures for testing the decision script only, never evidence of a release. Needs the
 tested paths (apps, contract, mirror) committed; plants that edit them are reverted with git. Each case reads a
 copy of BUGS.md with the real open bugs removed, so the control case is GO whatever the ledger says today.
-Every case also runs in Spanish (--lang es): same verdict, same failing rows, and no untranslated sentence.
+Every case also runs in each language in scripts/i18n/ (--lang): same verdict, same failing rows, and no
+untranslated sentence.
 """
 import json
 import shutil
@@ -19,6 +20,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import fingerprint  # noqa: E402
+
+LANGS = sorted(p.name.split(".")[1] for p in (ROOT / "scripts/i18n").glob("release-decision.*.json"))
 
 
 def edit_json(path, fn):
@@ -76,6 +79,7 @@ def main(green, scratch):
                       capture_output=True, text=True).stdout.strip():
         sys.exit("Commit apps/, contract/ and mirror/ first: plants are reverted with git checkout")
     ok = True
+    print(f"Each case also in: {', '.join(LANGS)}")
     for name, (plant, want, reason) in CASES.items():
         d = Path(scratch) / name.replace(" ", "_").replace("(", "").replace(")", "")
         shutil.rmtree(d, ignore_errors=True)
@@ -90,17 +94,18 @@ def main(green, scratch):
                 plant(d)
             cmd = [str(ROOT / "scripts/release-decision.py"), str(d), "--bugs", str(d / "BUGS.md")]
             result = subprocess.run(cmd, capture_output=True, text=True)
-            spanish = subprocess.run(cmd + ["--lang", "es"], capture_output=True, text=True)
+            translated = {lang: subprocess.run(cmd + ["--lang", lang], capture_output=True, text=True) for lang in LANGS}
         finally:
             subprocess.run(["git", "-C", str(ROOT), "checkout", "--", "contract/SPEC.md"], check=True)
         got = "GO" if result.returncode == 0 else "NO-GO"
         doc = (d / "RELEASE-DECISION.md").read_text()
         failing = [line for line in doc.splitlines() if line.startswith("| ❌")]
         right = got == want and (reason is None and not failing or reason and any(reason in line for line in failing))
-        # The Spanish document must reach the same verdict, fully translated (exit 2 = a sentence had no translation).
-        es_failing = [l for l in (d / "RELEASE-DECISION.es.md").read_text().splitlines() if l.startswith("| ❌")] \
-            if spanish.returncode != 2 else None
-        right &= spanish.returncode == result.returncode and es_failing is not None and len(es_failing) == len(failing)
+        # Each translation must reach the same verdict, fully translated (exit 2 = a sentence had no translation).
+        for lang, run in translated.items():
+            rows = [l for l in (d / f"RELEASE-DECISION.{lang}.md").read_text().splitlines() if l.startswith("| ❌")] \
+                if run.returncode != 2 else None
+            right &= run.returncode == result.returncode and rows is not None and len(rows) == len(failing)
         ok &= right
         print(f"{'✅' if right else '❌'} {name:36} {got:6} {'' if right else failing}")
     sys.exit(0 if ok else 1)
