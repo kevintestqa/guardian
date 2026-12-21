@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| 判定日時 | 2026-12-21 00:39 UTC、`scripts/release-decision.py` により生成（編集しないでください） |
-| コミット | `d88a917` |
+| 判定日時 | 2026-12-21 00:43 UTC、`scripts/release-decision.py` により生成（編集しないでください） |
+| コミット | `3d37699` |
 | Hyrule (RN) / Lorule (SwiftUI) | 1.0.0 / 1.0.0 |
 | デバイス | iPhone 17 Pro / iOS 26.5 |
 | エビデンス | `evidence/release-2026-12-20-d17` |
@@ -25,6 +25,7 @@
 | ✅ | [Mirror of Twilight：境界値](../evidence/release-2026-12-20-d17/mirror-report-boundaries.md) | D11 | チェックポイント 27 件 · 仕様違反 0 件 · パリティ差分 0 件 |
 | ✅ | [Mirror of Twilight：地域別の行](../evidence/release-2026-12-20-d17/mirror-report-locales.md) | D13 | チェックポイント 27 件 · 仕様違反 0 件 · パリティ差分 0 件 |
 | ✅ | [Mirror of Twilight：疑似言語（en-XA）](../evidence/release-2026-12-20-d17/mirror-report-pseudo.md) | D16 | チェックポイント 11 件 · 仕様違反 0 件 · パリティ差分 0 件 |
+| ❌ | [セキュリティ：保存データ、ペーストボード、App Transport Security](../evidence/release-2026-12-20-d17/security/security-report.json) | D18 | Hyrule が App Transport Security を弱めています（NSAllowsLocalNetworking） |
 | ✅ | アプリ間の文言の不一致 | D14 | `OK: 2 language(s) en, en-XA · 35 keys · 0 problem(s)` |
 | ✅ | 境界値と地域のテーブルが仕様と一致している | D11, D13 | `54/54 rows match the spec` |
 | ❌ | 未解決の重大（critical）または高（high）のバグがない | D15 | B-21 (高): While an accessibility client is active, iOS logs Lorule's … |
@@ -38,11 +39,13 @@
 | B-09 | 低 | 🔍 investigate | iOS shows "Save Password?" twice for Hyrule, once for Lorule |
 | B-10 | 中 | 🔍 unverified | Hyrule may expose every text element twice to VoiceOver |
 | B-11 | 中 | 🔍 unverified | Review and asset rows may be read in the wrong order |
+| B-22 | 低 | 🔴 open | Hyrule's App Transport Security allows unencrypted connections to local addresses (NSAllo… |
 
-Sage（Saria、Rauru、Impa）とアクセシビリティのキャプチャは設計上参考情報であり（D7）、ここでは読み込みません。
+Sage の判断（Saria、Rauru、Impa の AI レイヤー）とアクセシビリティのキャプチャは設計上参考情報であり（D7）、ここでは読み込みません。
 
 ## ブロックされた理由
 
+- **セキュリティ：保存データ、ペーストボード、App Transport Security** (D18): Hyrule が App Transport Security を弱めています（NSAllowsLocalNetworking）
 - **未解決の重大（critical）または高（high）のバグがない** (D15): B-21 (高): While an accessibility client is active, iOS logs Lorule's …
 
 判定を上書きする手段はありません。原因を修正し、ゲート全体を再実行してエクスポートしたうえで、この文書を再生成してください。

@@ -34,7 +34,7 @@ contract/  (spec, element IDs, fixtures, expected values, boundary and locale ta
 
 ## Decisions that shaped it
 
-The full log (D1–D17) is in the [README](../README.md#decision-log). The ones a reviewer should push on:
+The full log (D1–D18) is in the [README](../README.md#decision-log). The ones a reviewer should push on:
 
 | Decision | Why |
 |---|---|
@@ -52,9 +52,9 @@ From the [bug ledger](../BUGS.md), which credits whichever agent found each bug:
 
 | | Count | Examples |
 |---|---|---|
-| App bugs logged | 21 | |
+| App bugs logged | 22 | |
 | Fixed and verified | 11 | **B-05 (critical):** login hidden behind the keyboard at the largest text size, Hyrule. **B-04 (high):** Lorule ignored Dynamic Type, a regression in the rewrite |
-| Open | 1 | **B-21 (high):** Lorule's password can be rebuilt from Apple accessibility log lines, one character per keystroke. Found by the security agent Impa's AI layer: the password never appears whole, so a text search can't see it. It blocks the release ([NO-GO](RELEASE-DECISION-NO-GO.md)) |
+| Open | 2 | **B-22 (low):** Hyrule's network security allows unencrypted local connections (Expo's default); low, but it fails the security gate (D18). **B-21 (high):** Lorule's password can be rebuilt from Apple accessibility log lines, one character per keystroke. Found by the security agent Impa's AI layer: the password never appears whole, so a text search can't see it. It blocks the release ([NO-GO](RELEASE-DECISION-NO-GO.md)) |
 | Under investigation / unverified | 3 | Mostly AI suggestions not yet reproduced. They are **not** counted as bugs until they are |
 | Triaged as not a bug | 6 | Apple audit false positives, a screenshot artifact, decorative glyphs exempt from contrast rules, and an "overlap" that was the harness screenshotting mid-animation (H-12). Reasoning recorded for each |
 | Test-harness bugs | 16 | Each diagnosed and fixed, e.g. a `tap()` race with the iOS "Save Password?" prompt (H-11), and the gate testing a Debug build of the rewrite instead of the shipped Release build (H-16) |

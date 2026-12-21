@@ -1,6 +1,6 @@
 # The Sages: specialist AI test agents
 
-Advisory agents that look for problems scripted tests don't (accessibility, localization, security). **They never affect a release gate:** every finding goes to a human triage queue.
+Advisory agents that look for problems scripted tests don't (accessibility, localization, security). **Their judgment never affects a release gate:** every finding goes to a human triage queue. The one exception is deterministic, not AI: Impa's data-at-rest, pasteboard and App Transport Security checks are read by the release decision (D18).
 
 | Sage | Domain | Story |
 |---|---|---|

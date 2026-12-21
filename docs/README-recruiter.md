@@ -25,10 +25,10 @@ The project uses names from the *Zelda* games: the old app is **Hyrule**, the ne
 
 - **See it decide:** Guardian writes its own release decision from its test results.
   - [🟢 GO, signed off](RELEASE-DECISION.md) (2026-12-20): 9 of 9 checks passed, 87 screens checked across both apps, 0 problems.
-  - [🔴 NO-GO](RELEASE-DECISION-NO-GO.md) (later the same day): every test passed again, but Guardian's security agent had since found a high-severity bug, a password leaking into the device log. An open high bug blocks the release, and there is no override. Also in [Spanish](RELEASE-DECISION-NO-GO.es.md), [French](RELEASE-DECISION-NO-GO.fr.md) and [Japanese](RELEASE-DECISION-NO-GO.ja.md), generated from the same checks.
-- **21 app issues logged**, including one **critical** bug: at the largest text size, users couldn't log in. Fixed and verified. [Bug list](../BUGS.md)
+  - [🔴 NO-GO](RELEASE-DECISION-NO-GO.md) (later the same day): every test passed again, but Guardian's security agent had since found a high-severity bug (a password leaking into the device log) and a weakened network setting. Either one blocks the release, and there is no override. Also in [Spanish](RELEASE-DECISION-NO-GO.es.md), [French](RELEASE-DECISION-NO-GO.fr.md) and [Japanese](RELEASE-DECISION-NO-GO.ja.md), generated from the same checks.
+- **22 app issues logged**, including one **critical** bug: at the largest text size, users couldn't log in. Fixed and verified. [Bug list](../BUGS.md)
 - **Proven to catch bugs:** bugs were deliberately planted, and the checks caught every one of them.
-- Built and documented **in under three weeks**, with every decision written down (17 so far).
+- Built and documented **in under three weeks**, with every decision written down (18 so far).
 
 ## Roles this fits
 

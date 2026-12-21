@@ -1,6 +1,6 @@
 # Guardian runbook
 
-Step-by-step operations: build the apps, run the release gate, run the Sages, record results, and recover from known failures. For *what* Guardian is and *why* it works this way, see the [README](README.md) and its decision log (D1–D17).
+Step-by-step operations: build the apps, run the release gate, run the Sages, record results, and recover from known failures. For *what* Guardian is and *why* it works this way, see the [README](README.md) and its decision log (D1–D18).
 
 Every command runs from the repo root unless a step says otherwise.
 
@@ -97,8 +97,9 @@ Then open `evidence/<JIRA-KEY>/mirror-report.md`, `mirror-report-largest-text.md
 2. Rebuild and install Hyrule from that tree (step 2): the fingerprint covers source files, not the installed app.
 3. Run the quick checks, then the full gate (above). Don't edit anything until the export is done.
 4. Export to a release folder: `scripts/mirror-export.sh apps/lorule/build/Mirror.xcresult evidence/release-<YYYY-MM-DD>`.
-5. Generate the decision (below). On NO-GO, read "Why it's blocked", fix, and start again at 1.
-6. On GO, the owner signs off in `RELEASE-DECISION.md` (regenerating the file clears the sign-off, so sign last); commit the folder. Drop the boundary and locale screenshots first (their values are in the reports; they add about 19 MB).
+5. Capture Impa's security evidence into the same folder (section 4: `ImpaCapture` with `-configuration Release`, then `scripts/impa-capture.py evidence/release-<YYYY-MM-DD> --since "$SINCE"`). Its data-at-rest, pasteboard and App Transport Security results block a release (D18); the AI layer isn't needed for the decision.
+6. Generate the decision (below). On NO-GO, read "Why it's blocked", fix, and start again at 1.
+7. On GO, the owner signs off in `RELEASE-DECISION.md` (regenerating the file clears the sign-off, so sign last); commit the folder. Drop the boundary and locale screenshots first (their values are in the reports; they add about 19 MB).
 
 Any later change to `apps/`, `contract/` or `mirror/` makes the decision stale: the next release needs a new run.
 
@@ -107,7 +108,7 @@ scripts/release-decision.py evidence/<release-dir>             # exit 0 = GO, 1 
 scripts/release-decision.py evidence/<release-dir> --lang es   # the same decision in Spanish (also fr, ja): RELEASE-DECISION.es.md
 ```
 
-It reruns the quick checks (D14, D11/D13 tables), reads the five reports, checks that both apps were Release builds (D17) and that no critical or high bug is open (D15), and refuses evidence from any other tree. A GO still needs the owner's sign-off in the document. There is no override: fix the cause and run again. After changing the script, run `scripts/release-decision-mutations.py <green-evidence-dir> <scratch-dir>` (15 of 15, each also in every language in `scripts/i18n/`). To add a language, copy `scripts/i18n/release-decision.es.json`; a sentence missing from it stops the script (exit 2) instead of writing a half-translated document. The owner signs each language's copy separately.
+It reruns the quick checks (D14, D11/D13 tables), reads the five reports, checks that both apps were Release builds (D17), Impa's deterministic security results (D18) and that no critical or high bug is open (D15), and refuses evidence from any other tree. A GO still needs the owner's sign-off in the document. There is no override: fix the cause and run again. After changing the script, run `scripts/release-decision-mutations.py <green-evidence-dir> <scratch-dir>` (22 of 22, each also in every language in `scripts/i18n/`). To add a language, copy `scripts/i18n/release-decision.es.json`; a sentence missing from it stops the script (exit 2) instead of writing a half-translated document. The owner signs each language's copy separately.
 
 | Finding | Means |
 |---|---|
@@ -185,7 +186,7 @@ The same commit records the evidence, the ledger and Jira.
    - app bug counts by status, and the critical/high examples (from `BUGS.md`)
    - harness bug count (`H-nn`)
    - planted-bug proofs (LRL-8, LRL-29, LRL-31, LRL-12) and the boundary and locale check counts (27, 27)
-   - the decision range (D1–D17) and the blocking gate runs (5)
+   - the decision range (D1–D18) and the blocking gate runs (5)
    - gate duration (16–22 min) and the roadmap order
 5. **Commit and push** to `main`. Name the Jira key in the subject.
 
