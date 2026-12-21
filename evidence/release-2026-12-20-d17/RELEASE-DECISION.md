@@ -4,8 +4,8 @@
 
 | | |
 |---|---|
-| Decided | 2026-12-21 00:33 UTC, by `scripts/release-decision.py` (generated; don't edit) |
-| Commit | `dd4ec0c` |
+| Decided | 2026-12-21 00:39 UTC, by `scripts/release-decision.py` (generated; don't edit) |
+| Commit | `d88a917` |
 | Hyrule (RN) / Lorule (SwiftUI) | 1.0.0 / 1.0.0 |
 | Device | iPhone 17 Pro / iOS 26.5 |
 | Evidence | `evidence/release-2026-12-20-d17` |

@@ -104,10 +104,10 @@ Any later change to `apps/`, `contract/` or `mirror/` makes the decision stale: 
 
 ```bash
 scripts/release-decision.py evidence/<release-dir>             # exit 0 = GO, 1 = NO-GO; writes RELEASE-DECISION.md there
-scripts/release-decision.py evidence/<release-dir> --lang es   # the same decision in Spanish: RELEASE-DECISION.es.md
+scripts/release-decision.py evidence/<release-dir> --lang es   # the same decision in Spanish (also fr, ja): RELEASE-DECISION.es.md
 ```
 
-It reruns the quick checks (D14, D11/D13 tables), reads the five reports, checks that both apps were Release builds (D17) and that no critical or high bug is open (D15), and refuses evidence from any other tree. A GO still needs the owner's sign-off in the document. There is no override: fix the cause and run again. After changing the script, run `scripts/release-decision-mutations.py <green-evidence-dir> <scratch-dir>` (15 of 15, each also in Spanish). To add a language, copy `scripts/i18n/release-decision.es.json`; a sentence missing from it stops the script (exit 2) instead of writing a half-translated document. The owner signs each language's copy separately.
+It reruns the quick checks (D14, D11/D13 tables), reads the five reports, checks that both apps were Release builds (D17) and that no critical or high bug is open (D15), and refuses evidence from any other tree. A GO still needs the owner's sign-off in the document. There is no override: fix the cause and run again. After changing the script, run `scripts/release-decision-mutations.py <green-evidence-dir> <scratch-dir>` (15 of 15, each also in every language in `scripts/i18n/`). To add a language, copy `scripts/i18n/release-decision.es.json`; a sentence missing from it stops the script (exit 2) instead of writing a half-translated document. The owner signs each language's copy separately.
 
 | Finding | Means |
 |---|---|

@@ -6,8 +6,8 @@ Traducido a partir de las mismas comprobaciones que el documento en inglés, que
 
 | | |
 |---|---|
-| Decidido | 2026-12-21 00:33 UTC, por `scripts/release-decision.py` (generado; no editar) |
-| Commit | `dd4ec0c` |
+| Decidido | 2026-12-21 00:39 UTC, por `scripts/release-decision.py` (generado; no editar) |
+| Commit | `d88a917` |
 | Hyrule (RN) / Lorule (SwiftUI) | 1.0.0 / 1.0.0 |
 | Dispositivo | iPhone 17 Pro / iOS 26.5 |
 | Evidencia | `evidence/release-2026-12-20-d17` |

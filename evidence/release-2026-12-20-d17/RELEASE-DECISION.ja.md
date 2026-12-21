@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| 判定日時 | 2026-12-21 00:38 UTC、`scripts/release-decision.py` により生成（編集しないでください） |
-| コミット | `5939266` |
+| 判定日時 | 2026-12-21 00:39 UTC、`scripts/release-decision.py` により生成（編集しないでください） |
+| コミット | `d88a917` |
 | Hyrule (RN) / Lorule (SwiftUI) | 1.0.0 / 1.0.0 |
 | デバイス | iPhone 17 Pro / iOS 26.5 |
 | エビデンス | `evidence/release-2026-12-20-d17` |
