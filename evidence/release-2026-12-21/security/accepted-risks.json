@@ -1,0 +1,15 @@
+{
+  "description": "Security findings accepted on purpose (Impa, LRL-13). An accepted finding is still reported, marked with its risk ID, but it is not a bug. Each entry needs a reason, an owner and a review date; an expired entry no longer counts.",
+  "risks": [
+    {
+      "id": "AR-01",
+      "rule": "SEC-SECRETS-IN-PACKAGE",
+      "match": ["link@hyrule.test", "triforce"],
+      "title": "Demo credentials are bundled in both apps",
+      "reason": "Portfolio demo: the login screen shows them on purpose so anyone can sign in. There is no server and no real account behind them.",
+      "owner": "Project owner",
+      "accepted": "2026-12-05",
+      "review_by": "2027-06-30"
+    }
+  ]
+}

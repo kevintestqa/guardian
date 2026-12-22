@@ -1,0 +1,16 @@
+{
+  "fingerprint": "b86a48218ec581895e42f0b4b711500820719e126f6bd9f2e114e5da96a69c54",
+  "files": 55,
+  "inputs": [
+    "apps/hyrule",
+    "apps/lorule",
+    "contract",
+    "mirror"
+  ],
+  "commitAtExport": "317ecba",
+  "builds": {
+    "hyrule": "Release",
+    "lorule": "Release"
+  },
+  "exportedAt": "2026-12-22T00:30:30Z"
+}
