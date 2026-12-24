@@ -1,0 +1,120 @@
+# CI 1 (LRL-47): what the hosted xcode-27 image really has, and how long Guardian's builds take on it.
+# Manual trigger only. It runs no tests and gates nothing; it produces the facts for decision D19
+# (which simulator CI uses as its reference) as the artifact "runner-check".
+name: Runner check (LRL-47)
+
+on:
+  workflow_dispatch:
+    inputs:
+      download_26_5:
+        description: "If iOS 26.5 isn't installed, time downloading it"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  runner-check:
+    runs-on: xcode-27
+    timeout-minutes: 90
+    env:
+      OUT: ${{ github.workspace }}/runner-check
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Record the image
+        run: |
+          mkdir -p "$OUT"
+          {
+            echo "## macOS"; sw_vers
+            echo; echo "## Hardware"; sysctl -n machdep.cpu.brand_string; sysctl -n hw.ncpu; echo "$(( $(sysctl -n hw.memsize) / 1073741824 )) GB"
+            echo; echo "## Disk free"; df -h / | tail -1
+            echo; echo "## Installed Xcodes"; ls -d /Applications/Xcode*.app
+            echo; echo "## Selected Xcode"; xcode-select -p; xcodebuild -version
+            echo; echo "## Tools"; node -v || true; npm -v || true; pod --version || true; xcodegen --version || true; python3 --version
+          } | tee "$OUT/image.txt"
+          xcrun simctl list runtimes | tee "$OUT/runtimes.txt"
+          xcrun simctl list runtimes --json > "$OUT/runtimes.json"
+          xcrun simctl list devicetypes > "$OUT/devicetypes.txt"
+          xcrun simctl list devices available > "$OUT/devices.txt"
+          echo "step	seconds" > "$OUT/timings.tsv"
+
+      - name: Is iOS 26.5 installed? (the local reference simulator)
+        id: ref
+        run: |
+          if xcrun simctl list runtimes | grep -q "iOS 26.5"; then
+            echo "present=true" >> "$GITHUB_OUTPUT"; echo "iOS 26.5: installed" | tee "$OUT/ios-26.5.txt"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"; echo "iOS 26.5: NOT installed" | tee "$OUT/ios-26.5.txt"
+          fi
+
+      - name: Time downloading iOS 26.5
+        if: steps.ref.outputs.present == 'false' && inputs.download_26_5
+        continue-on-error: true
+        run: |
+          start=$SECONDS
+          xcodebuild -downloadPlatform iOS -buildVersion 26.5 2>&1 | tail -20 | tee -a "$OUT/ios-26.5.txt"
+          status=${PIPESTATUS[0]}
+          echo "download iOS 26.5 (exit $status)	$(( SECONDS - start ))" >> "$OUT/timings.tsv"
+          xcrun simctl list runtimes | tee -a "$OUT/ios-26.5.txt"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Install tools (xcodegen) if missing
+        run: |
+          start=$SECONDS
+          command -v xcodegen || brew install xcodegen
+          echo "install xcodegen	$(( SECONDS - start ))" >> "$OUT/timings.tsv"
+
+      - name: Hyrule — npm ci
+        working-directory: apps/hyrule
+        run: |
+          start=$SECONDS
+          # The lockfile carries a known react/react-dom peer conflict (RUNBOOK); ci with this flag reproduces it exactly.
+          npm ci --legacy-peer-deps
+          echo "hyrule npm ci	$(( SECONDS - start ))" >> "$OUT/timings.tsv"
+
+      - name: Hyrule — prebuild + Release build (simulator)
+        working-directory: apps/hyrule
+        run: |
+          start=$SECONDS
+          npx expo prebuild --clean --platform ios
+          echo "hyrule prebuild (incl. pod install)	$(( SECONDS - start ))" >> "$OUT/timings.tsv"
+          start=$SECONDS
+          set -o pipefail
+          xcodebuild -workspace ios/Hyrule.xcworkspace -scheme Hyrule -configuration Release \
+            -destination "generic/platform=iOS Simulator" -derivedDataPath ios/build build -quiet 2>&1 | tail -40
+          echo "hyrule xcodebuild Release	$(( SECONDS - start ))" >> "$OUT/timings.tsv"
+          ls -la ios/build/Build/Products/Release-iphonesimulator/Hyrule.app | head -3
+
+      - name: Lorule + MirrorOfTwilight — build-for-testing (Release)
+        working-directory: apps/lorule
+        run: |
+          start=$SECONDS
+          xcodegen generate
+          set -o pipefail
+          xcodebuild build-for-testing -project Lorule.xcodeproj -scheme MirrorOfTwilight -configuration Release \
+            -destination "generic/platform=iOS Simulator" -derivedDataPath build/dd -quiet 2>&1 | tail -40
+          echo "lorule build-for-testing Release	$(( SECONDS - start ))" >> "$OUT/timings.tsv"
+          ls build/dd/Build/Products/*.xctestrun
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "# Runner check (LRL-47)"
+            echo; echo '```'; cat "$OUT/image.txt"; echo '```'
+            echo; echo "## Simulator runtimes"; echo '```'; cat "$OUT/runtimes.txt"; echo '```'
+            echo; echo "## iOS 26.5"; echo '```'; cat "$OUT/ios-26.5.txt"; echo '```'
+            echo; echo "## Timings"; echo "| Step | Seconds |"; echo "|---|---|"
+            tail -n +2 "$OUT/timings.tsv" | awk -F'\t' '{print "| " $1 " | " $2 " |"}'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: runner-check
+          path: runner-check/
