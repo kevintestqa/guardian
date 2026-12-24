@@ -1,0 +1,151 @@
+{
+  "device_sim": "CE1C4A4C-DD81-4B32-A93F-DD01550E1E85",
+  "since": "2026-12-24 11:09:03",
+  "sensitive_kinds": [
+    "balance",
+    "email",
+    "password",
+    "typed-wrong-password"
+  ],
+  "sensitive_values": {
+    "password": [
+      "triforce"
+    ],
+    "typed-wrong-password": [
+      "wrong-password"
+    ],
+    "email": [
+      "Link@Hyrule.test",
+      "link@hyrule.test"
+    ],
+    "balance": [
+      "$3,112.05",
+      "3,112.05",
+      "3112.05",
+      "$2,500.00",
+      "2,500.00",
+      "$150.00",
+      "$40.80",
+      "$421.25"
+    ]
+  },
+  "fingerprint": "f0bd7aef3e51117ed9092708bb17df27e7fc1880567d3ea5ce773fba867d9bea",
+  "builds": {
+    "hyrule": "Release",
+    "lorule": "Release"
+  },
+  "snapshot": {
+    "hyrule": {
+      "found": true,
+      "path": "snapshots/hyrule.png",
+      "lines": [],
+      "shows": []
+    },
+    "lorule": {
+      "found": true,
+      "path": "snapshots/lorule.png",
+      "lines": [],
+      "shows": []
+    }
+  },
+  "bundle": {
+    "hyrule": {
+      "bundle": "Hyrule.app",
+      "files_scanned": 177,
+      "matches": [
+        {
+          "file": "main.jsbundle",
+          "kind": "password",
+          "value": "triforce",
+          "encoding": "utf-8"
+        },
+        {
+          "file": "main.jsbundle",
+          "kind": "email",
+          "value": "link@hyrule.test",
+          "encoding": "utf-8"
+        }
+      ]
+    },
+    "lorule": {
+      "bundle": "Lorule.app",
+      "files_scanned": 8,
+      "matches": [
+        {
+          "file": "fixtures.json",
+          "kind": "password",
+          "value": "triforce",
+          "encoding": "utf-8"
+        },
+        {
+          "file": "fixtures.json",
+          "kind": "email",
+          "value": "link@hyrule.test",
+          "encoding": "utf-8"
+        }
+      ]
+    }
+  },
+  "data_at_rest": {
+    "hyrule": {
+      "files_scanned": 3,
+      "files": [
+        ".com.apple.mobile_container_manager.metadata.plist",
+        "Library/Preferences/com.lorule.hyrule.plist",
+        "Library/Saved Application State/com.lorule.hyrule.savedState/KnownSceneSessions/data.data"
+      ],
+      "matches": []
+    },
+    "lorule": {
+      "files_scanned": 5,
+      "files": [
+        ".com.apple.mobile_container_manager.metadata.plist",
+        "Library/Preferences/com.lorule.native.plist",
+        "Library/Saved Application State/com.lorule.native.savedState/64FDDEC4-C226-4CD8-8B50-CF3F562A70DA/data.data",
+        "Library/Saved Application State/com.lorule.native.savedState/64FDDEC4-C226-4CD8-8B50-CF3F562A70DA/userInfo.data",
+        "Library/Saved Application State/com.lorule.native.savedState/KnownSceneSessions/data.data"
+      ],
+      "matches": []
+    }
+  },
+  "ats": {
+    "hyrule": {
+      "declared": {
+        "NSAllowsArbitraryLoads": false
+      },
+      "exceptions": {},
+      "insecure_domains": {}
+    },
+    "lorule": {
+      "declared": {},
+      "exceptions": {},
+      "insecure_domains": {}
+    }
+  },
+  "keyboard_cache": {
+    "files_scanned": 17,
+    "matches": []
+  },
+  "pasteboard": {
+    "chars": 0,
+    "matches": []
+  },
+  "logs": {
+    "hyrule": {
+      "lines_scanned": 3809,
+      "harness_lines_excluded": 87878,
+      "leaks": {},
+      "path": "logs/hyrule.txt",
+      "distinct_path": "logs/hyrule-distinct.txt",
+      "distinct_messages": 754
+    },
+    "lorule": {
+      "lines_scanned": 3451,
+      "harness_lines_excluded": 36013,
+      "leaks": {},
+      "path": "logs/lorule.txt",
+      "distinct_path": "logs/lorule-distinct.txt",
+      "distinct_messages": 740
+    }
+  }
+}
