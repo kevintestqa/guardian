@@ -38,6 +38,9 @@ REFERENCE_SIM = "CE1C4A4C-DD81-4B32-A93F-DD01550E1E85"  # iPhone 17 Pro, iOS 26.
 TYPED_EMAIL = {"hyrule": "link@hyrule.test", "lorule": "Link@Hyrule.test"}
 # "2026-12-20 17:50:09.058 Df Hyrule[17452:530365] " in `log show --style compact`
 LOG_PREFIX = re.compile(r"^\S+ \S+ +\w+ +\w+\[[0-9a-f:]+\] ")
+# A UIKit text field's description, as iOS accessibility logs it for the focused field (B-21, LRL-44):
+# "text = 'w...a' (length = 8)" or "text = 'w'". The values are truncated, so the literal-value scan misses them.
+FIELD_TEXT = re.compile(r"text = '[^']+'.*?placeholder = ([^;>]+)")
 SECRET_PATTERNS = {"aws-access-key": rb"AKIA[0-9A-Z]{16}", "private-key": rb"-----BEGIN [A-Z ]*PRIVATE KEY-----"}
 
 
@@ -55,6 +58,12 @@ def sensitive_values():
         "balance": [total, total.lstrip("$"), total.lstrip("$").replace(",", ""), cash, cash.lstrip("$")]
                    + [v for k, v in fresh.items() if k.startswith("asset_value_")],  # each holding's value
     }
+
+
+def credential_placeholders():
+    """The login fields' placeholders (both apps share these strings, D14), to tell credential fields from others."""
+    strings = json.loads((ROOT / "apps/hyrule/src/i18n/en.json").read_text())
+    return {strings["login.email"], strings["login.password"]}
 
 
 def sh(*cmd):
@@ -83,6 +92,9 @@ def logs(sim, since, out):
         mine = [line for line in everything if HARNESS_SUBSYSTEM not in line]
         hits = {kind: [line for line in mine if any(v in line for v in values)]
                 for kind, values in sensitive_values().items()}
+        # Typed text from a credential field, even partial: truncated values never match the literal scan (B-21).
+        hits["credential-field-text"] = [line for line in mine if (m := FIELD_TEXT.search(line))
+                                         and m.group(1).strip() in credential_placeholders()]
         hits = {k: v for k, v in hits.items() if v}
         distinct = Counter(re.sub(r"0x[0-9a-f]+", "0x…", LOG_PREFIX.sub("", line)) for line in mine)
         (out / "logs" / f"{app}-distinct.txt").write_text(

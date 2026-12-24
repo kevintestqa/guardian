@@ -31,19 +31,14 @@ struct LoginView: View {
             .padding(.top, 48)
             .padding(.bottom, 24)
 
-            TextField(L("login.email"), text: $email, prompt: Theme.placeholder(L("login.email")))
-                .keyboardType(.emailAddress)
-                .textInputAutocapitalization(.never)
-                .autocorrectionDisabled()
-                .textContentType(.username)
+            // UIKit fields that keep typed text out of the accessibility log (B-21); see GuardedTextField.
+            GuardedTextField(placeholder: L("login.email"), text: $email, keyboardType: .emailAddress,
+                             contentType: .username, accessibilityID: ids.loginEmailInput)
                 .inputField()
-                .accessibilityIdentifier(ids.loginEmailInput)
 
-            SecureField(L("login.password"), text: $password, prompt: Theme.placeholder(L("login.password")))
-                .textContentType(.password)
-                .onSubmit(submit)
+            GuardedTextField(placeholder: L("login.password"), text: $password, isSecure: true,
+                             contentType: .password, accessibilityID: ids.loginPasswordInput, onSubmit: submit)
                 .inputField()
-                .accessibilityIdentifier(ids.loginPasswordInput)
 
             if let error {
                 Text(verbatim: error)

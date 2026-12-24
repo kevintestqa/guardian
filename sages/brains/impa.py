@@ -42,7 +42,7 @@ def accepted(rule, values):
 
 
 def leak_severity(kinds):
-    return "high" if {"password", "typed-wrong-password"} & set(kinds) else "medium"
+    return "high" if {"password", "typed-wrong-password", "credential-field-text"} & set(kinds) else "medium"
 
 
 def with_risk(rule, severity, apps, title, description, evidence, values):
