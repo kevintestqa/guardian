@@ -54,8 +54,9 @@ jobs:
             echo "present=false" >> "$GITHUB_OUTPUT"; echo "iOS 26.5: NOT installed" | tee "$OUT/ios-26.5.txt"
           fi
 
-      # iOS 26.5 is 8.5 GB and not on the image. Download it once as a disk image, keep it in the Actions cache, and
-      # install it from there on later runs. The key names the exact build (23F73), so a new 26.5 build is a new entry.
+      # iOS 26.5 is 8.5 GB and not on the image. Download it once (exported as an .exportedBundle), keep it in the
+      # Actions cache, and import it from there on later runs. The key names the exact build, 23F77, the same as the
+      # local reference simulator; the install step fails if any other build ends up installed.
       # It uses most of the repo's 10 GB cache allowance, so it should stay the only large entry.
       - name: Restore iOS 26.5 from the cache
         id: cache
@@ -63,7 +64,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: sim-runtimes
-          key: ios-runtime-26.5-23F73-arm64
+          key: ios-runtime-26.5-23F77-arm64
 
       - name: Download iOS 26.5 (cache miss)
         if: steps.ref.outputs.present == 'false' && steps.cache.outputs.cache-hit != 'true'
@@ -71,7 +72,7 @@ jobs:
           start=$SECONDS
           set -o pipefail
           xcodebuild -downloadPlatform iOS -buildVersion 26.5 -architectureVariant arm64 -exportPath "$RUNTIMES" 2>&1 \
-            | grep -v "^Downloading .*%" | tee -a "$OUT/ios-26.5.txt"
+            | tr '\r' '\n' | grep -v "%" | tee -a "$OUT/ios-26.5.txt"
           echo "download iOS 26.5	$(( SECONDS - start ))" >> "$OUT/timings.tsv"
           ls -la "$RUNTIMES" | tee -a "$OUT/ios-26.5.txt"
 
@@ -80,16 +81,22 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: sim-runtimes
-          key: ios-runtime-26.5-23F73-arm64
+          key: ios-runtime-26.5-23F77-arm64
 
       - name: Install iOS 26.5 and create the reference simulator
         if: steps.ref.outputs.present == 'false'
         run: |
+          set -o pipefail
           echo "cache hit: ${{ steps.cache.outputs.cache-hit == 'true' }}" | tee -a "$OUT/ios-26.5.txt"
-          start=$SECONDS
-          xcrun simctl runtime add "$(ls "$RUNTIMES"/*.dmg | head -1)" 2>&1 | tee -a "$OUT/ios-26.5.txt"
-          echo "install iOS 26.5 from disk image	$(( SECONDS - start ))" >> "$OUT/timings.tsv"
-          xcrun simctl list runtimes | tee -a "$OUT/ios-26.5.txt" | grep "iOS 26.5"
+          # On a cache miss the download already installed it; on a hit, import the cached bundle.
+          if ! xcrun simctl list runtimes | grep -q "iOS 26.5"; then
+            start=$SECONDS
+            bundle=$(ls -d "$RUNTIMES"/*.exportedBundle | head -1)
+            xcodebuild -importPlatform "$bundle" 2>&1 | tr '\r' '\n' | grep -v "%" | tee -a "$OUT/ios-26.5.txt"
+            echo "import iOS 26.5 from the cache	$(( SECONDS - start ))" >> "$OUT/timings.tsv"
+          fi
+          xcrun simctl list runtimes | tee -a "$OUT/ios-26.5.txt" | grep -q "iOS 26.5 (26.5 - 23F77)" \
+            || { echo "::error::iOS 26.5 build 23F77 is not installed"; exit 1; }
           start=$SECONDS
           udid=$(xcrun simctl create "Guardian iPhone 17 Pro" "iPhone 17 Pro" com.apple.CoreSimulator.SimRuntime.iOS-26-5)
           xcrun simctl bootstatus "$udid" -b
