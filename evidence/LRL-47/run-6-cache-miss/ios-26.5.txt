@@ -1,0 +1,27 @@
+iOS 26.5: NOT installed
+Finding content...
+
+Downloading iOS 26.5 Simulator (23F77) (arm64): 
+Downloading iOS 26.5 Simulator (23F77) (arm64): Preparing to download...
+Downloading iOS 26.5 Simulator (23F77) (arm64): Installing...             
+Downloading iOS 26.5 Simulator (23F77) (arm64): Done.        
+Exported 'com.apple.CoreSimulator.SimRuntime.iOS-26-5' to /Users/runner/work/guardian/guardian/sim-runtimes/iphonesimulator_26.5_23F77.exportedBundle
+iOS 26.5 (23F77) - 98A53B0D-B8D6-4655-9309-FA11F496904C
+total 0
+drwxr-xr-x   3 runner  staff   96 Dec 27 16:54 .
+drwxr-xr-x  19 runner  staff  608 Dec 27 16:52 ..
+drwxr-xr-x   4 runner  staff  128 Dec 27 16:54 iphonesimulator_26.5_23F77.exportedBundle
+cache hit: false
+== Runtimes ==
+iOS 26.5 (26.5 - 23F77) - com.apple.CoreSimulator.SimRuntime.iOS-26-5
+iOS 27.0 (27.0 - 24A434) - com.apple.CoreSimulator.SimRuntime.iOS-27-0
+iOS 27.1 (27.1 - 24A94425) - com.apple.CoreSimulator.SimRuntime.iOS-27-1
+iOS 27.2 (27.2 - 24B91016s) - com.apple.CoreSimulator.SimRuntime.iOS-27-2-iPhone19-4
+iOS 27.2 (27.2 - 24B8117) - com.apple.CoreSimulator.SimRuntime.iOS-27-2
+tvOS 27.0 (27.0 - 24J360) - com.apple.CoreSimulator.SimRuntime.tvOS-27-0
+tvOS 27.2 (27.2 - 24K150) - com.apple.CoreSimulator.SimRuntime.tvOS-27-2
+watchOS 27.0 (27.0 - 24R362) - com.apple.CoreSimulator.SimRuntime.watchOS-27-0
+watchOS 27.2 (27.2 - 24S118) - com.apple.CoreSimulator.SimRuntime.watchOS-27-2
+visionOS 27.0 (27.0 - 24M362) - com.apple.CoreSimulator.SimRuntime.xrOS-27-0
+visionOS 27.2 (27.2 - 24N120) - com.apple.CoreSimulator.SimRuntime.xrOS-27-2
+reference simulator: CE0C3476-C7B8-4B05-91DD-0BD36C19F964

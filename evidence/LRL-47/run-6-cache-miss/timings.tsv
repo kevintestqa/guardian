@@ -1,0 +1,8 @@
+step	seconds
+download iOS 26.5	138
+create + boot iPhone 17 Pro (iOS 26.5)	52
+install xcodegen	62
+hyrule npm ci	9
+hyrule prebuild (incl. pod install)	124
+hyrule xcodebuild Release	400
+lorule build-for-testing Release	19
