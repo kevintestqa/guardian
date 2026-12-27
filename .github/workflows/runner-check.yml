@@ -89,13 +89,15 @@ jobs:
           set -o pipefail
           echo "cache hit: ${{ steps.cache.outputs.cache-hit == 'true' }}" | tee -a "$OUT/ios-26.5.txt"
           # On a cache miss the download already installed it; on a hit, import the cached bundle.
-          if ! xcrun simctl list runtimes | grep -q "iOS 26.5"; then
+          # Read the list once: `simctl list | grep -q` under pipefail fails when grep exits early.
+          if ! grep -q "iOS 26.5" <<< "$(xcrun simctl list runtimes)"; then
             start=$SECONDS
             bundle=$(ls -d "$RUNTIMES"/*.exportedBundle | head -1)
             xcodebuild -importPlatform "$bundle" 2>&1 | tr '\r' '\n' | grep -v "%" | tee -a "$OUT/ios-26.5.txt"
             echo "import iOS 26.5 from the cache	$(( SECONDS - start ))" >> "$OUT/timings.tsv"
           fi
-          xcrun simctl list runtimes | tee -a "$OUT/ios-26.5.txt" | grep -q "iOS 26.5 (26.5 - 23F77)" \
+          runtimes=$(xcrun simctl list runtimes); echo "$runtimes" >> "$OUT/ios-26.5.txt"
+          grep -q "iOS 26.5 (26.5 - 23F77)" <<< "$runtimes" \
             || { echo "::error::iOS 26.5 build 23F77 is not installed"; exit 1; }
           start=$SECONDS
           udid=$(xcrun simctl create "Guardian iPhone 17 Pro" "iPhone 17 Pro" com.apple.CoreSimulator.SimRuntime.iOS-26-5)
