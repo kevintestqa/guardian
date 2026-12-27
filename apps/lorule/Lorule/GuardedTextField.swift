@@ -13,8 +13,11 @@ final class RedactedUITextField: UITextField {
     override var description: String { redacted }
     override var debugDescription: String { redacted }
 
-    private var redacted: String {
-        "<\(type(of: self)): \(Unmanaged.passUnretained(self).toOpaque()); text = <redacted>; secure = \(isSecureTextEntry)>"
+    /// `description` isn't main-actor isolated and can be called from any thread, so the secure flag is read only on
+    /// the main thread (where the accessibility runtime calls it).
+    private nonisolated var redacted: String {
+        let secure = Thread.isMainThread ? String(MainActor.assumeIsolated { isSecureTextEntry }) : "?"
+        return "<\(type(of: self)): \(Unmanaged.passUnretained(self).toOpaque()); text = <redacted>; secure = \(secure)>"
     }
 }
 

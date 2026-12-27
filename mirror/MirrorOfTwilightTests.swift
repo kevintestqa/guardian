@@ -33,7 +33,8 @@ final class MirrorOfTwilightTests: XCTestCase {
     private var contract: MirrorContract!
     private var captureA11y: Bool { ProcessInfo.processInfo.environment["MIRROR_A11Y"] == "1" }
 
-    override func setUpWithError() throws {
+    /// Async so it runs on the main actor with the rest of the class (the synchronous setUpWithError is nonisolated).
+    override func setUp() async throws {
         continueAfterFailure = true // keep going so the report shows every difference, not just the first
         contract = try MirrorContract.load()
     }
