@@ -1,15 +1,16 @@
 # CI 1 (LRL-47): what the hosted xcode-27 image really has, and how long Guardian's builds take on it.
 # Manual trigger only. It runs no tests and gates nothing; it produces the facts for decision D19
-# (which simulator CI uses as its reference) as the artifact "runner-check".
+# (which simulator CI uses as its reference) as the artifact "runner-check". Also proves the iOS 26.5 cache that
+# the gate in CI (LRL-48) will use: run it twice, and the second run installs 26.5 from the cache.
 name: Runner check (LRL-47)
 
 on:
   workflow_dispatch:
     inputs:
-      download_26_5:
-        description: "If iOS 26.5 isn't installed, time downloading it"
-        type: boolean
-        default: true
+      xcode:
+        description: "Xcode to select (the local reference is 27.3; the image defaults to 27.1)"
+        type: string
+        default: "27.3"
 
 permissions:
   contents: read
@@ -20,8 +21,12 @@ jobs:
     timeout-minutes: 90
     env:
       OUT: ${{ github.workspace }}/runner-check
+      RUNTIMES: ${{ github.workspace }}/sim-runtimes
     steps:
       - uses: actions/checkout@v4
+
+      - name: Select Xcode ${{ inputs.xcode }}
+        run: sudo xcode-select -s "/Applications/Xcode_${{ inputs.xcode }}.app"
 
       - name: Record the image
         run: |
@@ -49,15 +54,47 @@ jobs:
             echo "present=false" >> "$GITHUB_OUTPUT"; echo "iOS 26.5: NOT installed" | tee "$OUT/ios-26.5.txt"
           fi
 
-      - name: Time downloading iOS 26.5
-        if: steps.ref.outputs.present == 'false' && inputs.download_26_5
-        continue-on-error: true
+      # iOS 26.5 is 8.5 GB and not on the image. Download it once as a disk image, keep it in the Actions cache, and
+      # install it from there on later runs. The key names the exact build (23F73), so a new 26.5 build is a new entry.
+      # It uses most of the repo's 10 GB cache allowance, so it should stay the only large entry.
+      - name: Restore iOS 26.5 from the cache
+        id: cache
+        if: steps.ref.outputs.present == 'false'
+        uses: actions/cache/restore@v4
+        with:
+          path: sim-runtimes
+          key: ios-runtime-26.5-23F73-arm64
+
+      - name: Download iOS 26.5 (cache miss)
+        if: steps.ref.outputs.present == 'false' && steps.cache.outputs.cache-hit != 'true'
         run: |
           start=$SECONDS
-          xcodebuild -downloadPlatform iOS -buildVersion 26.5 2>&1 | tail -20 | tee -a "$OUT/ios-26.5.txt"
-          status=${PIPESTATUS[0]}
-          echo "download iOS 26.5 (exit $status)	$(( SECONDS - start ))" >> "$OUT/timings.tsv"
-          xcrun simctl list runtimes | tee -a "$OUT/ios-26.5.txt"
+          set -o pipefail
+          xcodebuild -downloadPlatform iOS -buildVersion 26.5 -architectureVariant arm64 -exportPath "$RUNTIMES" 2>&1 \
+            | grep -v "^Downloading .*%" | tee -a "$OUT/ios-26.5.txt"
+          echo "download iOS 26.5	$(( SECONDS - start ))" >> "$OUT/timings.tsv"
+          ls -la "$RUNTIMES" | tee -a "$OUT/ios-26.5.txt"
+
+      - name: Save iOS 26.5 to the cache
+        if: steps.ref.outputs.present == 'false' && steps.cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: sim-runtimes
+          key: ios-runtime-26.5-23F73-arm64
+
+      - name: Install iOS 26.5 and create the reference simulator
+        if: steps.ref.outputs.present == 'false'
+        run: |
+          echo "cache hit: ${{ steps.cache.outputs.cache-hit == 'true' }}" | tee -a "$OUT/ios-26.5.txt"
+          start=$SECONDS
+          xcrun simctl runtime add "$(ls "$RUNTIMES"/*.dmg | head -1)" 2>&1 | tee -a "$OUT/ios-26.5.txt"
+          echo "install iOS 26.5 from disk image	$(( SECONDS - start ))" >> "$OUT/timings.tsv"
+          xcrun simctl list runtimes | tee -a "$OUT/ios-26.5.txt" | grep "iOS 26.5"
+          start=$SECONDS
+          udid=$(xcrun simctl create "Guardian iPhone 17 Pro" "iPhone 17 Pro" com.apple.CoreSimulator.SimRuntime.iOS-26-5)
+          xcrun simctl bootstatus "$udid" -b
+          echo "create + boot iPhone 17 Pro (iOS 26.5)	$(( SECONDS - start ))" >> "$OUT/timings.tsv"
+          echo "reference simulator: $udid" | tee -a "$OUT/ios-26.5.txt"
 
       - uses: actions/setup-node@v4
         with:
