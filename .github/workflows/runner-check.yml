@@ -22,6 +22,9 @@ jobs:
     env:
       OUT: ${{ github.workspace }}/runner-check
       RUNTIMES: ${{ github.workspace }}/sim-runtimes
+      # The local reference simulator's exact build. "26.5" alone is not enough: Apple served 23F77 on one run and
+      # 23F73 on another, so the download is pinned by build number.
+      REF_BUILD: 23F77
     steps:
       - uses: actions/checkout@v4
 
@@ -55,8 +58,8 @@ jobs:
           fi
 
       # iOS 26.5 is 8.5 GB and not on the image. Download it once (exported as an .exportedBundle), keep it in the
-      # Actions cache, and import it from there on later runs. The key names the exact build, 23F77, the same as the
-      # local reference simulator; the install step fails if any other build ends up installed.
+      # Actions cache, and import it from there on later runs. The key names REF_BUILD; the install step fails if
+      # any other build ends up installed.
       # It uses most of the repo's 10 GB cache allowance, so it should stay the only large entry.
       - name: Restore iOS 26.5 from the cache
         id: cache
@@ -64,24 +67,27 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: sim-runtimes
-          key: ios-runtime-26.5-23F77-arm64
+          key: ios-runtime-26.5-${{ env.REF_BUILD }}-arm64
 
       - name: Download iOS 26.5 (cache miss)
         if: steps.ref.outputs.present == 'false' && steps.cache.outputs.cache-hit != 'true'
         run: |
           start=$SECONDS
           set -o pipefail
-          xcodebuild -downloadPlatform iOS -buildVersion 26.5 -architectureVariant arm64 -exportPath "$RUNTIMES" 2>&1 \
+          xcodebuild -downloadPlatform iOS -buildVersion "$REF_BUILD" -architectureVariant arm64 -exportPath "$RUNTIMES" 2>&1 \
             | tr '\r' '\n' | grep -v "%" | tee -a "$OUT/ios-26.5.txt"
           echo "download iOS 26.5	$(( SECONDS - start ))" >> "$OUT/timings.tsv"
           ls -la "$RUNTIMES" | tee -a "$OUT/ios-26.5.txt"
+          # Never cache a different build under this key.
+          test -d "$RUNTIMES/iphonesimulator_26.5_$REF_BUILD.exportedBundle" \
+            || { echo "::error::download did not produce build $REF_BUILD"; exit 1; }
 
       - name: Save iOS 26.5 to the cache
         if: steps.ref.outputs.present == 'false' && steps.cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         with:
           path: sim-runtimes
-          key: ios-runtime-26.5-23F77-arm64
+          key: ios-runtime-26.5-${{ env.REF_BUILD }}-arm64
 
       - name: Install iOS 26.5 and create the reference simulator
         if: steps.ref.outputs.present == 'false'
@@ -92,14 +98,14 @@ jobs:
           # Read the list once: `simctl list | grep -q` under pipefail fails when grep exits early.
           if ! grep -q "iOS 26.5" <<< "$(xcrun simctl list runtimes)"; then
             start=$SECONDS
-            bundle=$(ls -d "$RUNTIMES"/*.exportedBundle | head -1)
+            bundle="$RUNTIMES/iphonesimulator_26.5_$REF_BUILD.exportedBundle"
             # Importing a directory bundle needs root ("Copying a directory source requires sudo").
             sudo xcodebuild -importPlatform "$bundle" 2>&1 | tr '\r' '\n' | grep -v "%" | tee -a "$OUT/ios-26.5.txt"
             echo "import iOS 26.5 from the cache	$(( SECONDS - start ))" >> "$OUT/timings.tsv"
           fi
           runtimes=$(xcrun simctl list runtimes); echo "$runtimes" >> "$OUT/ios-26.5.txt"
-          grep -q "iOS 26.5 (26.5 - 23F77)" <<< "$runtimes" \
-            || { echo "::error::iOS 26.5 build 23F77 is not installed"; exit 1; }
+          grep -q "iOS 26.5 (26.5 - $REF_BUILD)" <<< "$runtimes" \
+            || { echo "::error::iOS 26.5 build $REF_BUILD is not installed"; exit 1; }
           start=$SECONDS
           udid=$(xcrun simctl create "Guardian iPhone 17 Pro" "iPhone 17 Pro" com.apple.CoreSimulator.SimRuntime.iOS-26-5)
           xcrun simctl bootstatus "$udid" -b
