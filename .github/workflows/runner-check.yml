@@ -93,7 +93,8 @@ jobs:
           if ! grep -q "iOS 26.5" <<< "$(xcrun simctl list runtimes)"; then
             start=$SECONDS
             bundle=$(ls -d "$RUNTIMES"/*.exportedBundle | head -1)
-            xcodebuild -importPlatform "$bundle" 2>&1 | tr '\r' '\n' | grep -v "%" | tee -a "$OUT/ios-26.5.txt"
+            # Importing a directory bundle needs root ("Copying a directory source requires sudo").
+            sudo xcodebuild -importPlatform "$bundle" 2>&1 | tr '\r' '\n' | grep -v "%" | tee -a "$OUT/ios-26.5.txt"
             echo "import iOS 26.5 from the cache	$(( SECONDS - start ))" >> "$OUT/timings.tsv"
           fi
           runtimes=$(xcrun simctl list runtimes); echo "$runtimes" >> "$OUT/ios-26.5.txt"
