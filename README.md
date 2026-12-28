@@ -112,6 +112,13 @@ A release ships only if **every** blocking check passes. Fail-closed: a check th
 - **Proof it blocks:** with Lorule's fee planted to round half-down, exactly the two rows at those edges failed ([planted run](evidence/LRL-31/planted/mirror-report-boundaries.md)). With the real apps it passes ([green run](evidence/LRL-31/green/mirror-report-boundaries.md)).
 - **Cost:** about 5.5 extra minutes, so the full gate took about 8.5. Revisit when CI (Epic 3) can run tests in parallel.
 
+**D19: CI tests on the same simulator as the local evidence.** Approved by the project owner on 2026-12-27.
+- **What:** iPhone 17 Pro, iOS 26.5 build **23F77**, Xcode 27.3: the same as the local reference simulator. CI downloads the runtime by build number (`REF_BUILD`) and serves it from the Actions cache; any other build fails the run. Newer iOS versions run in the nightly matrix (CI 4) and don't block a release.
+- **Why:** a release decision compares against evidence, so a difference must come from the app, not the environment. Asking Apple for "iOS 26.5" returned 23F73 on some runs and 23F77 on others; unpinned, CI would sometimes have tested a different OS build without anyone noticing ([LRL-47](evidence/LRL-47/README.md)).
+- **Cost:** about 3 minutes per run to restore, import and boot the simulator, and 7.85 GiB of the repo's 10 GB cache allowance.
+- **Rejected:** the iOS 27.2 simulator already on the runner. Faster, but CI would no longer match any local evidence.
+- **Changing the reference** (e.g. to iOS 27) is a new decision: update `REF_BUILD`, record a new local baseline, and supersede D19.
+
 **D18: Impa's deterministic security checks block a release.** Approved by the project owner on 2026-12-20.
 - **What blocks:** a credential, email or balance stored in clear text in either app's files (SEC-DATA-AT-REST), on the pasteboard after the journey (SEC-PASTEBOARD), or any App Transport Security exception (SEC-ATS). A finding covered by a current accepted risk in `contract/accepted-risks.json` passes, as AR-01 does for the demo credentials.
 - **Severity doesn't matter here:** any uncovered finding of these rules blocks, even a low one. B-22 (low) blocks today until it's fixed or accepted. D15 sets the bar for the bug ledger; D18 is a rule about the shipped build.
@@ -160,6 +167,7 @@ A release ships only if **every** blocking check passes. Fail-closed: a check th
 | D16 | The pseudo-language journey is a release gate (above) |
 | D17 | The gate tests both apps as Release builds, and the release decision checks it (above) |
 | D18 | Impa's deterministic security checks (data at rest, pasteboard, App Transport Security) block a release (above) |
+| D19 | CI tests on the same simulator as the local evidence: iPhone 17 Pro, iOS 26.5 build 23F77, Xcode 27.3, pinned by build number and cached (above) |
 
 ## The Sages (specialist AI test agents)
 

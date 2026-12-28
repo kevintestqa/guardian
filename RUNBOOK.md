@@ -16,6 +16,8 @@ export SIM=CE1C4A4C-DD81-4B32-A93F-DD01550E1E85   # iPhone 17 Pro, iOS 26.5 (the
 xcrun simctl boot $SIM 2>/dev/null; open -a Simulator
 ```
 
+The reference is iOS 26.5 build **23F77** with Xcode 27.3 (D19); CI uses the same build. Check yours with `xcrun simctl list runtimes | grep 26.5`. If it shows another build, evidence from it doesn't match CI.
+
 ---
 
 ## 1. One-time setup

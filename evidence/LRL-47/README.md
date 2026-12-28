@@ -60,7 +60,7 @@ Seconds. **Hyrule's build is the biggest cost (7–13 min)**, more than getting 
 | [6](https://github.com/kevintestqa/guardian/actions/runs/52140573678) | ✅ cache miss, pinned download, saved | [run-6-cache-miss/](run-6-cache-miss/) |
 | [7](https://github.com/kevintestqa/guardian/actions/runs/52142772093) | ✅ **cache hit**, imported 23F77, booted | [run-7-cache-hit/](run-7-cache-hit/) |
 
-## Proposed D19 (owner to decide)
+## D19 (approved by the project owner on 2026-12-27)
 
 > **D19: CI tests on the same simulator as the local evidence: iPhone 17 Pro, iOS 26.5 build 23F77, Xcode 27.3, pinned by build number and served from the Actions cache. Newer iOS versions run in the nightly matrix (CI 4) and don't block a release.**
 
