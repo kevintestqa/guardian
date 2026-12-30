@@ -1,0 +1,54 @@
+# The reference simulator (D19): iPhone 17 Pro on iOS 26.5 build REF_BUILD, the same as the local evidence.
+# The runtime isn't on the xcode-27 image. It comes from the Actions cache (filled by the runner check, LRL-47), or
+# is downloaded by build number on a miss. Any other build fails the step.
+name: Reference simulator
+description: Install iOS 26.5 (pinned build) and boot an iPhone 17 Pro on it
+inputs:
+  build:
+    description: The iOS 26.5 build to install (D19)
+    required: true
+outputs:
+  udid:
+    description: The booted simulator
+    value: ${{ steps.boot.outputs.udid }}
+runs:
+  using: composite
+  steps:
+    - name: Restore iOS 26.5 from the cache
+      id: cache
+      uses: actions/cache/restore@v4
+      with:
+        path: sim-runtimes
+        key: ios-runtime-26.5-${{ inputs.build }}-arm64
+
+    - name: Download iOS 26.5 (cache miss)
+      if: steps.cache.outputs.cache-hit != 'true'
+      shell: bash
+      env:
+        REF_BUILD: ${{ inputs.build }}
+      run: |
+        set -o pipefail
+        xcodebuild -downloadPlatform iOS -buildVersion "$REF_BUILD" -architectureVariant arm64 -exportPath sim-runtimes 2>&1 \
+          | tr '\r' '\n' | grep -v "%"
+
+    - name: Install iOS 26.5 and boot the reference simulator
+      id: boot
+      shell: bash
+      env:
+        REF_BUILD: ${{ inputs.build }}
+      run: |
+        set -o pipefail
+        # On a cache miss the download already installed it; on a hit, import the cached bundle.
+        # Read the list once: `simctl list | grep -q` under pipefail fails when grep exits early.
+        if ! grep -q "iOS 26.5" <<< "$(xcrun simctl list runtimes)"; then
+          # Importing a directory bundle needs root ("Copying a directory source requires sudo").
+          sudo xcodebuild -importPlatform "sim-runtimes/iphonesimulator_26.5_$REF_BUILD.exportedBundle" 2>&1 \
+            | tr '\r' '\n' | grep -v "%"
+        fi
+        runtimes=$(xcrun simctl list runtimes)
+        grep -q "iOS 26.5 (26.5 - $REF_BUILD)" <<< "$runtimes" \
+          || { echo "::error::iOS 26.5 build $REF_BUILD is not installed"; echo "$runtimes"; exit 1; }
+        udid=$(xcrun simctl create "Guardian iPhone 17 Pro" "iPhone 17 Pro" com.apple.CoreSimulator.SimRuntime.iOS-26-5)
+        xcrun simctl bootstatus "$udid" -b
+        rm -rf sim-runtimes
+        echo "udid=$udid" >> "$GITHUB_OUTPUT"
