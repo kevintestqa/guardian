@@ -92,6 +92,9 @@ jobs:
     timeout-minutes: 40
     strategy:
       fail-fast: false
+      # The hosted xcode-27 pool won't give one repo 5 runners at once: on the first run 4 of 5 jobs were "not acquired"
+      # after 15 minutes. Held back here, GitHub queues them instead of letting them time out.
+      max-parallel: 2
       matrix:
         test: [testFullJourney, testFullJourneyLargestText, testFullJourneyPseudo, testBoundaries, testLocales]
     steps:
@@ -115,8 +118,17 @@ jobs:
           SIM: ${{ steps.sim.outputs.udid }}
         run: |
           tar -xzf products.tgz
-          xcrun simctl install "$SIM" products/Hyrule.app
-          xcrun simctl install "$SIM" products/lorule/Release-iphonesimulator/Lorule.app
+          # CoreSimulatorService can restart after the runtime import ("Connection interrupted"); wait for it and retry.
+          install() {
+            for attempt in 1 2 3; do
+              xcrun simctl install "$SIM" "$1" && return
+              echo "::warning::install of $1 failed (attempt $attempt); waiting for the simulator"
+              sleep 15; xcrun simctl bootstatus "$SIM" -b
+            done
+            return 1
+          }
+          install products/Hyrule.app
+          install products/lorule/Release-iphonesimulator/Lorule.app
 
       - name: ${{ matrix.test }}
         id: gate
