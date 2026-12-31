@@ -4,14 +4,13 @@
 # the gate in CI (LRL-48) will use: run it twice, and the second run installs 26.5 from the cache.
 name: Runner check (LRL-47)
 
-'on':
+on:
   workflow_dispatch:
     inputs:
       xcode:
-        description: Xcode to select (the local reference is 27.3; the image defaults to
-          27.1)
+        description: "Xcode to select (the local reference is 27.3; the image defaults to 27.1)"
         type: string
-        default: '27.3'
+        default: "27.3"
 
 permissions:
   contents: read
@@ -33,37 +32,21 @@ jobs:
         run: sudo xcode-select -s "/Applications/Xcode_${{ inputs.xcode }}.app"
 
       - name: Record the image
-        run: "mkdir -p \"$OUT\"
-
+        run: |
+          mkdir -p "$OUT"
           {
-
-          \  echo \"## macOS\"; sw_vers
-
-          \  echo; echo \"## Hardware\"; sysctl -n machdep.cpu.brand_string;
-          sysctl -n hw.ncpu; echo \"$(( $(sysctl -n hw.memsize) / 1073741824 ))
-          GB\"
-
-          \  echo; echo \"## Disk free\"; df -h / | tail -1
-
-          \  echo; echo \"## Installed Xcodes\"; ls -d /Applications/Xcode*.app
-
-          \  echo; echo \"## Selected Xcode\"; xcode-select -p; xcodebuild
-          -version
-
-          \  echo; echo \"## Tools\"; node -v || true; npm -v || true; pod
-          --version || true; xcodegen --version || true; python3 --version
-
-          } | tee \"$OUT/image.txt\"
-
-          xcrun simctl list runtimes | tee \"$OUT/runtimes.txt\"
-
-          xcrun simctl list runtimes --json > \"$OUT/runtimes.json\"
-
-          xcrun simctl list devicetypes > \"$OUT/devicetypes.txt\"
-
-          xcrun simctl list devices available > \"$OUT/devices.txt\"
-
-          echo \"step\tseconds\" > \"$OUT/timings.tsv\"\n"
+            echo "## macOS"; sw_vers
+            echo; echo "## Hardware"; sysctl -n machdep.cpu.brand_string; sysctl -n hw.ncpu; echo "$(( $(sysctl -n hw.memsize) / 1073741824 )) GB"
+            echo; echo "## Disk free"; df -h / | tail -1
+            echo; echo "## Installed Xcodes"; ls -d /Applications/Xcode*.app
+            echo; echo "## Selected Xcode"; xcode-select -p; xcodebuild -version
+            echo; echo "## Tools"; node -v || true; npm -v || true; pod --version || true; xcodegen --version || true; python3 --version
+          } | tee "$OUT/image.txt"
+          xcrun simctl list runtimes | tee "$OUT/runtimes.txt"
+          xcrun simctl list runtimes --json > "$OUT/runtimes.json"
+          xcrun simctl list devicetypes > "$OUT/devicetypes.txt"
+          xcrun simctl list devices available > "$OUT/devices.txt"
+          echo "step	seconds" > "$OUT/timings.tsv"
 
       - name: Is iOS 26.5 installed? (the local reference simulator)
         id: ref
@@ -87,33 +70,20 @@ jobs:
           key: ios-runtime-26.5-${{ env.REF_BUILD }}-arm64
 
       - name: Download iOS 26.5 (cache miss)
-        if: steps.ref.outputs.present == 'false' && steps.cache.outputs.cache-hit !=
-          'true'
-        run: "start=$SECONDS
-
+        if: steps.ref.outputs.present == 'false' && steps.cache.outputs.cache-hit != 'true'
+        run: |
+          start=$SECONDS
           set -o pipefail
-
-          xcodebuild -downloadPlatform iOS -buildVersion \"$REF_BUILD\"
-          -architectureVariant arm64 -exportPath \"$RUNTIMES\" 2>&1 \\
-
-          \  | tr '\\r' '\\n' | grep -v \"%\" | tee -a \"$OUT/ios-26.5.txt\"
-
-          echo \"download iOS 26.5\t$(( SECONDS - start ))\" >>
-          \"$OUT/timings.tsv\"
-
-          ls -la \"$RUNTIMES\" | tee -a \"$OUT/ios-26.5.txt\"
-
+          xcodebuild -downloadPlatform iOS -buildVersion "$REF_BUILD" -architectureVariant arm64 -exportPath "$RUNTIMES" 2>&1 \
+            | tr '\r' '\n' | grep -v "%" | tee -a "$OUT/ios-26.5.txt"
+          echo "download iOS 26.5	$(( SECONDS - start ))" >> "$OUT/timings.tsv"
+          ls -la "$RUNTIMES" | tee -a "$OUT/ios-26.5.txt"
           # Never cache a different build under this key.
-
-          test -d \"$RUNTIMES/iphonesimulator_26.5_$REF_BUILD.exportedBundle\"
-          \\
-
-          \  || { echo \"::error::download did not produce build $REF_BUILD\";
-          exit 1; }\n"
+          test -d "$RUNTIMES/iphonesimulator_26.5_$REF_BUILD.exportedBundle" \
+            || { echo "::error::download did not produce build $REF_BUILD"; exit 1; }
 
       - name: Save iOS 26.5 to the cache
-        if: steps.ref.outputs.present == 'false' && steps.cache.outputs.cache-hit !=
-          'true'
+        if: steps.ref.outputs.present == 'false' && steps.cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         with:
           path: sim-runtimes
@@ -121,121 +91,68 @@ jobs:
 
       - name: Install iOS 26.5 and create the reference simulator
         if: steps.ref.outputs.present == 'false'
-        run: "set -o pipefail
-
-          echo \"cache hit: ${{ steps.cache.outputs.cache-hit == 'true' }}\" |
-          tee -a \"$OUT/ios-26.5.txt\"
-
-          # On a cache miss the download already installed it; on a hit, import
-          the cached bundle.
-
-          # Read the list once: `simctl list | grep -q` under pipefail fails
-          when grep exits early.
-
-          if ! grep -q \"iOS 26.5\" <<< \"$(xcrun simctl list runtimes)\"; then
-
-          \  start=$SECONDS
-
-          \  bundle=\"$RUNTIMES/iphonesimulator_26.5_$REF_BUILD.exportedBundle\"
-
-          \  # Importing a directory bundle needs root (\"Copying a directory
-          source requires sudo\").
-
-          \  sudo xcodebuild -importPlatform \"$bundle\" 2>&1 | tr '\\r' '\\n' |
-          grep -v \"%\" | tee -a \"$OUT/ios-26.5.txt\"
-
-          \  echo \"import iOS 26.5 from the cache\t$(( SECONDS - start ))\" >>
-          \"$OUT/timings.tsv\"
-
+        run: |
+          set -o pipefail
+          echo "cache hit: ${{ steps.cache.outputs.cache-hit == 'true' }}" | tee -a "$OUT/ios-26.5.txt"
+          # On a cache miss the download already installed it; on a hit, import the cached bundle.
+          # Read the list once: `simctl list | grep -q` under pipefail fails when grep exits early.
+          if ! grep -q "iOS 26.5" <<< "$(xcrun simctl list runtimes)"; then
+            start=$SECONDS
+            bundle="$RUNTIMES/iphonesimulator_26.5_$REF_BUILD.exportedBundle"
+            # Importing a directory bundle needs root ("Copying a directory source requires sudo").
+            sudo xcodebuild -importPlatform "$bundle" 2>&1 | tr '\r' '\n' | grep -v "%" | tee -a "$OUT/ios-26.5.txt"
+            echo "import iOS 26.5 from the cache	$(( SECONDS - start ))" >> "$OUT/timings.tsv"
           fi
-
-          runtimes=$(xcrun simctl list runtimes); echo \"$runtimes\" >>
-          \"$OUT/ios-26.5.txt\"
-
-          grep -q \"iOS 26.5 (26.5 - $REF_BUILD)\" <<< \"$runtimes\" \\
-
-          \  || { echo \"::error::iOS 26.5 build $REF_BUILD is not installed\";
-          exit 1; }
-
+          runtimes=$(xcrun simctl list runtimes); echo "$runtimes" >> "$OUT/ios-26.5.txt"
+          grep -q "iOS 26.5 (26.5 - $REF_BUILD)" <<< "$runtimes" \
+            || { echo "::error::iOS 26.5 build $REF_BUILD is not installed"; exit 1; }
           start=$SECONDS
-
-          udid=$(xcrun simctl create \"Guardian iPhone 17 Pro\" \"iPhone 17
-          Pro\" com.apple.CoreSimulator.SimRuntime.iOS-26-5)
-
-          xcrun simctl bootstatus \"$udid\" -b
-
-          echo \"create + boot iPhone 17 Pro (iOS 26.5)\t$(( SECONDS - start
-          ))\" >> \"$OUT/timings.tsv\"
-
-          echo \"reference simulator: $udid\" | tee -a \"$OUT/ios-26.5.txt\"\n"
+          udid=$(xcrun simctl create "Guardian iPhone 17 Pro" "iPhone 17 Pro" com.apple.CoreSimulator.SimRuntime.iOS-26-5)
+          xcrun simctl bootstatus "$udid" -b
+          echo "create + boot iPhone 17 Pro (iOS 26.5)	$(( SECONDS - start ))" >> "$OUT/timings.tsv"
+          echo "reference simulator: $udid" | tee -a "$OUT/ios-26.5.txt"
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '24'
+          node-version: "24"
 
       - name: Install tools (xcodegen) if missing
-        run: "start=$SECONDS
-
+        run: |
+          start=$SECONDS
           command -v xcodegen || brew install xcodegen
-
-          echo \"install xcodegen\t$(( SECONDS - start ))\" >>
-          \"$OUT/timings.tsv\"\n"
+          echo "install xcodegen	$(( SECONDS - start ))" >> "$OUT/timings.tsv"
 
       - name: Hyrule — npm ci
         working-directory: apps/hyrule
-        run: "start=$SECONDS
-
-          # The lockfile carries a known react/react-dom peer conflict
-          (RUNBOOK); ci with this flag reproduces it exactly.
-
+        run: |
+          start=$SECONDS
+          # The lockfile carries a known react/react-dom peer conflict (RUNBOOK); ci with this flag reproduces it exactly.
           npm ci --legacy-peer-deps
-
-          echo \"hyrule npm ci\t$(( SECONDS - start ))\" >>
-          \"$OUT/timings.tsv\"\n"
+          echo "hyrule npm ci	$(( SECONDS - start ))" >> "$OUT/timings.tsv"
 
       - name: Hyrule — prebuild + Release build (simulator)
         working-directory: apps/hyrule
-        run: "start=$SECONDS
-
-          npx expo prebuild --clean --platform ios
-
-          echo \"hyrule prebuild (incl. pod install)\t$(( SECONDS - start ))\"
-          >> \"$OUT/timings.tsv\"
-
+        run: |
           start=$SECONDS
-
+          npx expo prebuild --clean --platform ios
+          echo "hyrule prebuild (incl. pod install)	$(( SECONDS - start ))" >> "$OUT/timings.tsv"
+          start=$SECONDS
           set -o pipefail
-
-          xcodebuild -workspace ios/Hyrule.xcworkspace -scheme Hyrule
-          -configuration Release \\
-
-          \  -destination \"generic/platform=iOS Simulator\" -derivedDataPath
-          ios/build build -quiet 2>&1 | tail -40
-
-          echo \"hyrule xcodebuild Release\t$(( SECONDS - start ))\" >>
-          \"$OUT/timings.tsv\"
-
-          ls -la ios/build/Build/Products/Release-iphonesimulator/Hyrule.app |
-          head -3\n"
+          xcodebuild -workspace ios/Hyrule.xcworkspace -scheme Hyrule -configuration Release \
+            -destination "generic/platform=iOS Simulator" -derivedDataPath ios/build build -quiet 2>&1 | tail -40
+          echo "hyrule xcodebuild Release	$(( SECONDS - start ))" >> "$OUT/timings.tsv"
+          ls -la ios/build/Build/Products/Release-iphonesimulator/Hyrule.app | head -3
 
       - name: Lorule + MirrorOfTwilight — build-for-testing (Release)
         working-directory: apps/lorule
-        run: "start=$SECONDS
-
+        run: |
+          start=$SECONDS
           xcodegen generate
-
           set -o pipefail
-
-          xcodebuild build-for-testing -project Lorule.xcodeproj -scheme
-          MirrorOfTwilight -configuration Release \\
-
-          \  -destination \"generic/platform=iOS Simulator\" -derivedDataPath
-          build/dd -quiet 2>&1 | tail -40
-
-          echo \"lorule build-for-testing Release\t$(( SECONDS - start ))\" >>
-          \"$OUT/timings.tsv\"
-
-          ls build/dd/Build/Products/*.xctestrun\n"
+          xcodebuild build-for-testing -project Lorule.xcodeproj -scheme MirrorOfTwilight -configuration Release \
+            -destination "generic/platform=iOS Simulator" -derivedDataPath build/dd -quiet 2>&1 | tail -40
+          echo "lorule build-for-testing Release	$(( SECONDS - start ))" >> "$OUT/timings.tsv"
+          ls build/dd/Build/Products/*.xctestrun
 
       - name: Summary
         if: always()
