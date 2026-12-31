@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Merge the gate's per-test CI exports (LRL-48) into one evidence folder, as a local gate run writes it.
+"""Check a CI gate run's evidence (LRL-48) and gather it into one folder, as a local gate run writes it.
 
 Usage: scripts/ci-merge-evidence.py <parts-dir> <out-dir>
 
-<parts-dir> holds one `evidence-<test>/` folder per gate test, each with the `evidence/` that
-mirror-export.sh wrote on that test's runner. Prints a Markdown summary (for the job summary) and exits 1
-when a test's export is missing, has a finding, has the wrong checkpoint count, tested a Debug build, or
-tested a different tree than the other tests or this checkout.
+<parts-dir> is either the evidence folder of a one-job run (gate.yml), or holds one `evidence-<test>/`
+folder per gate test, each with the `evidence/` that mirror-export.sh wrote on that test's runner
+(gate-parallel.yml). <out-dir> may be the same folder as a one-job <parts-dir>. Prints a Markdown
+summary (for the job summary) and exits 1 when a test's export is missing, has a finding, has the wrong
+checkpoint count, tested a Debug build, or tested a different tree than the other tests or this checkout.
 """
 import json
 import shutil
@@ -31,6 +32,8 @@ def main(parts, out):
     (out / "screenshots").mkdir(parents=True, exist_ok=True)
     for test, (report, checkpoints) in GATE.items():
         src = parts / f"evidence-{test}" / "evidence"
+        if not src.is_dir():
+            src = parts
         if not (src / report).is_file():
             problems.append(f"{test}: no {report} (the test or its export didn't run)")
             rows.append(f"| {test} | — | — | — | ❌ |")
@@ -41,10 +44,11 @@ def main(parts, out):
             problems.append(f"{test}: {summary}, expected {checkpoints} checkpoints and no findings")
         rows.append(f"| {test} | {summary['checkpoints']} | {summary['specViolations']} | {summary['parityDiffs']} | "
                     f"{'✅' if ok else '❌'} |")
-        for f in (report, report.replace(".json", ".md")):
-            shutil.copy(src / f, out / f)
-        for png in (src / "screenshots").glob("*.png"):
-            shutil.copy(png, out / "screenshots" / png.name)
+        if src.resolve() != out.resolve():
+            for f in (report, report.replace(".json", ".md")):
+                shutil.copy(src / f, out / f)
+            for png in (src / "screenshots").glob("*.png"):
+                shutil.copy(png, out / "screenshots" / png.name)
         runs.append((test, json.loads((src / "gate-run.json").read_text())))
 
     local = json.loads(subprocess.run([sys.executable, str(ROOT / "scripts/fingerprint.py"), "--json"],
@@ -54,7 +58,7 @@ def main(parts, out):
             problems.append(f"{test}: tested tree {run['fingerprint'][:16]}, this checkout is {local[:16]}")
         if run["builds"] != {"hyrule": "Release", "lorule": "Release"}:
             problems.append(f"{test}: tested {run['builds']}, both must be Release (D17)")
-    if runs:
+    if runs and parts.resolve() != out.resolve():
         # One record for the folder, as a local export writes it; exportedAt is the last test's.
         merged = max((run for _, run in runs), key=lambda r: r["exportedAt"])
         (out / "gate-run.json").write_text(json.dumps(merged, indent=2) + "\n")
